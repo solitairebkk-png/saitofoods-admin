@@ -574,7 +574,7 @@
       <description>冷凍の串に刺さったお好み焼きです。 約50gで6個入り。味は本格派。 マヨネーズとソースと鰹節をトッピングしてGO! 小腹がすいた時に、おやつに。 電子レンジもしくはエアフライヤーで加熱してお召し上がりください。</description>
       <link>https://saitofoods.com/products/1253.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1790828538288_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>105.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1317,7 +1317,7 @@
       <description>お味噌に新ラインナップです。 大阪に本社を置く一久味噌の赤味噌です。 味噌自体はタイで製造されております。 400g入り。</description>
       <link>https://saitofoods.com/products/252.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784883338107_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>46.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
