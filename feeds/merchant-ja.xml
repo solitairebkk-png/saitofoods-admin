@@ -336,7 +336,7 @@
       <description>鶏肉のささみを梅肉と紫蘇で巻いて油で揚げた商品です。 衣に割れや大きさの不揃いで訳アリ品となっております。 プリフライ済みです。電子レンジ調理可能。 油調理でより一層美味しく頂けます。 500g入り</description>
       <link>https://saitofoods.com/products/926.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785484429087_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>94.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -377,7 +377,7 @@
       <description>エビのすり身に青しそを載せて衣をつけて揚げた製品。お蕎麦に合います。</description>
       <link>https://saitofoods.com/products/28.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784884363598_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>80.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1772,7 +1772,7 @@
       <description>水洗いでそのまま使える白しらたき400gです。 すき焼きですかね。。。?</description>
       <link>https://saitofoods.com/products/1189.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784882738800_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>55.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1929,7 +1929,7 @@
       <description>牛タンのブロックがゴロゴロと入っている大満足な逸品です。 別に販売しておりますデミグラスソースを使用して作っているこだわりのシチューです。 調理済みですので、湯銭か容器にあけて電子レンジで加熱してお召し上がりください。200g</description>
       <link>https://saitofoods.com/products/964.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785487947269_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>120.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1942,7 +1942,7 @@
       <description>北海道のプレミアム豚肉「ゆめの大地」ステーキ100gを使用した自家製味噌漬けです。 甘目の味付けで味噌漬けに仕上げました。解凍後に焼いてお召し上がりください。 https://hokkaido-pork.com/ja/</description>
       <link>https://saitofoods.com/products/1357.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/05081649_69fdb19403aec.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>125.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2192,7 +2192,7 @@
       <description>新原料入荷! カラスカレイを手作業で切って西京味噌漬けにしてみました。脂も乗っていてクセのない柔らかい身質です。トロける食感でご飯が進みます! 1切れ約110gの切り身です。 *原材料* カラスカレイ、味噌、酒、砂糖、重曹</description>
       <link>https://saitofoods.com/products/528.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/06221649_6a39053a006e0.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>98.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2257,7 +2257,7 @@
       <description>薄塩の冷凍干しシシャモです。丁度良いサイズ。</description>
       <link>https://saitofoods.com/products/987.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785489607291_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>289.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2402,7 +2402,7 @@
       <link>https://saitofoods.com/products/343.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1793948067034_slot1.jpg</g:image_link>
       <g:additional_image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/06061535_53917d5423be2.jpg</g:additional_image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>120.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2455,7 +2455,7 @@
       <link>https://saitofoods.com/products/1162.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1793947997594_slot1.jpg</g:image_link>
       <g:additional_image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/05161411_6645b1a9ea25e.jpg</g:additional_image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>198.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2494,7 +2494,7 @@
       <description>鹿児島県産のブリを110g程度の切り身にしました。 照り焼きに如何ですか? プロモーション価格 100baht/100g この商品は量り売りです。 お届の際の合計金額は自動返信メールの金額と異なりますので予めご了承くださいませ。</description>
       <link>https://saitofoods.com/products/1177.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785486402902_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>120.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2507,7 +2507,7 @@
       <description>鹿児島県産のブリのカマ部分です。 照り焼きに如何ですか? ずっしり食べ応えのある可食部をお楽しみください。 この商品は量り売りです。100baht/100g お届の際の合計金額は自動返信メールの金額と異なりますので予めご了承くださいませ。</description>
       <link>https://saitofoods.com/products/1179.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785555365802_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>270.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2546,7 +2546,7 @@
       <description>プーケット産のキハダマグロのタタキです。 油脂が多すぎずさっぱりとお召し上がりいただけます。 250g</description>
       <link>https://saitofoods.com/products/971.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785484871994_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>315.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
