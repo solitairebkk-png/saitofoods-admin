@@ -25,7 +25,7 @@
 <meta property="og:image" content="https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1790422077264_slot1.jpg">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Yamasa Desert Base 1L","sku":"1402","url":"https://saitofoods.com/en/products/1402.html","image":["https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1790422077264_slot1.jpg"],"description":"Mix and swirl to create a delicious, jiggly treat♪ Mix 1:1 with chilled milk and stir for 10 seconds to make homemade sweets instantly. ●Quickly and easily create desserts in no time. ●Convenient bottle type allows you to use only the amount you need. ●Add your favorite fruits or jam to create your own original dessert. *One bottle makes approximately 20 servings. *After opening, store in the refrigerator and consume within one week.","category":"sweets","offers":{"@type":"Offer","url":"https://saitofoods.com/en/products/1402.html","priceCurrency":"THB","price":"299.00","availability":"https://schema.org/InStock","itemCondition":"https://schema.org/NewCondition","seller":{"@type":"Organization","name":"SAITO FOODS CO.,LTD."}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Yamasa Desert Base 1L","sku":"1402","url":"https://saitofoods.com/en/products/1402.html","image":["https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1790422077264_slot1.jpg"],"description":"Mix and swirl to create a delicious, jiggly treat♪ Mix 1:1 with chilled milk and stir for 10 seconds to make homemade sweets instantly. ●Quickly and easily create desserts in no time. ●Convenient bottle type allows you to use only the amount you need. ●Add your favorite fruits or jam to create your own original dessert. *One bottle makes approximately 20 servings. *After opening, store in the refrigerator and consume within one week.","category":"sweets","offers":{"@type":"Offer","url":"https://saitofoods.com/en/products/1402.html","priceCurrency":"THB","price":"299.00","availability":"https://schema.org/OutOfStock","itemCondition":"https://schema.org/NewCondition","seller":{"@type":"Organization","name":"SAITO FOODS CO.,LTD."}}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://saitofoods.com/"},{"@type":"ListItem","position":2,"name":"Products","item":"https://saitofoods.com/product_list.html"},{"@type":"ListItem","position":3,"name":"Yamasa Desert Base 1L","item":"https://saitofoods.com/en/products/1402.html"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
@@ -161,12 +161,12 @@
     <div class="subname">ヤマサ デザートベース 1L</div>
     <div class="price" id="price">฿299</div>
     
-    <div class="stock" id="stock">In stock</div>
+    <div class="stock out" id="stock">Out of stock</div>
     <div class="buy">
-      <div class="stepper" id="stepper">
+      <div class="stepper" id="stepper" style="display:none">
         <button type="button" onclick="chg(-1)" aria-label="-">−</button><span id="qty">1</span><button type="button" onclick="chg(1)" aria-label="+">+</button>
       </div>
-      <button type="button" class="add-btn" id="add-btn" onclick="addToCart()">Add to cart</button>
+      <button type="button" class="add-btn" id="add-btn" onclick="addToCart()" disabled>Out of stock</button>
     </div>
     <div class="added" id="added">Added to cart<a href="/cart.html">View cart ›</a></div>
     
@@ -222,7 +222,7 @@ Mix 1:1 with chilled milk and stir for 10 seconds to make homemade sweets instan
 
 <script>
 (function () {
-  var P = {"id":"7387a83a-36d2-4abc-bef8-e0d5006a8f19","lang":"en","max":1,"limit":null,"price":299,"unitPrice":null,"unitLabel":"","weight":false,"images":["https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1790422077264_slot1.jpg"],"url":"https://saitofoods.com/en/products/1402.html","title":"Yamasa Desert Base 1L","t":{"copyManual":"Copy this link","igCopied":"Link copied. Paste it into your Instagram Story or DM.","copied":"Link copied ✓","inStock":"In stock","outOfStock":"Out of stock","add":"Add to cart","added":"Added to cart","maxed":"You have reached the stock limit.","maxedLimit":"Order limit reached ({n} per order).","unavailable":"This item is currently unavailable."}};
+  var P = {"id":"7387a83a-36d2-4abc-bef8-e0d5006a8f19","lang":"en","max":0,"limit":null,"price":299,"unitPrice":null,"unitLabel":"","weight":false,"images":["https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1790422077264_slot1.jpg"],"url":"https://saitofoods.com/en/products/1402.html","title":"Yamasa Desert Base 1L","t":{"copyManual":"Copy this link","igCopied":"Link copied. Paste it into your Instagram Story or DM.","copied":"Link copied ✓","inStock":"In stock","outOfStock":"Out of stock","add":"Add to cart","added":"Added to cart","maxed":"You have reached the stock limit.","maxedLimit":"Order limit reached ({n} per order).","unavailable":"This item is currently unavailable."}};
   var SB = "https://sdjgmgyghnlpqydrnllj.supabase.co", KEY = "sb_publishable_GzbK9P2cp7FPFxrnyBjVug_IMCbjOpk";
   var qty = 1;
   try { if (!localStorage.getItem('saitofoods_lang')) localStorage.setItem('saitofoods_lang', 'en'); } catch (e) {}

@@ -848,7 +848,7 @@
       <description>日本の東フーズさんの特製タコわさび 100gです。 鼻にツーンとくるワサビが堪りません! お酒のお供に、箸休めに。</description>
       <link>https://saitofoods.com/en/products/989.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784868965002_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>125.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1147,7 +1147,7 @@
       <description>Mix and swirl to create a delicious, jiggly treat♪ Mix 1:1 with chilled milk and stir for 10 seconds to make homemade sweets instantly. ●Quickly and easily create desserts in no time. ●Convenient bottle type allows you to use only the amount you need. ●Add your favorite fruits or jam to create your own original dessert. *One bottle makes approximately 20 servings. *After opening, store in the refrigerator and consume within one week.</description>
       <link>https://saitofoods.com/en/products/1402.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1790422077264_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>299.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1291,7 +1291,7 @@
       <link>https://saitofoods.com/en/products/561.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785485838440_slot1.jpg</g:image_link>
       <g:additional_image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/01161021_587c3c20b188a.jpg</g:additional_image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>98.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1564,7 +1564,7 @@
       <description>タイ人の大好きなカニカマです。 このカニカマはサラダに入れたりしても美味しいですね。 酢醤油でご飯と食べたりも美味しいです。 冷凍です。250gパック。</description>
       <link>https://saitofoods.com/en/products/274.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785483694765_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>126.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2022,7 +2022,7 @@
       <link>https://saitofoods.com/en/products/1198.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785486836393_slot1.jpg</g:image_link>
       <g:additional_image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/10031448_66fe4c378a547.jpg</g:additional_image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>200.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2653,7 +2653,7 @@
       <description>An easy pasta dish ready in the microwave.</description>
       <link>https://saitofoods.com/en/products/1321.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/11111435_6912e756b84fa.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>89.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -3353,6 +3353,19 @@
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>Frozen Foods</g:product_type>
+    </item>
+    <item>
+      <g:id>1135</g:id>
+      <title>Deco Craft Christmas Mini Cookies</title>
+      <description>デコクラフトさんの手作りクリスマスミニクッキーです! 5種類で5つのテイスト! 1.タイティー 2.ココナツシュガー 3.ココア 4.ビーツ 5.抹茶</description>
+      <link>https://saitofoods.com/en/products/1135.html</link>
+      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1796183525166_slot1.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>50.00 THB</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Saito Foods</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>New Products</g:product_type>
     </item>
   </channel>
 </rss>
