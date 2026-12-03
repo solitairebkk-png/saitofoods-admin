@@ -94,8 +94,9 @@
     background: var(--panel); border: 1px solid var(--border); border-radius: 0 4px 4px 4px;
     padding: 14px 16px; display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 16px;
   }
-  /* ページ上下移動ボタン: ▲▼を縦に並べた1組を、右上と右下の両方に固定(2026-10-08、横並びは使いにくいとの要望) */
+  /* ページ上下移動ボタン: ▲▼を縦に並べた1組を、画面の四隅に固定(2026-10-08に右上・右下、2026-12-03に左上・左下を追加) */
   .scroll-fab-wrap { position: fixed; right: 16px; display: flex; flex-direction: column; gap: 8px; z-index: 500; }
+  .scroll-fab-wrap-left { right: auto; left: 16px; }
   .scroll-fab-wrap-top { top: 20px; }
   .scroll-fab-wrap-bottom { bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
   .scroll-fab {
@@ -671,6 +672,7 @@
     .manage-col button, .id-actions button { padding: 10px 6px; font-size: 12px; min-height: 40px; }
 
     .scroll-fab-wrap { right: 10px; }
+    .scroll-fab-wrap-left { right: auto; left: 10px; }
     .scroll-fab-wrap-top { top: 14px; }
     .scroll-fab-wrap-bottom { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
     .scroll-fab { width: 48px; height: 48px; font-size: 20px; }
@@ -693,12 +695,12 @@
   <div class="nav-links" id="nav-links" style="display:none;">
     <div class="nav-row">
       <a href="settings.html">⚙️ Settings</a>
+      <a href="stock_sync.html">🔄 Stock Sync</a>
+      <a href="product_control.html">📦 Products</a>
       <a href="local_order.html">+ New Order / คำสั่งซื้อใหม่</a>
       <a href="pos.html">🧮 POS / เครื่องคิดเงินหน้าร้าน</a>
       <a href="customer_control.html">👤 Customers</a>
       <a href="customer_history.html">🕘 History</a>
-      <a href="stock_sync.html">🔄 Stock Sync</a>
-      <a href="product_control.html">📦 Products</a>
       <a href="category_control.html">🏷️ Categories</a>
       <a href="sales_summary.html">📊 Sales Summary</a>
       <a href="delivery_map.html">🗺️ Delivery Route / เส้นทางส่งของ</a>
@@ -5259,6 +5261,14 @@ async function loadReportsList(type) {
   <button class="scroll-fab" onclick="scrollToBottom()" title="Bottom / ล่างสุด">▼</button>
 </div>
 <div class="scroll-fab-wrap scroll-fab-wrap-bottom">
+  <button class="scroll-fab" onclick="scrollToTop()" title="Top / บนสุด">▲</button>
+  <button class="scroll-fab" onclick="scrollToBottom()" title="Bottom / ล่างสุด">▼</button>
+</div>
+<div class="scroll-fab-wrap scroll-fab-wrap-left scroll-fab-wrap-top">
+  <button class="scroll-fab" onclick="scrollToTop()" title="Top / บนสุด">▲</button>
+  <button class="scroll-fab" onclick="scrollToBottom()" title="Bottom / ล่างสุด">▼</button>
+</div>
+<div class="scroll-fab-wrap scroll-fab-wrap-left scroll-fab-wrap-bottom">
   <button class="scroll-fab" onclick="scrollToTop()" title="Top / บนสุด">▲</button>
   <button class="scroll-fab" onclick="scrollToBottom()" title="Bottom / ล่างสุด">▼</button>
 </div>
