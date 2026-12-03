@@ -172,6 +172,17 @@
   #noc-consent-overlay .noc-actions button { font: inherit; font-weight: 800; font-size: 14px; border-radius: 24px; padding: 12px 18px; cursor: pointer; border: none; }
   #noc-consent-ok { background: var(--brand); color: #fff; }
   #noc-consent-back { background: #fff; color: #666; border: 1.5px solid var(--line) !important; }
+  /* シラチャ・パタヤのお客様が「店舗受け取り」を選んだときの確認ポップアップ(2026-12-03、選び間違いでウォークイン扱いになる事故の防止) */
+  #pickup-confirm-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 2200; align-items: center; justify-content: center; padding: 20px; }
+  #pickup-confirm-overlay .pc-box { background: #fff; border-radius: 14px; max-width: 440px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 22px 20px; box-shadow: 0 12px 40px rgba(0,0,0,.3); }
+  #pickup-confirm-overlay h3 { margin: 0 0 10px; font-size: 17px; color: #b26a00; }
+  #pickup-confirm-overlay .pc-main { font-size: 14px; line-height: 1.7; font-weight: 700; margin-bottom: 8px; }
+  #pickup-confirm-overlay .pc-warn { margin: 10px 0; padding: 10px 12px; border-radius: 8px; background: #fff5f4; border: 1.5px solid #e57373; font-size: 13px; line-height: 1.7; font-weight: 700; color: #7a1f1f; }
+  #pickup-confirm-overlay .pc-sub { font-size: 12px; line-height: 1.7; color: #555; margin-bottom: 8px; }
+  #pickup-confirm-overlay .pc-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  #pickup-confirm-overlay .pc-actions button { font: inherit; font-weight: 800; font-size: 14px; border-radius: 24px; padding: 12px 18px; cursor: pointer; border: none; }
+  #pickup-confirm-back { background: var(--brand); color: #fff; }
+  #pickup-confirm-ok { background: #fff; color: #666; border: 1.5px solid var(--line) !important; }
   #qr-remind-ok { background: var(--brand); color: #fff; }
   #qr-remind-back { background: #fff; color: #666; border: 1.5px solid var(--line) !important; }
   .bank-info-box, .cod-info-box { margin-top: 10px; padding: 12px; border-radius: 8px; background: var(--line-soft); font-size: 12.5px; line-height: 1.8; }
@@ -1840,10 +1851,32 @@ function populateTimeSlots(slots) {
 // ---------------- 支払い方法 ----------------
 // ---------------- 受け取り方法の切り替え(店舗受け取り / 配送) ----------------
 // 「店舗受け取り」を選ぶと、送料・ポイント・置き配などの配送向け表示を隠し、受け取り日時の選択に切り替える(2026-11-02)
+// シラチャ・パタヤのお客様が「店舗受け取り」を選んだとき、「配送ではなく店舗まで取りに来る方法です」と確認する(2026-12-03)。
+// 「店舗に取りに行きます」で true、「戻る(配送にする)」で false を返す。
+function confirmStorePickupChoice() {
+  return new Promise(function (resolve) {
+    const ov = document.getElementById('pickup-confirm-overlay');
+    if (!ov) { resolve(true); return; }
+    ov.style.display = 'flex';
+    const done = function (ok) { ov.style.display = 'none'; resolve(ok); };
+    document.getElementById('pickup-confirm-ok').onclick = function () { done(true); };
+    document.getElementById('pickup-confirm-back').onclick = function () { done(false); };
+  });
+}
+
 async function onReceiveMethodChange() {
   const was = storePickupMode;
   const el = document.getElementById('opt-store-pickup');
   const elOther = document.getElementById('opt-store-pickup-other');
+  // シラチャ・パタヤの方が店舗受け取りを選んだら確認。戻る場合は初期の「お荷物を手渡し」(配送)に戻す
+  if (!was && (customerAreaType === 'sriracha' || customerAreaType === 'pattaya') && el && el.checked) {
+    const ok = await confirmStorePickupChoice();
+    if (!ok) {
+      el.checked = false;
+      const none = document.getElementById('opt-leave-none');
+      if (none) none.checked = true;
+    }
+  }
   storePickupMode = (customerAreaType !== 'other' && !!(el && el.checked))
                  || (customerAreaType === 'other' && !!(elOther && elOther.checked));
   document.body.classList.toggle('pickup-mode', storePickupMode);
@@ -2330,6 +2363,23 @@ function initFooterMap() {
 }
 </script>
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDNH0d4VA9S0ocLKb5TiGghubIL8MigOTA&callback=initFooterMap" async defer></script>
+
+<div id="pickup-confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="pickup-confirm-title">
+  <div class="pc-box">
+    <h3 id="pickup-confirm-title">🏪 店舗受け取りでよろしいですか? / Pick up at the store?</h3>
+    <div class="pc-main">「店舗受け取り」は、お届けではなく、ご自身でバンコクの店舗までお越しいただく方法です。</div>
+    <div class="pc-warn">
+      ⚠️ ご自宅・コンドミニアムへのお届けをご希望の方は、「戻る(配送にする)」を押してください。
+    </div>
+    <div class="pc-sub">
+      "Store pickup" means you come to our store in Bangkok yourself. Your order will NOT be delivered to your home or condominium. If you would like delivery, please press "Back (use delivery)".
+    </div>
+    <div class="pc-actions">
+      <button type="button" id="pickup-confirm-back">戻る(配送にする) / Back (use delivery)</button>
+      <button type="button" id="pickup-confirm-ok">店舗に取りに行きます / Yes, I will pick up at the store</button>
+    </div>
+  </div>
+</div>
 
 <div id="noc-consent-overlay" role="dialog" aria-modal="true" aria-labelledby="noc-consent-title">
   <div class="noc-box">
