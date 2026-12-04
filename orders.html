@@ -6,7 +6,7 @@
 <title>Order Management | Saito Foods</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="chat.js?v=2"></script>
+<script src="chat.js?v=3"></script>
 <style>
   :root {
     --navy: #1c3557;
@@ -1225,6 +1225,7 @@ function startStaffChat() {
     staffChatApi = window.StaffChat.mount({
       client: supabaseClient,
       container: document.getElementById('staff-chat-body'),
+      allowChangeName: true,   // 事務所のPCは複数人で使うので、名前を選び直せるようにする
       isVisible: staffChatIsOpen,
       onUnread: ({ unread, mentions }) => {
         const b = document.getElementById('staff-chat-badge');

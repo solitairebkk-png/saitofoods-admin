@@ -79,6 +79,8 @@
     '.sc-who b{display:block;margin-bottom:8px}',
     '.sc-who select{width:100%;font-size:16px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:8px}',
     '.sc-who button{width:100%;border:0;background:#1f6f43;color:#fff;font-weight:700;font-size:16px;padding:11px;border-radius:10px;cursor:pointer}',
+    '.sc-me{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:0 0 auto;padding:5px 10px;border-bottom:1px solid #e5e7eb;background:#fff;font-size:13px}',
+    '.sc-me button{border:1px solid #cbd5e1;background:#fff;color:#1f2937;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:700;cursor:pointer}',
     '.sc-hidden{display:none!important}'
   ].join('\n');
 
@@ -168,6 +170,7 @@
 
     root.innerHTML =
       '<div class="sc-root">' +
+        '<div class="sc-me sc-hidden"><span>👤 <b></b></span><button type="button">เปลี่ยนชื่อ / Change name</button></div>' +
         '<div class="sc-list"></div>' +
         '<button type="button" class="sc-new sc-hidden">⬇ ข้อความใหม่ / New</button>' +
         '<div class="sc-status"></div>' +
@@ -195,6 +198,18 @@
       return staff.some(function (s) { return s.id === id; }) ? id : null;
     }
     function nameOf(id) { var s = staff.filter(function (x) { return x.id === id; })[0]; return s ? s.name : ''; }
+    // 名前の表示と「名前を変える」ボタン(allowChangeName のときだけ。配達アプリはメニューから変えるので出さない)
+    function showMe() {
+      var id = getMe();
+      $('.sc-me b').textContent = id ? nameOf(id) : '';
+      $('.sc-me').classList.toggle('sc-hidden', !(opts.allowChangeName && id));
+    }
+    $('.sc-me button').onclick = function () {
+      var id = getMe();
+      showWho();
+      if (id) whoSel.value = id;   // そのままOKを押せば、変えずに閉じられる
+      hidePop();
+    };
     function showWho() {
       whoSel.innerHTML = '<option value="">-- เลือกชื่อ / Choose --</option>' +
         staff.map(function (s) { return '<option value="' + esc(s.id) + '">' + esc(s.name) + '</option>'; }).join('');
@@ -205,7 +220,7 @@
       if (!id) return;
       try { localStorage.setItem(STAFF_KEY, id); } catch (_) {}
       whoBox.classList.add('sc-hidden'); bar.classList.remove('sc-hidden');
-      rerender(); notify();
+      showMe(); rerender(); notify();
     };
 
     // ---- 既読 ----
@@ -533,6 +548,7 @@
       if (r.error) { setStatus('โหลดรายชื่อไม่สำเร็จ / Could not load staff: ' + errText(r.error), true); return; }
       staff = r.data || [];
       if (!getMe()) showWho();
+      showMe();
       await loadHistory();
       ready = true;
       subscribe();
