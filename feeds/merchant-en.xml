@@ -364,7 +364,7 @@
       <link>https://saitofoods.com/en/products/1348.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/03110934_69b0d4b918f2b.jpg</g:image_link>
       <g:additional_image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784884584491_slot2.jpg</g:additional_image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>62.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -488,20 +488,6 @@
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>For lunch box</g:product_type>
-    </item>
-    <item>
-      <g:id>1205</g:id>
-      <title>Fz. Fried Burdock Root 250g Ready to Cook</title>
-      <description>The wholesale price was quite high, so I was hesitant about selling it... but after trying a sample, I thought 'I want to eat this even if it's expensive!!' So we've made an emergency restock. Children will munch away happily! Adults be warned - you won't be able to stop drinking beer. 250g per package Pairs perfectly with mayo-shichimi spice blend and noodle broth! While the powder itself contains no egg-related ingredients, it is manufactured in a facility that uses egg powder, so the product label notes possible traces of eggs and soybeans. The photo shows the plating for 250g. Cooking methods and recipe ideas are featured on our Instagram!</description>
-      <link>https://saitofoods.com/en/products/1205.html</link>
-      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785555612912_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>193.00 THB</g:price>
-      <g:sale_price>128.00 THB</g:sale_price>
-      <g:condition>new</g:condition>
-      <g:brand>Saito Foods</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>Good selling</g:product_type>
     </item>
     <item>
       <g:id>1365</g:id>
@@ -1082,7 +1068,7 @@
       <description>Frozen Thai wagyu ground beef from Ginza-do. 200g.</description>
       <link>https://saitofoods.com/en/products/577.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785489547648_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>162.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1095,7 +1081,7 @@
       <description>webサイトはコチラ! 酸味・塩味をバランスよく整えた、風味豊かなコクのある卵黄型のマヨネーズです。卵黄の風味がふわっと香り、コクのあるまろやかな味わいです。</description>
       <link>https://saitofoods.com/en/products/567.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784888831152_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>125.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1382,7 +1368,7 @@
       <description>バンコクの西南に位置する、アンパワー近くの畑で採れたココナッツの花の蜜月を、小さな工場で昔ながらの製法にこだわりをもちながら作っているココナッツシュガーです。保存料を一切使っておらずお砂糖の中でも一番GI値が低く糖尿病の方でも召し上がれます。いつものお砂糖の代わりに同じ分量でお使いください。ポータブルや30g*5のバラマキ用です!</description>
       <link>https://saitofoods.com/en/products/1208.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785483477612_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>225.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1408,7 +1394,7 @@
       <description>北海道大豆を使用した小粒の納豆です。3パックセット タレ、からし付き</description>
       <link>https://saitofoods.com/en/products/1176.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784868855340_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>60.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1434,7 +1420,7 @@
       <description>ミツカン 金のつぶ納豆の 梅酢タレ納豆です。 納得の味、品質です。</description>
       <link>https://saitofoods.com/en/products/978.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785555498929_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>74.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1785,7 +1771,7 @@
       <description>水洗いでそのまま使える黒こんにゃく250gです。 食べてみるとタイ産の物とは違って柔らかく弾力があります。 コチラの商品はチルド品です。</description>
       <link>https://saitofoods.com/en/products/1188.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784882696924_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>38.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2101,7 +2087,7 @@
       <description>ベシャメルソースから手作りしている逸品です。 鶏もも、ニンジン、しめじ、玉ねぎ、小麦粉、バター、生クリーム、牛乳、チキンスープを使用してます。調理済みの商品です。 湯銭または電子レンジで加熱してお召し上がりください。300g入り</description>
       <link>https://saitofoods.com/en/products/958.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785487763339_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>120.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2140,7 +2126,7 @@
       <description>骨なしのメダイを20g程度にカットした商品です。 照り焼きや塩焼き、少量をさっと使えるように開発しました。 味はついてません。</description>
       <link>https://saitofoods.com/en/products/994.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784878675814_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>75.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2640,7 +2626,7 @@
       <description>An easy pasta dish ready in the microwave.</description>
       <link>https://saitofoods.com/en/products/1321.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/11111435_6912e756b84fa.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>89.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2848,7 +2834,7 @@
       <description>Crispy cookies you can't stop eating once you start. Great as a souvenir for Japan!</description>
       <link>https://saitofoods.com/en/products/1202.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/07041609_68679a5f8ba27.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>65.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2861,7 +2847,7 @@
       <description>マヨンチットの名産地 ナコンナヨック発。 たわわに実ったマヨンチットで丁寧に手作りしています。 タイの高級フルーツの魅力をぎゅっと閉じ込めた上品な甘酸っぱさは日本へのお土産にもピッタリ! タイ各地の美味しい食品やOTOP認定製品の中から 選りすぐりをお届けする【メー・カノム(ตรา แม่ขนม)】からのセレクト品です。 香料/着色料/保存料不使用 開封後は賞味期限に関わらずお早めにお召し上がりください。 ※原料の種の茶色い外皮が混じることがありますが、品質に問題はなく風味や安全性を損なうものではありません。 価格: 134B 賞味期限(未開封): 製造日より12ヶ月</description>
       <link>https://saitofoods.com/en/products/1279.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/07041610_68679a8553227.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>139.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -3085,6 +3071,19 @@
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785486283135_slot1.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:price>720.00 THB</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Saito Foods</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Drink</g:product_type>
+    </item>
+    <item>
+      <g:id>850</g:id>
+      <title>ITOEN-Mugicha Barley Tea 54 sachets</title>
+      <description>伊藤園さんからブレンドではない麦茶の54袋入りパックが入荷しました。 水出し、お湯だし可能。</description>
+      <link>https://saitofoods.com/en/products/850.html</link>
+      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784883008984_slot1.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>250.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>

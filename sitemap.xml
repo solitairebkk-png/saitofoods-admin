@@ -201,11 +201,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://saitofoods.com/products/1205.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://saitofoods.com/products/1365.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -1196,6 +1191,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://saitofoods.com/products/850.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://saitofoods.com/products/768.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -1492,11 +1492,6 @@
   </url>
   <url>
     <loc>https://saitofoods.com/en/products/750.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://saitofoods.com/en/products/1205.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -2487,6 +2482,11 @@
   </url>
   <url>
     <loc>https://saitofoods.com/en/products/767.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://saitofoods.com/en/products/850.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
