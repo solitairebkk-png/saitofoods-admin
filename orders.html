@@ -6,7 +6,7 @@
 <title>Order Management | Saito Foods</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="chat.js?v=1"></script>
+<script src="chat.js?v=2"></script>
 <style>
   :root {
     --navy: #1c3557;
@@ -1198,7 +1198,7 @@ async function loadShippingSettings() {
 
 async function loadStaffList() {
   const { data, error } = await supabaseClient
-    .from('staff').select('id, name, selection_count, is_route_account').eq('is_active', true)
+    .from('staff').select('id, name, selection_count, is_route_account').eq('is_active', true).eq('is_chat_only', false)
     .order('selection_count', { ascending: false }).order('name', { ascending: true });
   if (error) { console.error('staff読み込みエラー:', error); return; }
   // 「Sriracha Deliver」のような地域専用アカウント(is_route_account)は、バンコクのプルダウンには出さない。

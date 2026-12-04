@@ -529,7 +529,7 @@
 
     // ---- 起動 ----
     (async function boot() {
-      var r = await client.rpc('delivery_app_staff_list');
+      var r = await client.rpc('chat_staff_list');
       if (r.error) { setStatus('โหลดรายชื่อไม่สำเร็จ / Could not load staff: ' + errText(r.error), true); return; }
       staff = r.data || [];
       if (!getMe()) showWho();
