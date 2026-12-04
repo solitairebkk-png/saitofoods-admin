@@ -275,7 +275,7 @@
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="i18n.js?v=20261006b"></script>
+<script src="i18n.js?v=20261204"></script>
 </head>
 <body>
 <div class="app-shell">
@@ -532,9 +532,10 @@
     <div class="card">
       <div class="sms-opt-box" id="opt-tax-box" style="display:none;">
         <label class="sms-opt-label">
-          <input type="checkbox" id="opt-tax">
-          <span><span data-i18n="cart.optTax">この注文はTAXインボイスが必要です / I need a tax invoice for this order</span><br><small id="opt-tax-company" style="color:#888;"></small></span>
+          <input type="checkbox" id="opt-tax-skip">
+          <span><span data-i18n="cart.taxSkip">この注文はTAXインボイス不要 / No tax invoice for this order</span><br><small id="opt-tax-company" style="color:#888;"></small></span>
         </label>
+        <div class="sms-opt-hint" data-i18n="cart.taxAutoNote">🧾 ご登録の会社情報でTAXインボイスを作成します。不要な場合だけチェックしてください。 / We will prepare a tax invoice with your registered company information. Tick the box only if you do not need one.</div>
       </div>
       <div class="sms-opt-box" id="opt-sms-box" style="display:none;">
         <div class="sms-opt-title" data-i18n="cart.smsBoxTitle">📱 配達完了のお知らせをSMSでも受け取りますか? / Get a delivery SMS too?</div>
@@ -722,20 +723,20 @@ function thaiMobileOf(c) {
   return null;
 }
 // 配達完了SMSのチェックボックス: タイの携帯番号があるお客様にだけ出し、前回の選択を引き継ぐ
-// TAXインボイスのチェックボックス: マイページに会社情報を登録済みのお客様にだけ出す(2026-11-02)。
-// 書類は当店の経理が作成する。選択内容は注文確定後に set_order_tax_invoice で保存する。
+// TAXインボイス: 会社情報を登録済みのお客様の注文は、基本的に「必要」(2026-12-04)。
+// データベース側で注文作成時に自動で「必要」になる。「不要」にチェックした場合だけ、注文確定後に取り消す。
 function initTaxOption() {
   const box = document.getElementById('opt-tax-box');
   if (!box || !currentCustomer) return;
   const registered = !!(currentCustomer.tax_invoice_needed && currentCustomer.tax_company_name);
   box.style.display = registered ? 'block' : 'none';
   document.getElementById('opt-tax-company').textContent = registered ? currentCustomer.tax_company_name : '';
-  if (!registered) document.getElementById('opt-tax').checked = false;
+  if (!registered) document.getElementById('opt-tax-skip').checked = false;
 }
-// 注文の保存後に呼ぶ。通信の不調に備えて1回だけやり直す。保存できたかどうかを返す。
-async function saveOrderTaxInvoice(orderId) {
+// 「不要」の場合に注文の保存後に呼ぶ。通信の不調に備えて1回だけやり直す。保存できたかどうかを返す。
+async function skipOrderTaxInvoice(orderId) {
   for (let attempt = 0; attempt < 2; attempt++) {
-    const { error } = await supabaseClient.rpc('set_order_tax_invoice', { p_order_id: orderId, p_requested: true });
+    const { error } = await supabaseClient.rpc('set_order_tax_invoice', { p_order_id: orderId, p_requested: false });
     if (!error) return true;
     await new Promise(r => setTimeout(r, 600));
   }
@@ -2155,8 +2156,8 @@ async function submitOrder() {
     // TAXインボイスのご希望(会社情報を登録済みのお客様のみ)。保存できなかった場合は、注文完了画面で知らせる。
     let taxSaveFailed = false;
     const taxBox = document.getElementById('opt-tax-box');
-    if (taxBox && taxBox.style.display !== 'none' && document.getElementById('opt-tax').checked) {
-      taxSaveFailed = !(await saveOrderTaxInvoice(orderId));
+    if (taxBox && taxBox.style.display !== 'none' && document.getElementById('opt-tax-skip').checked) {
+      taxSaveFailed = !(await skipOrderTaxInvoice(orderId));
     }
 
     sendOrderConfirmationEmail({ orderId }).catch(() => {});
@@ -2169,7 +2170,7 @@ async function submitOrder() {
     pointsToUse = 0;
     localStorage.removeItem('saitofoods_cart');
     sessionStorage.removeItem(ADDTO_STORAGE_KEY);
-    ['opt-leave-no-contact', 'opt-leave-with-contact', 'opt-no-change', 'opt-store-pickup', 'opt-store-pickup-other'].forEach(id => {
+    ['opt-leave-no-contact', 'opt-leave-with-contact', 'opt-no-change', 'opt-store-pickup', 'opt-store-pickup-other', 'opt-tax-skip'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.checked = false;
     });
@@ -2234,8 +2235,15 @@ async function submitOutOfAreaOrder() {
     if (rpcErr) throw rpcErr;
 
     const orderId = result.order_id;
+    // TAXインボイス「不要」にチェックした場合は取り消す
+    let taxSaveFailed = false;
+    const taxBox = document.getElementById('opt-tax-box');
+    if (taxBox && taxBox.style.display !== 'none' && document.getElementById('opt-tax-skip').checked) {
+      taxSaveFailed = !(await skipOrderTaxInvoice(orderId));
+    }
     sendOrderConfirmationEmail({ orderId }).catch(() => {});
     showOutOfAreaSuccess({ orderId });
+    if (taxSaveFailed) { document.getElementById('success-note').innerHTML += '<br><b style="color:#c62828;">' + i18nText('cart.taxSaveFailed') + '</b>'; }
 
     cart = [];
     localStorage.removeItem('saitofoods_cart');
