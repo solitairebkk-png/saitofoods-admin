@@ -337,7 +337,7 @@
             <div class="form-hint" style="margin-bottom:14px;" data-i18n="my.resetHint">新しいパスワードを設定してください。</div>
             <div class="form-group">
               <label data-i18n="my.newPasswordLabel">新しいパスワード</label>
-              <input type="password" class="form-input" id="reset-password" placeholder="6文字以上">
+              <input type="password" class="form-input" id="reset-password" placeholder="10文字以上・英数字を混ぜる" data-i18n-placeholder="my.pwPlaceholder">
             </div>
             <div class="form-group">
               <label data-i18n="my.passwordConfirmLabel">パスワード(確認)</label>
@@ -348,7 +348,7 @@
           <div class="auth-panel-inner" id="panel-recover">
             <div class="form-hint" style="margin-bottom:14px;" data-i18n="my.recoverHint">iCloud(@icloud.com / @me.com / @mac.com)のメールアドレスは、確認メールやパスワード再設定メールが届かないことがあります。ご登録のメールアドレス・お名前・電話番号が当店の登録内容と一致すると、メールなしでお手続きできます。</div>
             <div class="form-group">
-              <label data-i18n="my.signupEmailLabel">ご登録のメールアドレス</label>
+              <label data-i18n="my.signupEmailLabel">メールアドレス</label>
               <input type="email" class="form-input" id="recover-email" placeholder="taro@icloud.com">
             </div>
             <div class="form-group">
@@ -368,7 +368,7 @@
             <div class="form-group">
               <label data-i18n="my.newPasswordLabel">新しいパスワード</label>
               <div class="password-field">
-                <input type="password" class="form-input" id="recover-password" placeholder="6文字以上">
+                <input type="password" class="form-input" id="recover-password" placeholder="10文字以上・英数字を混ぜる" data-i18n-placeholder="my.pwPlaceholder">
                 <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('recover-password', this)">👁</button>
               </div>
             </div>
@@ -386,10 +386,10 @@
           </div>
           <div class="auth-panel-inner" id="panel-signup">
             <div class="form-hint" style="margin-bottom:14px;" data-i18n="my.signupHint">
-              ご登録済みのメールアドレスで、初めてログインするためのパスワードを設定してください。これまでのご注文履歴・ポイント残高がそのまま引き継がれます。
+              新規のお客様は、これからご利用になるメールアドレスを入力してください。以前の旧サイトをご利用だった方は、そのときのメールアドレスで登録すると、ご注文履歴・ポイント残高が引き継がれます。
             </div>
             <div class="form-group">
-              <label data-i18n="my.signupEmailLabel">ご登録のメールアドレス</label>
+              <label data-i18n="my.signupEmailLabel">メールアドレス</label>
               <input type="email" class="form-input" id="signup-email" placeholder="taro@example.com" oninput="checkIcloudNotice()">
               <div id="icloud-notice" data-i18n-html="my.icloudNotice" style="display:none;margin-top:8px;padding:10px 12px;border-radius:8px;background:#FFF4D6;border:1px solid #E8C468;color:#6B4E10;font-size:12.5px;line-height:1.6;"></div>
             </div>
@@ -409,7 +409,7 @@
             <div class="form-group">
               <label data-i18n="my.newPasswordLabel">新しいパスワード</label>
               <div class="password-field">
-                <input type="password" class="form-input" id="signup-password" placeholder="6文字以上">
+                <input type="password" class="form-input" id="signup-password" placeholder="10文字以上・英数字を混ぜる" data-i18n-placeholder="my.pwPlaceholder">
                 <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('signup-password', this)">👁</button>
               </div>
             </div>
@@ -472,7 +472,7 @@
             <div class="form-group">
               <label data-i18n="my.newPasswordLabelEn">新しいパスワード / New Password</label>
               <div class="password-field">
-                <input type="password" class="form-input" id="new-password-input" placeholder="6文字以上">
+                <input type="password" class="form-input" id="new-password-input" placeholder="10文字以上・英数字を混ぜる" data-i18n-placeholder="my.pwPlaceholder">
                 <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('new-password-input', this)">👁</button>
               </div>
             </div>
@@ -713,6 +713,18 @@ function hideAuthMsg() {
   el.textContent = '';
   el.className = 'auth-msg';
 }
+// 登録・パスワード更新時のエラーを日本語に直す(Supabaseの英語メッセージをそのまま出さない)。
+function isWeakPasswordError(error) {
+  const msg = String((error && error.message) || '').toLowerCase();
+  return (error && error.code === 'weak_password') || msg.includes('weak') || msg.includes('easy to guess');
+}
+function authErrorText(error, fallbackPrefix) {
+  if (isWeakPasswordError(error)) return i18nText('my.pwWeak');
+  const msg = String((error && error.message) || '').toLowerCase();
+  if (msg.includes('already registered') || msg.includes('already been registered')) return i18nText('my.alreadyRegistered');
+  if (msg.includes('rate limit') || (error && error.status === 429)) return i18nText('my.tooManyRequests');
+  return fallbackPrefix + (error && error.message ? error.message : '');
+}
 async function login() {
   const email = document.getElementById('login-email').value.trim();
   const password = document.getElementById('login-password').value;
@@ -750,7 +762,7 @@ async function signup() {
   // iCloud系はメールが届かず、メールなしの手続き(電話番号での照合)が必要になるため電話番号を必須にする。
   if (isIcloudAddress(email) && tel.replace(/\D/g, '').length < 9) { showAuthMsg(i18nText('my.signupTelRequired'), true); return; }
   if (isIcloudAddress(email) && (hasJapaneseChars(familyName) || hasJapaneseChars(firstName))) { showAuthMsg(i18nText('my.nameRomajiError'), true); return; }
-  if (password.length < 6) { showAuthMsg('パスワードは6文字以上にしてください。', true); return; }
+  if (password.length < 6) { showAuthMsg(i18nText('my.pwTooShort'), true); return; }
   if (password !== confirm) { showAuthMsg('パスワードが一致しません。', true); return; }
   const btn = document.getElementById('signup-btn');
   btn.disabled = true;
@@ -766,7 +778,15 @@ async function signup() {
     options: { emailRedirectTo: location.href.split('#')[0].split('?')[0] },
   });
   btn.disabled = false;
-  if (error) { showAuthMsg('登録に失敗しました: ' + error.message, true); return; }
+  if (error) { showAuthMsg(authErrorText(error, '登録に失敗しました: '), true); return; }
+  // 登録済み(確認済み)のメールアドレスで再度signUpすると、エラーにならず確認メールも送られず、
+  // data.user.identities が空で返る。その場合は「確認メールを送った」と案内せず、ログイン/再設定へ誘導する。
+  if (!data.session && data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+    document.getElementById('login-email').value = email;
+    switchAuthTab('login');
+    showAuthMsg(i18nText('my.alreadyRegistered'), true);
+    return;
+  }
   if (!data.session) {
     if (isIcloudAddress(email)) {
       // iCloud系は確認メールが届かないことが多いので、入力内容を引き継いで、メールなしの手続きフォームへ案内する。
@@ -797,7 +817,7 @@ async function recoverAccount() {
   if (!email || !familyName || !firstName || !tel) { showAuthMsg(i18nText('my.recoverNeedAll'), true); return; }
   if (!isIcloudAddress(email)) { showAuthMsg(i18nText('my.recoverNotApple'), true); return; }
   if (hasJapaneseChars(familyName) || hasJapaneseChars(firstName)) { showAuthMsg(i18nText('my.nameRomajiError'), true); return; }
-  if (password && password.length < 6) { showAuthMsg('パスワードは6文字以上にしてください。', true); return; }
+  if (password && password.length < 6) { showAuthMsg(i18nText('my.pwTooShort'), true); return; }
   if (password !== confirm) { showAuthMsg('パスワードが一致しません。', true); return; }
   const btn = document.getElementById('recover-btn');
   btn.disabled = true;
@@ -824,7 +844,7 @@ async function recoverAccount() {
   }
   const code = result && result.code;
   if (code === 'locked') { showAuthMsg(i18nText('my.recoverLocked'), true); return; }
-  if (code === 'weak_password') { showAuthMsg('パスワードは6文字以上にしてください。', true); return; }
+  if (code === 'weak_password') { showAuthMsg(i18nText('my.pwWeak'), true); return; }
   if (code === 'not_supported') { showAuthMsg(i18nText('my.recoverNotApple'), true); return; }
   if (code === 'manual_required') { showAuthMsg(i18nText('my.recoverManual'), true); return; }
   showAuthMsg(i18nText('my.recoverError'), true);
@@ -874,13 +894,13 @@ async function submitNewPassword() {
   const password = document.getElementById('reset-password').value;
   const confirm = document.getElementById('reset-password-confirm').value;
   hideAuthMsg();
-  if (password.length < 6) { showAuthMsg('パスワードは6文字以上にしてください。', true); return; }
+  if (password.length < 6) { showAuthMsg(i18nText('my.pwTooShort'), true); return; }
   if (password !== confirm) { showAuthMsg('パスワードが一致しません。', true); return; }
   const btn = document.getElementById('reset-btn');
   btn.disabled = true;
   const { error } = await supabaseClient.auth.updateUser({ password });
   btn.disabled = false;
-  if (error) { showAuthMsg('更新に失敗しました: ' + error.message, true); return; }
+  if (error) { showAuthMsg(authErrorText(error, '更新に失敗しました: '), true); return; }
   const { data: { session } } = await supabaseClient.auth.getSession();
   if (session) await loadMyPage(session.user);
 }
@@ -1829,13 +1849,13 @@ function togglePasswordChangeForm() {
 async function submitPasswordChange() {
   const newPassword = document.getElementById('new-password-input').value;
   const confirmPassword = document.getElementById('new-password-confirm-input').value;
-  if (newPassword.length < 6) { showProfileMsg('パスワードは6文字以上にしてください。', true); return; }
+  if (newPassword.length < 6) { showProfileMsg(i18nText('my.pwTooShort'), true); return; }
   if (newPassword !== confirmPassword) { showProfileMsg('パスワードが一致しません。', true); return; }
   const btn = document.getElementById('password-change-btn');
   btn.disabled = true;
   const { error } = await supabaseClient.auth.updateUser({ password: newPassword });
   btn.disabled = false;
-  if (error) { showProfileMsg('変更に失敗しました: ' + error.message, true); return; }
+  if (error) { showProfileMsg(authErrorText(error, '変更に失敗しました: '), true); return; }
   showProfileMsg('パスワードを変更しました。');
   document.getElementById('new-password-input').value = '';
   document.getElementById('new-password-confirm-input').value = '';
