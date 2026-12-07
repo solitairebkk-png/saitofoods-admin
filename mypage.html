@@ -506,6 +506,16 @@
             </select>
             <div class="form-hint" id="profile-sms-hint"></div>
           </div>
+          <div class="form-group" id="profile-receive-group" style="background:#fff8e1;border:2px solid #f0b400;border-radius:12px;padding:12px 14px;">
+            <label>🤝 基本のお受け取り方法 / Default way to receive your order</label>
+            <select class="form-input" id="profile-receive" onchange="saveReceiveMethod()">
+              <option value="">毎回選ぶ / Choose each time</option>
+              <option value="hand">🤝 お荷物を手渡し / Hand it to me</option>
+              <option value="leave_call">📞 置き配で電話連絡 / Leave at the table, call me</option>
+              <option value="leave_nocall">🔕 置き配で電話連絡不要 / Leave at the table, no call</option>
+            </select>
+            <div class="form-hint" id="profile-receive-hint">選ぶとすぐに保存され、ご注文画面で最初から選ばれた状態になります(ご注文ごとに変更することもできます)。 / Saved as soon as you choose. It will be pre-selected on the order screen (you can still change it for each order).</div>
+          </div>
           <div class="form-group">
             <label data-i18n="my.address1Label">住所1</label>
             <input type="text" class="form-input" id="profile-address1">
@@ -1001,7 +1011,7 @@ async function loadMyPage(user) {
   await supabaseClient.rpc('sync_own_email');
   let { data: customerRow, error } = await supabaseClient
     .from('customers')
-    .select('id, family_name, first_name, point_balance, last_purchase_date, email, tel1, address1, address2, area_id, condo_name, sms_notify, tax_invoice_needed, tax_company_name, tax_company_address, tax_company_tel, tax_id, tax_branch_type, tax_branch_no')
+    .select('id, family_name, first_name, point_balance, last_purchase_date, email, tel1, address1, address2, area_id, condo_name, sms_notify, preferred_receive_method, receive_method_locked, tax_invoice_needed, tax_company_name, tax_company_address, tax_company_tel, tax_id, tax_branch_type, tax_branch_no')
     .eq('auth_user_id', user.id)
     .single();
   if ((error || !customerRow) && user.email) {
@@ -1035,7 +1045,7 @@ async function loadMyPage(user) {
       if (attempt > 0) await sleep(500 * attempt);
       const retry = await supabaseClient
         .from('customers')
-        .select('id, family_name, first_name, point_balance, last_purchase_date, email, tel1, address1, address2, area_id, condo_name, sms_notify, tax_invoice_needed, tax_company_name, tax_company_address, tax_company_tel, tax_id, tax_branch_type, tax_branch_no')
+        .select('id, family_name, first_name, point_balance, last_purchase_date, email, tel1, address1, address2, area_id, condo_name, sms_notify, preferred_receive_method, receive_method_locked, tax_invoice_needed, tax_company_name, tax_company_address, tax_company_tel, tax_id, tax_branch_type, tax_branch_no')
         .eq('auth_user_id', user.id)
         .single();
       customerRow = retry.data;
@@ -1091,6 +1101,7 @@ async function loadMyPage(user) {
   document.getElementById('profile-tel1').value = customerRow.tel1 || '';
   document.getElementById('profile-sms').value = customerRow.sms_notify || '';
   updateSmsHint();
+  fillReceiveMethod(customerRow);
   document.getElementById('profile-address1').value = customerRow.address1 || '';
   document.getElementById('profile-address2').value = customerRow.address2 || '';
   fillTaxForm(customerRow);
@@ -1781,6 +1792,46 @@ async function saveSmsNotify() {
   if (error) { showProfileMsg(i18nText('my.smsSaveFailed') + error.message, true); return; }
   if (currentCustomer) currentCustomer.sms_notify = lang;
   showProfileMsg(i18nText('my.smsSaved'));
+}
+// 基本のお受け取り方法(手渡し/置き配)。スタッフが固定したお客様は変更できず、案内文を出す
+const RECEIVE_METHOD_LABELS = {
+  hand: '🤝 お荷物を手渡し / Hand it to me',
+  leave_call: '📞 置き配で電話連絡 / Leave at the table, call me',
+  leave_nocall: '🔕 置き配で電話連絡不要 / Leave at the table, no call',
+};
+const RECEIVE_HINT_DEFAULT = '選ぶとすぐに保存され、ご注文画面で最初から選ばれた状態になります(ご注文ごとに変更することもできます)。 / Saved as soon as you choose. It will be pre-selected on the order screen (you can still change it for each order).';
+function fillReceiveMethod(c) {
+  const sel = document.getElementById('profile-receive');
+  const hint = document.getElementById('profile-receive-hint');
+  if (!sel || !hint) return;
+  sel.value = c.preferred_receive_method || '';
+  if (c.receive_method_locked) {
+    sel.disabled = true;
+    hint.textContent = 'お受け取り方法は店舗側で「' + (RECEIVE_METHOD_LABELS[c.preferred_receive_method] || '') + '」に設定されています。変更をご希望の場合は店舗までご連絡ください。 / Your receiving method is set by our store. Please contact us if you would like to change it.';
+  } else {
+    sel.disabled = false;
+    hint.textContent = RECEIVE_HINT_DEFAULT;
+  }
+}
+// 選んだ瞬間に保存する(専用RPC経由。スタッフ固定中はサーバー側でも変更を拒否する)
+async function saveReceiveMethod() {
+  const sel = document.getElementById('profile-receive');
+  const method = sel.value || null;
+  const { error } = await supabaseClient.rpc('set_my_receive_method', { p_method: method });
+  if (error) {
+    if ((error.message || '').includes('RECEIVE_METHOD_LOCKED')) {
+      const { data } = await supabaseClient.from('customers')
+        .select('preferred_receive_method, receive_method_locked').eq('id', currentCustomer.id).single();
+      if (data) { Object.assign(currentCustomer, data); fillReceiveMethod(currentCustomer); }
+      showProfileMsg('お受け取り方法は店舗側で設定されているため、変更できません / This setting is managed by our store and cannot be changed.', true);
+    } else {
+      showProfileMsg('保存に失敗しました / Could not save: ' + error.message, true);
+      fillReceiveMethod(currentCustomer);
+    }
+    return;
+  }
+  if (currentCustomer) currentCustomer.preferred_receive_method = method;
+  showProfileMsg('基本のお受け取り方法を保存しました / Saved');
 }
 async function saveProfile() {
   const familyName = document.getElementById('profile-family-name').value.trim();

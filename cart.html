@@ -411,6 +411,7 @@
         <div class="delivery-opts-list">
           <div class="leave-group">
             <div class="leave-title" data-i18n="cart.leaveTitle">お受け取り方法 / How would you like to receive your order?</div>
+            <div id="receive-locked-note" style="display:none;background:#fff8e1;border:1.5px solid #f0b400;border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.6;margin-bottom:8px;">お受け取り方法は店舗側で設定されています(変更をご希望の場合は店舗までご連絡ください)。 / Your receiving method is set by our store. Please contact us if you would like to change it.</div>
             <label class="leave-opt hand">
               <input type="radio" name="leave-opt" id="opt-leave-none" checked>
               <span class="lo-body"><span class="lo-badge" data-i18n="cart.leaveNoneBadge">🤝 お荷物を手渡し</span><span class="lo-text" data-i18n="cart.leaveNone">置き配しない(直接お渡し) / No — hand it to me</span></span>
@@ -756,10 +757,34 @@ function initSmsOption() {
   document.getElementById('opt-sms-to').textContent = '→ ' + num;
 }
 
+// マイページの「基本のお受け取り方法」を、最初から選ばれた状態にする。
+// スタッフが固定したお客様は、他の置き配/手渡しの選択肢を選べなくする(店舗受け取りは選べる)。
+// 固定はサーバー側(orders作成時)でも強制されるので、ここは表示上の案内。
+function initReceiveMethodOption() {
+  if (!currentCustomer) return;
+  const map = { hand: 'opt-leave-none', leave_call: 'opt-leave-with-contact', leave_nocall: 'opt-leave-no-contact' };
+  const chosenId = map[currentCustomer.preferred_receive_method];
+  if (!chosenId) return;
+  const chosen = document.getElementById(chosenId);
+  if (chosen) chosen.checked = true;
+  if (currentCustomer.receive_method_locked) {
+    Object.keys(map).forEach(k => {
+      const el = document.getElementById(map[k]);
+      if (el && map[k] !== chosenId) {
+        el.disabled = true;
+        const lbl = el.closest('label');
+        if (lbl) lbl.style.opacity = '0.45';
+      }
+    });
+    const note = document.getElementById('receive-locked-note');
+    if (note) note.style.display = 'block';
+  }
+}
+
 async function loadCustomerAndInit(userId) {
   const { data: rows, error } = await supabaseClient
     .from('customers')
-    .select('id, family_name, first_name, tel1, tel2, email, address1, address2, area_id, point_balance, condo_name, sms_notify, tax_invoice_needed, tax_company_name')
+    .select('id, family_name, first_name, tel1, tel2, email, address1, address2, area_id, point_balance, condo_name, sms_notify, preferred_receive_method, receive_method_locked, tax_invoice_needed, tax_company_name')
     .eq('auth_user_id', userId);
 
   if (error || !rows || rows.length === 0) {
@@ -775,6 +800,7 @@ async function loadCustomerAndInit(userId) {
   initPointsUI();
   initSmsOption();
   initTaxOption();
+  initReceiveMethodOption();
   await checkAddToOrderMode();
 }
 
