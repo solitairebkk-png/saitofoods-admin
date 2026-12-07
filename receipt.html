@@ -185,6 +185,15 @@
   .call-flag.need { background: #000; color: #fff; }
   .call-flag.noneed { background: #fff; color: #000; }
   .call-flag .sub { display: block; font-size: 12px; font-weight: 700; }
+  /* 手渡し固定のお客様(スタッフ用の伝票のみ)。小計・送料・ポイントの左の空きスペースに出す。
+     白黒印刷でも目立つよう、黒地に白文字・二重の太枠・大きめの文字にする */
+  .totals-wrap { display: flex; gap: 14px; align-items: stretch; }
+  .totals-wrap .totals-box { flex: 0 0 260px; margin-left: auto; }
+  .hand-flag { display: none; flex: 1 1 auto; background: #000; color: #fff; border-radius: 8px; outline: 3px solid #000; outline-offset: 3px; padding: 8px 10px; margin: 3px; text-align: center; font-weight: 900; line-height: 1.35; flex-direction: column; justify-content: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .hand-flag.call { background: #fff; color: #000; border: 4px solid #000; outline: none; }
+  .hand-flag.nocall { background: #fff; color: #000; border: 3px dashed #000; outline: none; }
+  .hand-flag .th { display: block; font-size: 17px; }
+  .hand-flag .en { display: block; font-size: 13px; font-weight: 800; margin-top: 4px; }
   /* お客様コメントは見落とし防止のため、他の項目より目立たせる(2026-10-02 要望)。
      太字・大きめの文字・太い黒枠。白黒印刷でも目立つよう色に頼らない。 */
   /* TAXインボイスが必要なお客様の目印(2026-11-02)。スタッフが配送時に気づけるよう、スタッフ表示でだけ出す。
@@ -325,12 +334,16 @@
         <tbody id="f-items-body"></tbody>
       </table>
 
-      <div class="totals-box">
-        <div class="t-row"><span>Subtotal</span><span id="f-subtotal"></span></div>
-        <div class="t-row"><span>Shipping</span><span id="f-shipping"></span></div>
-        <div class="t-row discount" id="f-discount-row" style="display:none;"><span id="f-discount-label"></span><span id="f-discount-amount"></span></div>
-        <div class="t-row discount" id="f-points-used-row" style="display:none;"><span>Points used</span><span id="f-points-used-amount"></span></div>
-        <div class="t-row grand"><span>Total</span><span id="f-total"></span></div>
+      <div class="totals-wrap">
+        <!-- 手渡し固定のお客様(スタッフ用の伝票のみ)の警告。小計などの左の空きスペースに出す -->
+        <div class="hand-flag" id="f-hand-flag"></div>
+        <div class="totals-box">
+          <div class="t-row"><span>Subtotal</span><span id="f-subtotal"></span></div>
+          <div class="t-row"><span>Shipping</span><span id="f-shipping"></span></div>
+          <div class="t-row discount" id="f-discount-row" style="display:none;"><span id="f-discount-label"></span><span id="f-discount-amount"></span></div>
+          <div class="t-row discount" id="f-points-used-row" style="display:none;"><span>Points used</span><span id="f-points-used-amount"></span></div>
+          <div class="t-row grand"><span>Total</span><span id="f-total"></span></div>
+        </div>
       </div>
 
       <div class="weight-note" id="f-weight-note" style="display:none;"></div>
@@ -551,7 +564,7 @@ async function loadReceipt() {
       subtotal, shipping_cost, coupon_code, discount_amount, points_used, total_amount, comment, staff_message_ja, staff_message_th, created_at, area_name,
       delivery_leave_at_table, delivery_no_contact, delivery_leave_at_front, delivery_payment_at_front, delivery_no_change,
       is_cancelled, is_wholesale, wholesale_restaurant_name,
-      customers!customer_id ( family_name, first_name, tel1, tel2, email, address1, address2, point_balance, last_purchase_date, tax_invoice_needed, tax_company_name, tax_id, tax_branch_type, tax_branch_no, areas ( name ) ),
+      customers!customer_id ( family_name, first_name, tel1, tel2, email, address1, address2, point_balance, last_purchase_date, tax_invoice_needed, tax_company_name, tax_id, tax_branch_type, tax_branch_no, preferred_receive_method, receive_method_locked, areas ( name ) ),
       order_items ( product_name_snapshot, sale_type, quantity, unit_price, price, total_price, products ( name_en, name_th, unit_label, storage_type ) )
     `)
     .eq('id', orderId)
@@ -847,6 +860,27 @@ function renderReceipt(order) {
       callNote.innerHTML = '📞 ต้องโทรแจ้งลูกค้าเมื่อถึง!<span class="sub">วางบนโต๊ะเดลิเวอรี่ แล้วโทรบอกลูกค้าว่าของมาถึงแล้ว</span>';
     }
     callNote.style.display = 'block';
+  }
+  // 受け取り方法(手渡し / 置き配+電話 / 置き配・電話なし)を、小計・送料・ポイントの左の空きスペースに大きく表示する(スタッフ用の伝票のみ)。
+  // 白黒印刷でも区別できるよう、手渡し=黒地に白文字、置き配+電話=太い実線の枠、置き配・電話なし=破線の枠。
+  // 手渡し固定のお客様は、置き配しないよう注意書きを足す。
+  if (isStaffView && order.order_type === 'delivery' && !order.is_store_pickup && !isWholesale) {
+    const handFlag = document.getElementById('f-hand-flag');
+    if (order.delivery_leave_at_table && order.delivery_no_contact) {
+      handFlag.className = 'hand-flag nocall';
+      handFlag.innerHTML = '<span class="th">🔕 วางบนโต๊ะเดลิเวอรี่<br>ไม่ต้องโทรแจ้ง</span>'
+        + '<span class="en">LEAVE AT TABLE<br>do NOT call</span>';
+    } else if (order.delivery_leave_at_table) {
+      handFlag.className = 'hand-flag call';
+      handFlag.innerHTML = '<span class="th">📞 วางบนโต๊ะเดลิเวอรี่<br>และต้องโทรแจ้ง</span>'
+        + '<span class="en">LEAVE AT TABLE<br>AND CALL the customer</span>';
+    } else {
+      const locked = !!(c.receive_method_locked && c.preferred_receive_method === 'hand');
+      handFlag.className = 'hand-flag hand';
+      handFlag.innerHTML = '<span class="th">🤝 ส่งให้ลูกค้าด้วยมือ' + (locked ? '<br>เท่านั้น!!<br>ห้ามวางไว้ที่โต๊ะ' : '') + '</span>'
+        + '<span class="en">HAND OVER IN PERSON' + (locked ? '<br>DO NOT leave at the table' : '') + '</span>';
+    }
+    handFlag.style.display = 'flex';
   }
   const deliveryFlagDefs = [
     { key: 'delivery_leave_at_front', th: 'ฝากไว้ที่ Front / นิติบุคคล' },

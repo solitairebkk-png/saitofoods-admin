@@ -807,6 +807,15 @@ function callBadge(o) {
 // 置き配(連絡なし)の注文は、お客様に事前振込み+スリップのアップロードをお願いしている。
 // スリップが届いていない場合は荷物を持ち帰ることがあるため、届いているかどうかを大きく表示する。
 // TAXインボイスが必要なお客様の目印(2026-11-02)。書類は経理が作成する。会社情報そのものは配送アプリには渡さない。
+// 受け取り方法が「手渡し」で固定されているお客様(2026-12-07)。置き配せず、必ず本人に手渡すよう、カードの一番上に大きく表示する。
+function handLockBanner(o) {
+  const c = o.customers;
+  if (!(c && c.receive_method_locked && c.preferred_receive_method === 'hand')) return '';
+  return '<div style="background:#c62828;color:#fff;border:3px solid #7f0000;border-radius:10px;padding:12px 10px;margin:0 0 8px;text-align:center;font-weight:900;font-size:19px;line-height:1.4;">'
+    + '🤝 ต้องส่งให้ลูกค้าด้วยมือเท่านั้น!!<br>ห้ามวางไว้ที่โต๊ะ'
+    + '<small style="display:block;font-size:12px;font-weight:700;margin-top:4px;">ลูกค้าท่านนี้ต้องส่งมอบด้วยมือเท่านั้น ห้ามวางทิ้งไว้ / MUST hand over in person — do NOT leave it</small></div>';
+}
+
 function taxInvoiceBanner(o) {
   if (!o.tax_invoice_needed) return '';
   return '<div class="taxinv">🧾 ลูกค้าต้องการใบกำกับภาษี (TAX INVOICE)<small>TAXインボイスが必要なお客様です(経理が作成)</small></div>';
@@ -880,6 +889,7 @@ function renderTodo(list) {
     const isBusy = !!busy[o.id];
     return `
     <div class="card ${o.delivery_no_contact ? 'nocall' : 'call'}" data-id="${escapeHtml(o.id)}">
+      ${handLockBanner(o)}
       <div class="name">${escapeHtml(customerLabel(o))}</div>
       <div class="addr">${escapeHtml(addressLabel(o))}</div>
       ${navHtml(o)}
