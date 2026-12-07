@@ -453,6 +453,7 @@
       <label><span class="th">ความต้องการด้านการจัดส่ง</span>Delivery preferences</label>
       <div class="delivery-opts-list">
         <div class="leave-group">
+          <div id="receive-lock-banner" style="display:none;border-radius:10px;padding:14px 12px;margin-bottom:10px;text-align:center;line-height:1.5;"></div>
           <div class="leave-title">วางบนโต๊ะเดลิเวอรี่หรือไม่ / Leave at delivery table?</div>
           <label class="leave-opt">
             <input type="radio" name="leave-opt" id="opt-leave-none" checked>
@@ -690,7 +691,7 @@ async function searchCustomer() {
 
   const { data, error } = await supabaseClient
     .from('customers')
-    .select('id, family_name, first_name, email, tel1, address1, address2, area_id, point_balance, areas ( name )')
+    .select('id, family_name, first_name, email, tel1, address1, address2, area_id, point_balance, preferred_receive_method, receive_method_locked, areas ( name )')
     .or(`tel1.ilike.%${q}%,family_name.ilike.%${q}%,first_name.ilike.%${q}%,address1.ilike.%${q}%,address2.ilike.%${q}%`)
     .limit(20);
 
@@ -905,7 +906,67 @@ function effectiveCustomer() {
 
 // お客様を選んだ(または選び直した・解除した)時に呼ぶ。エリアに応じて
 // 「時間帯のプルダウン」と「コンドミニアムのプルダウン」を切り替える。
+// 受け取り方法が固定されたお客様(customers.receive_method_locked)は、変更できないようにして大きな警告を出す。
+// 固定されていないお客様・未選択・Walk-inの時は、通常の選択に戻す。
+function applyReceiveLock() {
+  const ids = { hand: 'opt-leave-none', leave_call: 'opt-leave-with-contact', leave_nocall: 'opt-leave-no-contact' };
+  const banner = document.getElementById('receive-lock-banner');
+  const front = document.getElementById('opt-leave-at-front');
+  if (!banner) return;
+  // いったん通常の状態に戻す
+  Object.keys(ids).forEach(k => {
+    const el = document.getElementById(ids[k]);
+    if (!el) return;
+    el.disabled = false;
+    const lbl = el.closest('label');
+    if (lbl) { lbl.style.opacity = ''; lbl.style.outline = ''; lbl.style.fontWeight = ''; }
+  });
+  if (front) front.disabled = false;
+  banner.style.display = 'none';
+
+  const c = selectedCustomer;
+  const m = c && c.receive_method_locked ? c.preferred_receive_method : null;
+  if (!m || !ids[m]) return;
+
+  Object.keys(ids).forEach(k => {
+    const el = document.getElementById(ids[k]);
+    if (!el) return;
+    const lbl = el.closest('label');
+    if (k === m) {
+      el.checked = true;
+      if (lbl) { lbl.style.outline = '4px solid #c62828'; lbl.style.fontWeight = '800'; }
+    } else {
+      el.checked = false;
+      el.disabled = true;
+      if (lbl) lbl.style.opacity = '0.35';
+    }
+  });
+  if (m === 'hand' && front) { front.checked = false; front.disabled = true; } // 手渡し固定の時は「フロントに預ける」も選べない
+
+  const texts = {
+    hand: {
+      bg: '#c62828', fg: '#fff',
+      main: '🤝 ต้องส่งให้ลูกค้าด้วยมือเท่านั้น!! ห้ามวางไว้ที่โต๊ะ<br>MUST HAND OVER IN PERSON — DO NOT leave at the table',
+    },
+    leave_call: {
+      bg: '#e65100', fg: '#fff',
+      main: '📞 วางบนโต๊ะเดลิเวอรี่ และต้องโทรแจ้งลูกค้า<br>Leave at the table AND CALL the customer',
+    },
+    leave_nocall: {
+      bg: '#2e7d32', fg: '#fff',
+      main: '🔕 วางบนโต๊ะเดลิเวอรี่ ไม่ต้องโทรแจ้ง<br>Leave at the table — do NOT call',
+    },
+  };
+  const t = texts[m];
+  banner.style.background = t.bg;
+  banner.style.color = t.fg;
+  banner.innerHTML = `<div style="font-size:18px;font-weight:900;">${t.main}</div>`
+    + `<div style="font-size:12px;margin-top:6px;opacity:.95;">ลูกค้ารายนี้ร้านตั้งค่าไว้ — เปลี่ยนไม่ได้ / Set by the store for this customer — cannot be changed</div>`;
+  banner.style.display = 'block';
+}
+
 async function applyCustomerAreaMode() {
+  applyReceiveLock();
   if (editingOrderId) return;
   const customer = effectiveCustomer();
   const type = (customer && !document.getElementById('is-walkin').checked) ? areaTypeOfCustomer(customer) : null;
@@ -1451,7 +1512,7 @@ async function loadOrderForEdit(orderId) {
       subtotal, total_amount, paid_amount, payment_status, coupon_code, discount_amount, points_used,
       delivery_leave_at_table, delivery_no_contact, delivery_leave_at_front, delivery_payment_at_front, delivery_no_change,
       walkin_nationality, walkin_age_bracket, walkin_gender,
-      customers!customer_id ( id, family_name, first_name, tel1, tel2, email, address1, address2, area_id, point_balance, sms_notify ),
+      customers!customer_id ( id, family_name, first_name, tel1, tel2, email, address1, address2, area_id, point_balance, sms_notify, preferred_receive_method, receive_method_locked ),
       order_items ( product_id, product_name_snapshot, sale_type, quantity, unit_price, price, total_price, products ( unit_label, name_en, name_th ) )
     `)
     .eq('id', orderId)
@@ -1589,6 +1650,7 @@ async function loadOrderForEdit(orderId) {
   document.getElementById('opt-leave-at-front').checked = !!order.delivery_leave_at_front;
   document.getElementById('opt-payment-at-front').checked = !!order.delivery_payment_at_front;
   document.getElementById('opt-no-change').checked = !!order.delivery_no_change;
+  applyReceiveLock(); // 受け取り方法が固定のお客様は、警告表示と選択の固定を反映する
 
   // 既に入金がある注文を編集(商品追加等)する場合、スタッフが気づけるよう入金状況を表示する。
   // ここで表示するだけで、保存時にpayment_status/paid_amount自体は書き換えない。
