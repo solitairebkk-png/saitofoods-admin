@@ -1368,7 +1368,7 @@
       <description>バンコクの西南に位置する、アンパワー近くの畑で採れたココナッツの花の蜜月を、小さな工場で昔ながらの製法にこだわりをもちながら作っているココナッツシュガーです。保存料を一切使っておらずお砂糖の中でも一番GI値が低く糖尿病の方でも召し上がれます。いつものお砂糖の代わりに同じ分量でお使いください。ポータブルや30g*5のバラマキ用です!</description>
       <link>https://saitofoods.com/products/1208.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785483477612_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>225.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1407,7 +1407,7 @@
       <description>納豆にワサビという意外な組み合わせの商品。たまには変わり種も。</description>
       <link>https://saitofoods.com/products/1359.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/05201407_6a0d5db534a8c.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>60.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1745,7 +1745,7 @@
       <description>水洗いでそのまま使える白しらたき400gです。 すき焼きですかね。。。?</description>
       <link>https://saitofoods.com/products/1189.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784882738800_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>55.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1897,19 +1897,6 @@
       <g:product_type>無添加の商品</g:product_type>
     </item>
     <item>
-      <g:id>1357</g:id>
-      <title>ゆめの大地(北海道豚肉)の味噌漬け 100g</title>
-      <description>北海道のプレミアム豚肉「ゆめの大地」ステーキ100gを使用した自家製味噌漬けです。 甘目の味付けで味噌漬けに仕上げました。解凍後に焼いてお召し上がりください。 https://hokkaido-pork.com/ja/</description>
-      <link>https://saitofoods.com/products/1357.html</link>
-      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/05081649_69fdb19403aec.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>125.00 THB</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>Saito Foods</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>冷凍食品</g:product_type>
-    </item>
-    <item>
       <g:id>964</g:id>
       <title>冷凍 まろやかタンシチュー 200g</title>
       <description>牛タンのブロックがゴロゴロと入っている大満足な逸品です。 別に販売しておりますデミグラスソースを使用して作っているこだわりのシチューです。 調理済みですので、湯銭か容器にあけて電子レンジで加熱してお召し上がりください。200g</description>
@@ -1921,6 +1908,19 @@
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>サイトウフーズオリジナル商品</g:product_type>
+    </item>
+    <item>
+      <g:id>1357</g:id>
+      <title>ゆめの大地(北海道豚肉)の味噌漬け 100g</title>
+      <description>北海道のプレミアム豚肉「ゆめの大地」ステーキ100gを使用した自家製味噌漬けです。 甘目の味付けで味噌漬けに仕上げました。解凍後に焼いてお召し上がりください。 https://hokkaido-pork.com/ja/</description>
+      <link>https://saitofoods.com/products/1357.html</link>
+      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/05081649_69fdb19403aec.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>125.00 THB</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Saito Foods</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>冷凍食品</g:product_type>
     </item>
     <item>
       <g:id>1133</g:id>
@@ -2034,7 +2034,7 @@
       <description>たまに無性に食べたくなる日本の味の持つ煮込みです。湯煎か器に出して電子レンジでお召し上がりください。</description>
       <link>https://saitofoods.com/products/977.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785487979985_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>89.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2061,7 +2061,7 @@
       <description>じっくり炒めた玉ねぎです。 お料理を時短で。200g</description>
       <link>https://saitofoods.com/products/1024.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785488397960_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>72.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2230,7 +2230,7 @@
       <description>北海道産の真ダラの骨取り切り身 5切れパックです。 ムニエル、ソテー、フライ、お鍋、ホイル焼きと何でも来い! 食べやすい骨取り切り身です。 80g*5切</description>
       <link>https://saitofoods.com/products/1354.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784878710426_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>208.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2613,7 +2613,7 @@
       <description>遼寧餃子館 謹製〜三鮮水餃〜 遼寧餃子館シーナカリンの本格中華水餃子! 冷凍のまま茹でるだけで肉汁ブシャーのジューシー水餃子が味わえます。いくらでも食べられます。豚肉、ニラ、卵の具を包む皮は手作りならではの美味しさ。もちもちツルツルいくらでもいただけます!焼き餃子もっちりボリューミーな皮とジューシーな具が美味! 沸騰したたっぷりのお湯に冷凍のままの餃子を投入し3分前後で浮いてきたら出来上がり。 皮が破けないようアツアツの肉汁をとくと満喫して下さい。 ①凍ったままの餃子を油を引いたフライパンに並べる ②強火で焼き色がつくまで加熱 ③餃子の高さの1/3〜1/2程度までお湯を注ぐ。約100ml〜。 ④蓋をして、中強火で水分がほぼなくなるまで蒸す。水分が多ければ最後に捨てる。 ⑤蓋を取り、強火で残りの水分を飛ばして焼き色がついたら出来上がり です。 調理法/アイディアレシピはInstagramでご紹介しております! https://www.instagram.com/p/DHunJ3sPAa5/?utm_source=ig_web_copy_link&amp;igsh=MzRlODBiNWFlZA== お手数ですが上記リンク↑をコピーのうえご利用ください。 もしくは下部の「youtubeを見る」をクリック!インスタグラムが開きます。 youtubeを見る と記述にありますが、リンク先はインスタグラムです。</description>
       <link>https://saitofoods.com/products/1250.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785487276016_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>130.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2834,7 +2834,7 @@
       <description>一度食べだしたら止まらないサクサクのクッキー。日本へのお土産にも！</description>
       <link>https://saitofoods.com/products/1202.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/07041609_68679a5f8ba27.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>65.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
