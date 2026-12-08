@@ -609,10 +609,12 @@
           <div id="payment-modal-qr-code" style="width:190px;height:190px;display:flex;align-items:center;justify-content:center;"></div>
           <div style="font-size:11px;color:var(--muted);"><span data-i18n="my.paymentModalQrCaption">PromptPay QR —</span> <span id="payment-modal-amount"></span> THB</div>
         </div>
-        <div class="time-modal-note" data-i18n="my.paymentModalSlipNote">お支払い後、下記リンクからスリップ写真をお送りください / After paying, please send your slip photo via the link below</div>
+        <div class="time-modal-note" data-i18n="my.paymentModalSlipNote">お支払い後、下のボタンからスリップ(スクリーンショット)をお送りください / After paying, tap the button below to send your slip screenshot</div>
+        <!-- タップするだけでスリップ送信ページを開けるボタン(文字をコピーして貼り付ける必要なし) -->
+        <a id="payment-modal-slip-open" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;padding:12px;border-radius:10px;background:var(--yellow-dark);color:#fff;font-size:14px;font-weight:700;margin-bottom:10px;" data-i18n="my.paymentModalSlipOpenBtn">📤 スリップを送る / Send payment slip</a>
         <div style="display:flex;gap:8px;margin-top:6px;">
           <input type="text" id="payment-modal-slip-link" readonly onclick="this.select()" style="flex:1;padding:8px 10px;border:1.5px solid var(--border);border-radius:8px;font-size:12px;font-family:inherit;">
-          <button class="time-modal-cancel" style="flex:none;padding:8px 12px;" onclick="copyPaymentSlipLink()" data-i18n="my.paymentModalCopyBtn">コピー / Copy</button>
+          <button class="time-modal-cancel" id="payment-copy-btn" style="flex:none;padding:8px 12px;" onclick="copyPaymentSlipLink()" data-i18n="my.paymentModalCopyBtn">コピー / Copy</button>
         </div>
         <div class="time-modal-actions" style="margin-top:14px;">
           <button class="time-modal-cancel" onclick="closePaymentModal()" data-i18n="my.paymentModalCloseBtn">閉じる / Close</button>
@@ -1459,7 +1461,9 @@ function openPaymentModal(orderId, amount) {
   document.getElementById('payment-modal-amount').textContent = amount;
   const customerName = currentCustomer ? `${currentCustomer.family_name || ''} ${currentCustomer.first_name || ''}`.trim() : '';
   const params = new URLSearchParams({ amount: amount, name: customerName, ref: orderId, email: (currentCustomer && currentCustomer.email) || '' });
-  document.getElementById('payment-modal-slip-link').value = SLIP_UPLOAD_BASE_URL + '?' + params.toString();
+  const slipUrl = SLIP_UPLOAD_BASE_URL + '?' + params.toString();
+  document.getElementById('payment-modal-slip-link').value = slipUrl;
+  document.getElementById('payment-modal-slip-open').href = slipUrl;
   document.getElementById('payment-modal-overlay').classList.add('open');
 }
 function closePaymentModal() {
@@ -1467,10 +1471,25 @@ function closePaymentModal() {
 }
 function copyPaymentSlipLink() {
   const inputEl = document.getElementById('payment-modal-slip-link');
+  const btn = document.getElementById('payment-copy-btn');
+  // コピーできたかどうかをボタンの文字で知らせる(今までは失敗しても何も表示されなかった)
+  const showResult = (ok) => {
+    if (!btn) return;
+    const orig = btn.getAttribute('data-orig-text') || btn.textContent;
+    btn.setAttribute('data-orig-text', orig);
+    btn.textContent = ok ? 'コピーしました / Copied' : '長押しでコピー / Long-press to copy';
+    setTimeout(() => { btn.textContent = orig; }, 2500);
+  };
   inputEl.select();
   inputEl.setSelectionRange(0, 99999);
-  try { document.execCommand('copy'); } catch (e) {}
-  if (navigator.clipboard) { navigator.clipboard.writeText(inputEl.value).catch(() => {}); }
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  if (ok) { showResult(true); return; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(inputEl.value).then(() => showResult(true), () => showResult(false));
+  } else {
+    showResult(false);
+  }
 }
 async function onScheduleDateChange(preselectTimeSlot) {
   const val = document.getElementById('schedule-date-input').value;

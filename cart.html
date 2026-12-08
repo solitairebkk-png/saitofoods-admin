@@ -571,9 +571,14 @@
         <div id="order-qr-code"></div>
         <div style="font-size:11px;color:#999;"><span data-i18n="cart.qrCaption">PromptPay QR —</span> <span id="order-qr-amount"></span> THB</div>
       </div>
-      <div class="slip-link-row" id="slip-link-row" style="display:none;">
-        <input type="text" id="slip-link-input" readonly onclick="this.select()">
-        <button class="btn-secondary" onclick="copySlipLink()" data-i18n="cart.copyBtn">コピー / Copy</button>
+      <div id="slip-link-row" style="display:none;flex-direction:column;gap:8px;margin-top:12px;">
+        <!-- お支払い後に、タップするだけでスリップ送信ページを開けるボタン(文字をコピーして貼り付ける必要なし) -->
+        <a id="slip-open-btn" class="btn-primary" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;" data-i18n="cart.slipOpenBtn">📤 スリップを送る / Send payment slip</a>
+        <div style="font-size:11.5px;color:#999;line-height:1.6;" data-i18n="cart.slipOpenNote">お支払い後、このボタンからスリップ(スクリーンショット)をお送りください。ご注文確認メールにも同じリンクがあります。 / After paying, tap this button to send your slip screenshot. The same link is also in your order confirmation email.</div>
+        <div class="slip-link-row">
+          <input type="text" id="slip-link-input" readonly onclick="this.select()">
+          <button class="btn-secondary" id="slip-copy-btn" onclick="copySlipLink()" data-i18n="cart.copyBtn">コピー / Copy</button>
+        </div>
       </div>
       <div id="gps-info-box" style="display:none;text-align:left;margin-top:14px;padding:12px 14px;background:var(--line-soft);border-radius:10px;font-size:12.5px;line-height:1.9;">
         <b data-i18n="cart.gpsTitle">🚚 配送車両の位置情報 / Vehicle tracking</b><br>
@@ -1965,9 +1970,25 @@ function renderPromptPayQr(amount) {
 
 function copySlipLink() {
   const inputEl = document.getElementById('slip-link-input');
+  const btn = document.getElementById('slip-copy-btn');
+  // コピーできたかどうかをボタンの文字で知らせる(今までは失敗しても何も表示されなかった)
+  const showResult = (ok) => {
+    if (!btn) return;
+    const orig = btn.getAttribute('data-orig-text') || btn.textContent;
+    btn.setAttribute('data-orig-text', orig);
+    btn.textContent = ok ? 'コピーしました / Copied' : '長押しでコピーしてください / Long-press to copy';
+    setTimeout(() => { btn.textContent = orig; }, 2500);
+  };
   inputEl.select();
   inputEl.setSelectionRange(0, 99999);
-  navigator.clipboard.writeText(inputEl.value).catch(() => {});
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  if (ok) { showResult(true); return; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(inputEl.value).then(() => showResult(true), () => showResult(false));
+  } else {
+    showResult(false);
+  }
 }
 
 // ---------------- 注文送信 ----------------
@@ -2326,10 +2347,12 @@ function showSuccess({ orderId, amount, hasWeightItems, paymentMethod, pointsUse
   } else if (paymentMethod === 'cash') {
     noteEl.innerHTML = `ご注文番号: <b>#${orderId.slice(0, 8)}</b><br>配達時に代金引換にてお支払いください。合計 ฿${amount}${pointsLine}`;
   } else {
-    noteEl.innerHTML = `ご注文番号: <b>#${orderId.slice(0, 8)}</b><br>下記QRコードでお支払い後、スリップアップロード用リンクから写真をお送りください。${pointsLine}`;
+    noteEl.innerHTML = `ご注文番号: <b>#${orderId.slice(0, 8)}</b><br>下記QRコードでお支払い後、下の「スリップを送る」ボタンから写真(スクリーンショット)をお送りください。${pointsLine}`;
     renderPromptPayQr(amount);
     const params = new URLSearchParams({ amount: amount, name: customerName || '', ref: orderId, email: (currentCustomer && currentCustomer.email) || '' });
-    document.getElementById('slip-link-input').value = SLIP_UPLOAD_BASE_URL + '?' + params.toString();
+    const slipUrl = SLIP_UPLOAD_BASE_URL + '?' + params.toString();
+    document.getElementById('slip-link-input').value = slipUrl;
+    document.getElementById('slip-open-btn').href = slipUrl;
     document.getElementById('slip-link-row').style.display = 'flex';
   }
 
