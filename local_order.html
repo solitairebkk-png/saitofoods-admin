@@ -1253,7 +1253,7 @@ function updatePkBar(subtotal) {
   const counts = {};
   let items = 0, sum = 0;
   cart.forEach(it => {
-    counts[it.product_id] = (counts[it.product_id] || 0) + 1;
+    counts[it.product_id] = (counts[it.product_id] || 0) + (parseFloat(it.quantity) || 1);
     items += 1;
     sum += (it.price || 0) * (it.quantity || 0);
   });
@@ -1278,6 +1278,19 @@ function effectivePrice(p) {
 }
 
 function addToCart(p) {
+  // 同じ商品(同じ価格)をもう一度押したら、行を増やさず数量を+1する
+  const same = cart.find(it => it.product_id === p.id && it.price === effectivePrice(p));
+  if (same) {
+    same.quantity = (parseFloat(same.quantity) || 0) + 1;
+    if (pkQuery) {
+      document.getElementById('product-search').value = '';
+      pkQuery = '';
+      renderPkCats();
+      renderPkGrid();
+    }
+    renderCart();
+    return;
+  }
   cart.push({
     product_id: p.id,
     name: p.name_ja, // 保存用スナップショット(システム全体でproduct_name_snapshotは日本語で統一されているため据え置き)
