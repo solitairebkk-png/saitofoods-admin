@@ -63,6 +63,8 @@
     'section.promotion': { ja: '只今プロモーション中 / Currently on Promotion', en: 'Currently on Promotion' },
     'section.top3': { ja: 'TOP3 / 人気商品ランキング', en: 'TOP3 Best Sellers' },
     'section.bargain': { ja: 'お買い得商品 / On Sale', en: 'On Sale' },
+    'section.newyear': { ja: '🎍 お正月・おせち / New Year Menu', en: '🎍 New Year Menu' },
+    'newyear.more': { ja: 'もっと見る →', en: 'See all →' },
 
     // ---- footer (common) ----
     'footer.companyTitle': { ja: '会社情報・直売店のご案内 / Company & Store', en: 'Company & Store Info' },

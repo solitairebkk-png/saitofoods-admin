@@ -283,6 +283,12 @@
   .section-title.announce-headline .ttl-icon { width: 28px; height: 28px; }
   @media (max-width: 480px) { .section-title.announce-headline { font-size: 19px; padding: 11px 13px; } .section-title.announce-headline .ttl-icon { width: 24px; height: 24px; } }
 
+  /* お正月・おせちコーナー(トップページの一番上に目立たせる。「お正月」カテゴリに商品があるときだけ表示される) */
+  .section-title.newyear-headline { font-size: 22px; font-weight: 900; line-height: 1.3; color: #fff; background: linear-gradient(135deg, #B3261E 0%, #D9534F 55%, #E0A526 100%); padding: 12px 16px; border-radius: 14px; box-shadow: 0 4px 12px rgba(179,38,30,0.28); gap: 10px; margin-bottom: 14px; letter-spacing: 0.02em; flex-wrap: wrap; }
+  .section-title.newyear-headline .newyear-more { margin-left: auto; font-size: 13px; font-weight: 800; color: #B3261E; background: #fff; padding: 6px 14px; border-radius: 16px; text-decoration: none; white-space: nowrap; }
+  .section-title.newyear-headline .newyear-more:hover { background: #FFF3D9; }
+  @media (max-width: 480px) { .section-title.newyear-headline { font-size: 19px; padding: 11px 13px; } }
+
   /* announcements */
   .announce-item { background: #fff; border: 1px solid var(--line-soft); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
   .announce-item-linked { display: block; text-decoration: none; color: inherit; cursor: pointer; border-color: var(--brand); }
@@ -610,6 +616,12 @@ function closeMigrationGuideModal() {
 
     <main>
 
+      <!-- お正月・おせちコーナー: 「お正月」カテゴリに公開商品があるときだけ、ページの一番上に表示する -->
+      <div class="section-block" id="newyear-block" style="display:none;">
+        <div class="section-title newyear-headline"><span data-i18n="section.newyear">🎍 お正月・おせち / New Year Menu</span> <a class="newyear-more" id="newyear-more" href="product_list.html" data-i18n="newyear.more">もっと見る →</a></div>
+        <div class="promo-scroll" id="newyear-scroll"></div>
+      </div>
+
       <div class="section-block">
         <div class="section-title promo-headline"><svg class="ttl-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9z"></path></svg> <span data-i18n="section.promotion">只今プロモーション中 / Currently on Promotion</span></div>
         <div class="promo-scroll" id="promo-scroll">
@@ -867,6 +879,43 @@ async function loadPromotions() {
     }).join('');
   } catch (e) {
     scrollEl.innerHTML = `<div class="empty-note">読み込みに失敗しました / Failed to load</div>`;
+  }
+}
+
+// ---------------- お正月・おせちコーナー(「お正月」カテゴリの公開商品。1つも無ければコーナーごと非表示) ----------------
+async function loadNewYearProducts() {
+  const blockEl = document.getElementById('newyear-block');
+  const scrollEl = document.getElementById('newyear-scroll');
+  try {
+    const categories = await supabase('GET', `categories?name_ja=ilike.*お正月*&select=id`);
+    const categoryId = categories[0]?.id;
+    if (!categoryId) { blockEl.style.display = 'none'; return; }
+
+    const pcRows = await supabase('GET', `product_categories?category_id=eq.${categoryId}&select=product_id`);
+    const ids = pcRows.map(r => r.product_id);
+    if (!ids.length) { blockEl.style.display = 'none'; return; }
+
+    const idsParam = ids.map(id => `"${id}"`).join(',');
+    const products = await supabase('GET', `products?id=in.(${idsParam})&is_published=eq.true&select=id,name_ja,name_en,price,image_url,sort_order&order=sort_order.asc&limit=30`);
+    if (!products.length) { blockEl.style.display = 'none'; return; }
+
+    document.getElementById('newyear-more').href = `product_list.html?category_id=${categoryId}`;
+    const en = i18nGetLang() === 'en';
+    scrollEl.innerHTML = products.map(p => {
+      const img = p.image_url ? `<img src="${p.image_url}" onerror="this.parentElement.innerHTML='🎍'">` : '🎍';
+      return `
+        <a class="promo-card" href="product_list.html?view=${p.id}">
+          <div class="promo-img-wrap">${img}</div>
+          <div class="promo-body">
+            <div class="promo-name">${en && p.name_en ? p.name_en : p.name_ja}</div>
+            <div class="promo-price">฿${p.price}</div>
+          </div>
+        </a>
+      `;
+    }).join('');
+    blockEl.style.display = '';
+  } catch (e) {
+    blockEl.style.display = 'none';   // 読み込みに失敗してもトップページ全体には影響させない
   }
 }
 
@@ -1139,6 +1188,7 @@ function formatDateLocal(d) {
 updateHeaderCartCount();
 loadCategoryNav();
 loadTop3();
+loadNewYearProducts();
 loadPromotions();
 loadBargainProducts();
 loadAnnouncements();
@@ -1147,6 +1197,7 @@ loadHolidaysAndRenderCalendar();
 document.addEventListener('saitofoods-langchange', function () {
   loadCategoryNav();
   loadTop3();
+  loadNewYearProducts();
   loadPromotions();
   loadBargainProducts();
   if (calendarYear !== undefined) renderCalendar();   // 配送カレンダーの月の見出しも言語に合わせて描き直す
