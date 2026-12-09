@@ -258,11 +258,24 @@
   .due-stamp .amt { display: block; font-size: 22px; font-weight: 900; margin-top: 3px; border-top: 2px solid rgba(255,255,255,0.7); padding-top: 3px; white-space: nowrap; }
   .pay-content-wrap.has-due-stamp { min-height: 0; }
 
+  /* 用紙の無駄対策(2026-12-09): ページ余白を0にしてブラウザが自動で付ける日付・URLのヘッダー/フッター(上下で約15〜20mm)を消し、
+     その分を伝票の本体に使う。余白は下の .receipt-paper の padding で確保する。
+     これで「フッターの2行だけが2枚目に出て白紙に近いページが出る」現象を防ぐ。 */
+  @page { size: A4 portrait; margin: 0; }
+  /* 高さ測定用(JSが一瞬だけ付ける): 印刷時と同じ幅・余白・文字サイズに近づける。画面には表示されない */
+  body.measuring { font-size: 11.5px; }
+  body.measuring .toolbar, body.measuring .hint-text { display: none !important; }
+  body.measuring .page-shell { max-width: none; width: 210mm; padding: 0; margin: 0; }
+  body.measuring .receipt-paper { padding: 8mm 9mm; border-radius: 0; }
+  body.measuring .receipt-foot { margin-top: 8px; padding-top: 6px; }
   @media print {
+    html, body { height: auto; }
     body { background: #fff; font-size: 11.5px; }
     .toolbar, .hint-text { display: none !important; }
     .page-shell { max-width: none; padding: 0; }
-    .receipt-paper { box-shadow: none; border-radius: 0; padding: 6mm 7mm; }
+    .receipt-paper { box-shadow: none; border-radius: 0; padding: 8mm 9mm; }
+    /* フッターは途中で切れて次ページに1〜2行だけ残らないよう、ひとかたまりにする */
+    .receipt-foot { margin-top: 8px; padding-top: 6px; break-inside: avoid; page-break-inside: avoid; }
     /* モノクロレーザー印刷用: オレンジは中間グレーになり白抜き文字が読みにくいため、真っ黒+白抜き文字にする */
     .due-stamp { background: #000 !important; color: #fff !important; border: 4px solid #000 !important; outline: 2px solid #fff; outline-offset: -8px; box-shadow: none; }
     .due-stamp .amt { border-top: 2px solid #fff; }
@@ -598,6 +611,31 @@ async function handlePrint() {
   }
   window.print();
 }
+
+// 用紙の無駄対策(2026-12-09): 印刷するとA4 1枚をわずかにはみ出す場合(はみ出しが用紙の15%以内)は、
+// 伝票全体を少し縮小して1枚に収める。はみ出しが15%を超える(=商品が多い)場合は縮小せず、今まで通り2枚にする。
+// 印刷ボタンでもブラウザのCtrl+P/共有メニューからの印刷でも効くよう、beforeprint/afterprintで処理する。
+(function setupFitToOnePage() {
+  const PAGE_H_PX = 297 * 96 / 25.4;   // A4の高さ(px換算)
+  const MAX_OVERFLOW = 0.15;           // 2ページ目が用紙の15%以内なら縮小して1枚に収める
+  function paper() { return document.querySelector('.receipt-paper'); }
+  function fit() {
+    const el = paper();
+    if (!el) return;
+    el.style.zoom = '';
+    // 印刷時と同じ幅(A4=210mm)・余白・文字サイズに近い状態にして高さを測る
+    document.body.classList.add('measuring');
+    const h = el.getBoundingClientRect().height;
+    document.body.classList.remove('measuring');
+    const ratio = h / PAGE_H_PX;
+    if (ratio > 0.98 && ratio <= 1 + MAX_OVERFLOW) {
+      el.style.zoom = String(Math.max(0.85, 0.97 / ratio));
+    }
+  }
+  function reset() { const el = paper(); if (el) el.style.zoom = ''; }
+  window.addEventListener('beforeprint', fit);
+  window.addEventListener('afterprint', reset);
+})();
 
 // スタッフがorders.htmlの「Check」から開いた場合(staff=1)、印刷ダイアログが閉じたタイミングで
 // このタブを自動的に閉じ、既に開いているorders.htmlのタブへ自動的に戻れるようにする。
