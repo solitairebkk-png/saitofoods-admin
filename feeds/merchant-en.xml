@@ -154,7 +154,7 @@
       <description>ササミ大葉梅肉フライとほぼ同じですが、衣が薄く小さいピースの1㎏入りです。 お弁当などにちょうど良いサイズ! 4PCS 600W MICROWAVE 2 MINUITE</description>
       <link>https://saitofoods.com/en/products/1182.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785483422546_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>118.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -555,19 +555,6 @@
       <g:product_type>Frozen Foods</g:product_type>
     </item>
     <item>
-      <g:id>1253</g:id>
-      <title>Okonomiyaki Sticks 6pcs</title>
-      <description>冷凍の串に刺さったお好み焼きです。 約50gで6個入り。味は本格派。 マヨネーズとソースと鰹節をトッピングしてGO! 小腹がすいた時に、おやつに。 電子レンジもしくはエアフライヤーで加熱してお召し上がりください。</description>
-      <link>https://saitofoods.com/en/products/1253.html</link>
-      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1790828538288_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
-      <g:price>105.00 THB</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>Saito Foods</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>New Products</g:product_type>
-    </item>
-    <item>
       <g:id>788</g:id>
       <title>Unagi Kabayaki Cut Pieces 100g (China)</title>
       <description>中国産のウナギ蒲焼の切り落としです。 皮が硬めですが、味はしっかりしてます。 解凍後に日本酒をかけてオーブントースターで5分程度加熱すると皮もやわらかく美味しいうなぎ蒲焼になります。お茶漬けや、ひつまぶし等にも! 100g入</description>
@@ -691,7 +678,7 @@
       <description>優しい塩味のサバ塩焼き20g*10切れパック。 既に焼いてありますので、解凍するだけでお召し上がりいただけます。 骨取りでお子様でも安心。</description>
       <link>https://saitofoods.com/en/products/1273.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784884156393_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>150.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1016,7 +1003,7 @@
       <description>ラム肉を使用した冷凍の味付けジンギスカンです。 解凍して焼くだけでラム肉をお召し上がりいただけます。175g入り 味付けラム肉と玉ねぎです。</description>
       <link>https://saitofoods.com/en/products/1023.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785488362417_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>198.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1264,7 +1251,7 @@
       <link>https://saitofoods.com/en/products/561.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785485838440_slot1.jpg</g:image_link>
       <g:additional_image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/01161021_587c3c20b188a.jpg</g:additional_image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>98.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1407,7 +1394,7 @@
       <description>An unexpected pairing: natto with wasabi. Try something different once in a while.</description>
       <link>https://saitofoods.com/en/products/1359.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/05201407_6a0d5db534a8c.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>60.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1537,7 +1524,7 @@
       <description>タイ人の大好きなカニカマです。 このカニカマはサラダに入れたりしても美味しいですね。 酢醤油でご飯と食べたりも美味しいです。 冷凍です。250gパック。</description>
       <link>https://saitofoods.com/en/products/274.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785483694765_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>126.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1745,7 +1732,7 @@
       <description>水洗いでそのまま使える白しらたき400gです。 すき焼きですかね。。。?</description>
       <link>https://saitofoods.com/en/products/1189.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784882738800_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>55.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1784,7 +1771,7 @@
       <description>日本から輸入の冷凍油揚げです。</description>
       <link>https://saitofoods.com/en/products/953.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784889702116_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>75.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1955,7 +1942,7 @@
       <description>Frozen hijiki stew, an original Saito Foods product.</description>
       <link>https://saitofoods.com/en/products/965.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785487736071_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>75.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2034,7 +2021,7 @@
       <description>A Japanese-style motsu-nikomi (simmered offal) for when you suddenly crave it. Heat in a hot water bath, or transfer to a bowl and microwave.</description>
       <link>https://saitofoods.com/en/products/977.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785487979985_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>89.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2061,7 +2048,7 @@
       <description>じっくり炒めた玉ねぎです。 お料理を時短で。200g</description>
       <link>https://saitofoods.com/en/products/1024.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785488397960_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>72.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2230,7 +2217,7 @@
       <description>北海道産の真ダラの骨取り切り身 5切れパックです。 ムニエル、ソテー、フライ、お鍋、ホイル焼きと何でも来い! 食べやすい骨取り切り身です。 80g*5切</description>
       <link>https://saitofoods.com/en/products/1354.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784878710426_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>208.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2696,7 +2683,7 @@
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>Pickles</g:product_type>
+      <g:product_type>New Year Menu</g:product_type>
     </item>
     <item>
       <g:id>1000</g:id>
@@ -3311,19 +3298,6 @@
       <g:product_type>local products</g:product_type>
     </item>
     <item>
-      <g:id>1293</g:id>
-      <title>Frozen Big Takoyaki 30g 12pcs</title>
-      <description>従来の冷凍たこ焼きよりも少し大きい冷凍たこ焼きです。 食べ応え十分のタコ焼きをお楽しみくださいませ。 従来品は20g、こちらは30gです。12個入り 画像クリックで従来品との比較画像が表示されます。 左側20g と 右側30g</description>
-      <link>https://saitofoods.com/en/products/1293.html</link>
-      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/08061318_6892f3c99431f.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>160.00 THB</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>Saito Foods</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>Frozen Foods</g:product_type>
-    </item>
-    <item>
       <g:id>1135</g:id>
       <title>Deco Craft Christmas Mini Cookies</title>
       <description>デコクラフトさんの手作りクリスマスミニクッキーです! 5種類で5つのテイスト! 1.タイティー 2.ココナツシュガー 3.ココア 4.ビーツ 5.抹茶</description>
@@ -3335,6 +3309,19 @@
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>sweets</g:product_type>
+    </item>
+    <item>
+      <g:id>1293</g:id>
+      <title>Frozen Big Takoyaki 30g 12pcs</title>
+      <description>従来の冷凍たこ焼きよりも少し大きい冷凍たこ焼きです。 食べ応え十分のタコ焼きをお楽しみくださいませ。 従来品は20g、こちらは30gです。12個入り 画像クリックで従来品との比較画像が表示されます。 左側20g と 右側30g</description>
+      <link>https://saitofoods.com/en/products/1293.html</link>
+      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/08061318_6892f3c99431f.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>160.00 THB</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Saito Foods</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Frozen Foods</g:product_type>
     </item>
   </channel>
 </rss>
