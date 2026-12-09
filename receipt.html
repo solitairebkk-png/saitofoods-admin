@@ -560,7 +560,7 @@ async function loadReceipt() {
   const { data: order, error } = await supabaseClient
     .from('orders')
     .select(`
-      id, order_type, customer_id, delivery_date, delivery_time_slot, condo_name, is_store_pickup,
+      id, order_type, customer_id, delivery_date, delivery_time_slot, condo_name, is_store_pickup, is_date_tbd,
       has_weight_items, is_weight_confirmed, payment_method, payment_status,
       manual_payment_confirmed, manual_payment_time, manual_payment_amount, paid_amount, slip_checked_at, slip_amount_detected, tax_invoice_requested,
       subtotal, shipping_cost, coupon_code, discount_amount, points_used, total_amount, comment, staff_message_ja, staff_message_th, created_at, area_name,
@@ -739,7 +739,7 @@ function renderReceipt(order) {
   const condoEl = document.getElementById('f-customer-condo');
   if (order.condo_name && !isWholesale) { condoEl.textContent = '🏢 ' + order.condo_name; condoEl.style.display = 'block'; }
   else { condoEl.style.display = 'none'; }
-  document.getElementById('f-delivery-date').textContent = fmtDate(order.delivery_date);
+  document.getElementById('f-delivery-date').textContent = (!order.delivery_date && order.is_date_tbd) ? 'TBD / รอกำหนดวัน' : fmtDate(order.delivery_date);
   document.getElementById('f-delivery-time').textContent = order.condo_name
     ? `🏢 ${order.condo_name}`
     : (order.delivery_time_slot || '-');
@@ -1010,7 +1010,7 @@ async function loadOrderPoints(order) {
       return;
     }
 
-    const dow = new Date(order.delivery_date + 'T00:00:00').getDay();
+    const dow = order.delivery_date ? new Date(order.delivery_date + 'T00:00:00').getDay() : -1; // 配送日未定なら曜日別ルールは無し(通常レート)
     const { data: rules } = await supabaseClient
       .from('point_rate_rules').select('day_of_week, rate_percent').eq('is_active', true);
     const specific = (rules || []).find(r => r.day_of_week === dow);

@@ -145,6 +145,14 @@
   .badge-qr { background: #dbeee0; color: #2c6b45; }
   .badge-pending { background: #fdf3d0; color: #8a6d1e; }
   .badge-walkin { background: #e8e2f5; color: #5a3f9e; }
+  /* Date TBD(配送日未定)タブ: 日付欄の印と、他県(バンコク以外)への郵送の目印 */
+  .badge-tbd { display: inline-block; padding: 3px 8px; border-radius: 6px; background: #fff3cd; color: #7a5600; font-weight: 700; font-size: 11px; line-height: 1.3; }
+  .mail-badge { margin-bottom: 8px; padding: 8px 12px; border: 3px solid #d9480f; border-radius: 8px; background: #fff0e0; color: #a63a00; font-weight: 800; font-size: 15px; }
+  .mail-badge-sub { display: block; font-weight: 600; font-size: 12px; margin-top: 2px; }
+  .tbd-setdate { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; padding-top: 6px; border-top: 1px dashed #dcdad4; font-size: 11px; color: var(--text-muted); }
+  .tbd-setdate input[type=date] { font-size: 13px; padding: 3px 4px; }
+  .tbd-setdate button, .btn-mailed { padding: 6px 8px; border: none; border-radius: 6px; color: #fff; font-weight: 700; cursor: pointer; background: #d9480f; }
+  .tbd-setdate button { background: #23272f; }
   .badge-manual-paid { background: #f1f1ee; color: var(--text); display: block; margin-top: 4px; line-height: 1.5; padding: 4px 8px; border: 1px dashed var(--border); border-radius: 4px; }
   .badge-manual-paid .amt { font-weight: 800; color: var(--red-accent); }
 
@@ -770,6 +778,7 @@
     <button class="active" data-area="Bangkok" onclick="setAreaTab(this,'Bangkok')">Bangkok</button>
     <button data-area="Sriracha,Pattaya" onclick="setAreaTab(this,'Sriracha,Pattaya')">Sriracha / Pattaya</button>
     <button data-area="__WALKIN__" onclick="setAreaTab(this,'__WALKIN__')">Walk-in & Pickup / หน้าร้าน<span class="tab-badge" id="walkin-badge" style="display:none;">0</span></button>
+    <button data-area="__TBD__" onclick="setAreaTab(this,'__TBD__')">Date TBD / รอกำหนดวัน<span class="tab-badge" id="tbd-badge" style="display:none;">0</span></button>
     <button id="tab-outofarea" onclick="setAreaTab(this,'__OUTOFAREA__')">Out-of-area / นอกพื้นที่จัดส่ง<span class="tab-badge" id="outofarea-badge" style="display:none;">0</span></button>
     <button data-area="__PLAATAPIAN__" onclick="setAreaTab(this,'__PLAATAPIAN__')">Plaa-Ta-Pian / ปลาตะเพียน</button>
     <button data-area="__EXPRESS__" onclick="setAreaTab(this,'__EXPRESS__')">Express Input / คีย์ Express</button>
@@ -1502,6 +1511,22 @@ function todayStr() {
   const now = new Date();
   const bkk = new Date(now.getTime() + 7 * 3600000); // Asia/Bangkok (UTC+7)
   return bkk.toISOString().slice(0, 10);
+}
+
+// ---------------- Date TBD(配送日が「準備ができ次第」の注文)(2026-12-09) ----------------
+// orders.is_date_tbd = true かつ delivery_date が空の間だけ「Date TBD」タブに出し、Bangkok / Sriracha / Total などには出さない。
+// 配送日を入れる(または出発・郵送済みにする)と delivery_date が入り、通常のタブへ移る。
+function isDateTbd(o) {
+  return !!(o && o.is_date_tbd && !o.delivery_date && o.order_type === 'delivery' && !o.is_store_pickup);
+}
+// 注文時点のエリア(area_name)を優先し、無ければお客様の現在のエリアを使う
+function orderAreaName(o) {
+  return (o && (o.area_name || (o.customers && o.customers.areas && o.customers.areas.name))) || '';
+}
+// バンコク以外(Nichada Thaniは通常配送のバンコク圏扱い)にお住まいの方は郵送
+function isMailOrder(o) {
+  const a = orderAreaName(o);
+  return !!a && a !== 'Bangkok' && a !== 'Nichada Thani';
 }
 
 // Walk-in注文はdelivery_dateを持たないため、取引日時(created_at)をBangkok時間の
@@ -2324,7 +2349,7 @@ async function _loadOrdersInner() {
       delivery_lat, delivery_lng, delivery_accuracy_m,
       order_delivery_memos ( memo, memo_by, memo_at ),
       walkin_nationality, walkin_age_bracket, walkin_gender,
-      is_store_pickup,
+      is_store_pickup, is_date_tbd,
       is_wholesale, wholesale_restaurant_name,
       customers!customer_id ( family_name, first_name, tel1, tel2, email, address1, address2, area_id, tax_invoice_needed, tax_company_name, tax_company_address, tax_company_tel, tax_id, tax_branch_type, tax_branch_no, areas ( name ), customer_delivery_memos ( memo, memo_by, memo_at ) ),
       order_items ( id, product_id, product_name_snapshot, quantity, sale_type, unit_price, price, total_price, products ( name_en, name_th, unit_label ) )
@@ -2363,7 +2388,7 @@ async function _loadOrdersInner() {
   const outOfAreaCount = (data || []).filter(o =>
     o.order_type !== 'walk_in' && !o.is_store_pickup && !o.is_cancelled &&
     !o.is_slip_printed && !o.is_completed &&
-    !KNOWN_AREAS.includes(o.area_name)
+    !KNOWN_AREAS.includes(o.area_name) && !isDateTbd(o)
   ).length;
   const badgeEl = document.getElementById('outofarea-badge');
   if (outOfAreaCount > 0) {
@@ -2371,6 +2396,14 @@ async function _loadOrdersInner() {
     badgeEl.style.display = 'inline-block';
   } else {
     badgeEl.style.display = 'none';
+  }
+
+  // Date TBD(配送日未定)タブのバッジ: 未完了・未キャンセルの件数
+  const tbdPendingCount = (data || []).filter(o => isDateTbd(o) && !o.is_cancelled && !o.is_completed).length;
+  const tbdBadgeEl = document.getElementById('tbd-badge');
+  if (tbdBadgeEl) {
+    if (tbdPendingCount > 0) { tbdBadgeEl.textContent = tbdPendingCount; tbdBadgeEl.style.display = 'inline-block'; }
+    else tbdBadgeEl.style.display = 'none';
   }
 
   // 店舗受け取り(お客様がサイトで注文した分)の未完了件数を、Walk-inタブにバッジで表示する(2026-11-02)
@@ -2386,7 +2419,11 @@ async function _loadOrdersInner() {
   const rowDisplayDate = (o) => o.order_type === 'walk_in' ? toBkkDateStr(o.created_at) : o.delivery_date;
 
   let rows = data || [];
-  if (currentAreaFilter === '__WALKIN__') {
+  // Date TBD の注文は専用タブにだけ出す(Total・Bangkok・Sriracha・Out-of-area などには出さない)
+  rows = (currentAreaFilter === '__TBD__') ? rows.filter(isDateTbd) : rows.filter(o => !isDateTbd(o));
+  if (currentAreaFilter === '__TBD__') {
+    // 既に絞り込み済み(日付フィルターは対象外)
+  } else if (currentAreaFilter === '__WALKIN__') {
     // 店舗受け取り(お客様がサイトで注文し、店に取りに来る注文)もこのタブに入れる(2026-11-02)。
     // 日付は取引日時ではなく「受け取り日」(delivery_date)で扱う(上のDBクエリで範囲絞り込み済み)。
     rows = rows.filter(o => o.order_type === 'walk_in' || o.is_store_pickup);
@@ -2443,6 +2480,15 @@ async function _loadOrdersInner() {
   // 挟んでも表示順が変わらないようにする。
   {
     rows.sort((a, b) => {
+      // Date TBDタブ: バンコクの方を先、郵送(他県)の方を後ろにまとめ、その中は名前順
+      if (currentAreaFilter === '__TBD__') {
+        const ma = isMailOrder(a) ? 1 : 0, mb = isMailOrder(b) ? 1 : 0;
+        if (ma !== mb) return ma - mb;
+        const na = `${a.customers?.family_name || ''} ${a.customers?.first_name || ''}`.toLowerCase();
+        const nb = `${b.customers?.family_name || ''} ${b.customers?.first_name || ''}`.toLowerCase();
+        if (na !== nb) return na < nb ? -1 : 1;
+        return (a.created_at || '').localeCompare(b.created_at || '');
+      }
       const da = rowDisplayDate(a) || '';
       const db = rowDisplayDate(b) || '';
       if (da !== db) return da < db ? -1 : 1;
@@ -3108,7 +3154,44 @@ function deliveryMapLinkHtml(order) {
   const url = `https://www.google.com/maps?q=${encodeURIComponent(lat + ',' + lng)}`;
   return `<div style="margin-top:2px;"><a href="${url}" target="_blank" rel="noopener" style="color:#1a5fb4;font-weight:700;">📍 Map / ดูแผนที่</a><span style="color:var(--text-muted);">${acc}</span></div>`;
 }
+// Date TBD(配送日未定)の注文の出発欄。バンコクの方: 通常どおり「スタッフ選択 + Depart」に日付設定欄を足す。
+// 他県の方: スタッフ配送ではなく郵送なので、「郵送済み」ボタン + 日付設定欄にする。
 function renderDispatchBlock(order) {
+  if (!isDateTbd(order) || order.is_cancelled || order.departed_at) return renderDispatchBlockCore(order);
+  const setDate = `
+    <div class="tbd-setdate">
+      <div>📅 Set delivery date / กำหนดวันส่ง</div>
+      <input type="date" id="tbd-date-${order.id}" min="${todayStr()}">
+      <button onclick="setTbdDate('${order.id}')">Save date / บันทึกวัน</button>
+    </div>`;
+  if (isMailOrder(order)) {
+    return `
+      <div class="dispatch-controls">
+        <div style="font-weight:700;color:#a63a00;margin-bottom:4px;">📮 By post / ส่งไปรษณีย์</div>
+        <button class="btn-mailed" onclick="markMailedToday('${order.id}')">📮 Mailed today / ส่งไปรษณีย์แล้ววันนี้</button>
+      </div>${setDate}`;
+  }
+  return renderDispatchBlockCore(order) + setDate;
+}
+
+// 日付設定: 配送日を入れると Date TBD タブから外れ、その日のタブ(Bangkokなど)へ移る
+async function setTbdDate(orderId) {
+  const el = document.getElementById('tbd-date-' + orderId);
+  const v = el ? el.value : '';
+  if (!v) { alert('กรุณาเลือกวันที่ / Please pick a date.'); return; }
+  const { error } = await supabaseClient.from('orders').update({ delivery_date: v }).eq('id', orderId).is('delivery_date', null);
+  if (error) { alert('บันทึกไม่สำเร็จ / Save failed: ' + error.message); return; }
+  loadOrders();
+}
+// 郵送済み: 今日の日付を入れる(売上・履歴に載るようにするため)。そのあと通常どおり Complete できる
+async function markMailedToday(orderId) {
+  if (!confirm('ส่งไปรษณีย์แล้วใช่ไหม? / Mark this order as mailed today?')) return;
+  const { error } = await supabaseClient.from('orders').update({ delivery_date: todayStr() }).eq('id', orderId).is('delivery_date', null);
+  if (error) { alert('บันทึกไม่สำเร็จ / Save failed: ' + error.message); return; }
+  loadOrders();
+}
+
+function renderDispatchBlockCore(order) {
   if (order.order_type !== 'delivery' || order.is_store_pickup || order.is_cancelled) return '';
 
   if (order.departed_at) {
@@ -3211,6 +3294,8 @@ async function departOrder(orderId) {
   const { error } = await supabaseClient
     .from('orders').update({ assigned_staff_id: staffId || null, departed_at: nowIso }).eq('id', orderId);
   if (error) { alert('บันทึกไม่สำเร็จ / Save failed: ' + error.message); return; }
+  // Date TBD の注文を出発させたら、今日の日付を配送日にする(売上・履歴に載り、通常のタブへ移る)
+  await supabaseClient.from('orders').update({ delivery_date: todayStr() }).eq('id', orderId).eq('is_date_tbd', true).is('delivery_date', null);
 
   if (staffId && sel) {
     const staffRow = staffList.find(s => s.id === staffId);
@@ -3382,8 +3467,14 @@ function renderOrderRow(order, idx, showDate, countForDate, displayDate) {
     paymentBadges.push(`<span class="badge" style="background:#fff3cd;color:#8a6300;">🟡 ยอดค้างชำระ ฿${due} / ฿${due} due</span>`);
   }
 
-  const dateCell = showDate
-    ? `${displayDate || order.delivery_date || '-'}<br><span class="count-badge">(${countForDate})</span>`
+  const dateCell = isDateTbd(order)
+    ? `<span class="badge-tbd">TBD<br>รอกำหนดวัน</span>`
+    : (showDate
+      ? `${displayDate || order.delivery_date || '-'}<br><span class="count-badge">(${countForDate})</span>`
+      : '');
+  // 他県(バンコク以外)の方への郵送の目印。Date TBD として作った注文は、配送日を入れて通常のタブへ移ったあとも表示し続ける
+  const mailBadgeHtml = (order.is_date_tbd && order.order_type === 'delivery' && isMailOrder(order))
+    ? `<div class="mail-badge">📮 SEND BY POST / ส่งทางไปรษณีย์<span class="mail-badge-sub">${escapeHtml(orderAreaName(order))} — NOT Bangkok / ไม่ใช่กรุงเทพฯ</span></div>`
     : '';
 
   const slipThumbHtml = order.slip_image_url
@@ -3427,6 +3518,7 @@ function renderOrderRow(order, idx, showDate, countForDate, displayDate) {
     <td class="center">${order.id.slice(0, 8)}<div class="id-actions"></div></td>
     <td><div class="manage-col" id="manage-${order.id}"></div></td>
     <td class="details-cell">
+      ${mailBadgeHtml}
       ${customerCancelledHtml}
       ${deliveryFlagsHtml}
       <div class="customer-info">
@@ -3455,6 +3547,7 @@ function renderOrderRow(order, idx, showDate, countForDate, displayDate) {
     </td>
   `;
 
+  if (mailBadgeHtml && tr.firstElementChild) tr.firstElementChild.style.borderLeft = '6px solid #d9480f';
   const manageCol = tr.querySelector('.manage-col');
   // Order IDの下の置き場: Complete / Confirm Payment / Not Collected のボタンはここに入れる(2026-10-27)
   const idActions = tr.querySelector('.id-actions');
