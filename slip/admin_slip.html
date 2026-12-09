@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slip Management | Saito Foods</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Sans+Thai:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  :root {
+    --bg: #f4f6fb; --surface: #ffffff; --surface2: #f0f2f7; --border: #e2e6ef;
+    --accent: #3b6ef5; --accent-dim: rgba(59,110,245,0.1);
+    --ok: #0a9e5c; --ok-dim: rgba(10,158,92,0.1);
+    --teal: #0891b2; --teal-dim: rgba(8,145,178,0.1);
+    --muted: #8492a6; --text: #1a2233; --text2: #4a5568;
+    --red: #e03c3c; --red-dim: rgba(224,60,60,0.08);
+    --yellow: #F5C200; --yellow-dim: rgba(245,194,0,0.12);
+    --orange: #f97316; --orange-dim: rgba(249,115,22,0.1);
+    --purple: #7c3aed; --purple-dim: rgba(124,58,237,0.1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Noto Sans JP', 'Noto Sans Thai', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 32px; height: 64px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo-icon { width: 32px; height: 32px; background: var(--teal); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .logo-text { font-size: 15px; font-weight: 700; }
+  .logo-sub { font-size: 11px; color: var(--muted); }
+  .header-right { display: flex; align-items: center; gap: 16px; }
+  .last-updated { font-size: 12px; color: var(--muted); font-family: 'DM Mono', monospace; }
+  .btn-refresh { background: var(--teal); color: #fff; border: none; padding: 8px 18px; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: opacity 0.15s; }
+  .btn-refresh:hover { opacity: 0.85; }
+  .stats-bar { padding: 20px 32px; display: flex; gap: 16px; flex-wrap: wrap; }
+  .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 24px; min-width: 150px; }
+  .stat-card.pending { border-left: 3px solid var(--red); }
+  .stat-card.done { border-left: 3px solid var(--ok); }
+  .stat-card.sms { border-left: 3px solid var(--orange); }
+  .stat-num { font-size: 32px; font-weight: 700; font-family: 'DM Mono', monospace; line-height: 1; }
+  .stat-card.pending .stat-num { color: var(--red); }
+  .stat-card.done .stat-num { color: var(--ok); }
+  .stat-card.sms .stat-num { color: var(--orange); }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .tab-bar { padding: 0 32px; display: flex; gap: 0; border-bottom: 2px solid var(--border); }
+  .tab-btn { padding: 14px 28px; border: none; background: transparent; color: var(--muted); font-size: 14px; font-weight: 600; cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.15s; display: flex; align-items: center; gap: 8px; }
+  .tab-btn.active { color: var(--teal); border-bottom-color: var(--teal); }
+  .tab-btn:hover:not(.active) { color: var(--text2); }
+  .tab-badge { background: var(--red); color: #fff; border-radius: 10px; padding: 1px 7px; font-size: 11px; font-weight: 700; }
+  .tab-badge.orange { background: var(--orange); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .toolbar { padding: 16px 32px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .filter-group { display: flex; gap: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 4px; }
+  .filter-btn { padding: 6px 16px; border: none; background: transparent; color: var(--text2); border-radius: 7px; font-size: 13px; cursor: pointer; transition: all 0.15s; font-weight: 500; }
+  .filter-btn.active { background: var(--teal); color: #fff; }
+  .search-input { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 8px 16px; border-radius: 10px; font-size: 13px; outline: none; width: 260px; }
+  .search-input:focus { border-color: var(--teal); }
+  .table-wrap { padding: 0 32px 32px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th { text-align: left; padding: 10px 16px; color: var(--muted); font-weight: 500; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; border-bottom: 1px solid var(--border); }
+  tbody tr { border-bottom: 1px solid var(--border); transition: background 0.1s; }
+  tbody tr:hover { background: var(--surface2); }
+  tbody tr.done-row { background: #f0f7f0; }
+  tbody td { padding: 12px 16px; vertical-align: middle; }
+  .status-toggle { display: inline-flex; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+  .status-toggle-btn { padding: 5px 12px; border: none; background: transparent; font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.15s; white-space: nowrap; }
+  .status-toggle-btn.pending { color: var(--red); }
+  .status-toggle-btn.pending.active { background: var(--red); color: #fff; }
+  .status-toggle-btn.done { color: var(--ok); border-left: 1px solid var(--border); }
+  .status-toggle-btn.done.active { background: var(--ok); color: #fff; }
+  .sender-name { font-weight: 600; color: var(--text); font-size: 13px; }
+  .date-cell { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text2); white-space: nowrap; }
+  .slip-row { display: flex; align-items: center; gap: 8px; }
+  .slip-amount { font-size: 14px; font-weight: 700; color: var(--teal); font-family: 'DM Mono', monospace; }
+  .slip-sep { color: var(--muted); font-size: 11px; }
+  .slip-name { font-size: 12px; color: var(--text2); }
+  .copy-btn { padding: 2px 8px; border: 1px solid var(--border); border-radius: 5px; background: transparent; color: var(--muted); font-size: 10px; cursor: pointer; transition: all 0.15s; }
+  .copy-btn:hover { border-color: var(--teal); color: var(--teal); }
+  .img-chip { display: inline-flex; align-items: center; gap: 4px; background: var(--teal-dim); color: var(--teal); border: 1px solid rgba(8,145,178,0.25); border-radius: 5px; padding: 3px 8px; font-size: 11px; font-weight: 500; cursor: pointer; }
+  .img-chip:hover { background: var(--teal); color: #fff; }
+  .read-btn { padding: 4px 10px; border: 1px solid var(--teal); border-radius: 6px; background: var(--teal-dim); color: var(--teal); font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .read-btn:hover { background: var(--teal); color: #fff; }
+  .read-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .sms-toolbar { padding: 16px 32px 12px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .sms-date-group { padding: 0 32px 24px; }
+  .sms-date-label { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; padding: 10px 0 8px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
+  .sms-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; margin-bottom: 8px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; transition: background 0.1s; }
+  .sms-card:hover { background: var(--surface2); }
+  .sms-amount { font-size: 18px; font-weight: 700; color: var(--orange); font-family: 'DM Mono', monospace; min-width: 100px; }
+  .sms-amount.highlight { background: var(--yellow-dim); border-radius: 6px; padding: 2px 8px; color: var(--orange); border: 1px solid rgba(245,194,0,0.4); }
+  .sms-meta { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+  .sms-meta-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .sms-bank { background: var(--orange-dim); color: var(--orange); border: 1px solid rgba(249,115,22,0.25); border-radius: 4px; padding: 2px 8px; font-size: 11px; font-weight: 700; }
+  .sms-ref { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--text2); }
+  .sms-acc { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); }
+  .sms-time { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .sms-raw { font-size: 11px; color: var(--muted); margin-top: 4px; word-break: break-all; }
+  .sms-copy-btn { padding: 4px 10px; border: 1px solid var(--border); border-radius: 6px; background: transparent; color: var(--muted); font-size: 11px; cursor: pointer; white-space: nowrap; }
+  .sms-copy-btn:hover { border-color: var(--orange); color: var(--orange); }
+  .sms-search-wrap { display: flex; align-items: center; gap: 8px; }
+  .sms-search-input { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 8px 16px; border-radius: 10px; font-size: 13px; outline: none; width: 200px; font-family: 'DM Mono', monospace; }
+  .sms-search-input:focus { border-color: var(--orange); }
+  .sms-search-clear { background: none; border: none; color: var(--muted); font-size: 16px; cursor: pointer; padding: 4px; line-height: 1; }
+  .sms-search-clear:hover { color: var(--red); }
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.3); z-index: 200; display: flex; align-items: center; justify-content: flex-end; padding: 24px; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+  .modal-overlay.show { opacity: 1; pointer-events: all; }
+  .modal { background: var(--surface); border-radius: 16px; width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto; transform: translateY(16px); transition: transform 0.2s; margin-right: 4vw; }
+  .modal-overlay.show .modal { transform: translateY(0); }
+  .modal-header { padding: 20px 24px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; position: sticky; top: 0; background: var(--surface); z-index: 1; }
+  .modal-title { font-size: 16px; font-weight: 700; }
+  .modal-close { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 20px; }
+  .modal-body { padding: 20px 24px; display: flex; flex-direction: column; gap: 18px; }
+  .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .meta-item label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 4px; }
+  .meta-item span { font-size: 14px; font-weight: 500; }
+  .slip-info-box { background: var(--teal-dim); border: 1px solid rgba(8,145,178,0.3); border-radius: 10px; padding: 14px 18px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .slip-inline { display: flex; align-items: center; gap: 8px; flex: 1; font-family: 'DM Mono', monospace; }
+  .slip-inline .s-amount { font-size: 20px; font-weight: 700; color: var(--teal); }
+  .slip-inline .s-sep { color: var(--muted); }
+  .slip-inline .s-date { font-size: 13px; color: var(--text2); }
+  .slip-inline .s-name { font-size: 14px; font-weight: 600; color: var(--text); }
+  .slip-copy-btn { padding: 6px 14px; border: 1px solid rgba(8,145,178,0.4); border-radius: 6px; background: transparent; color: var(--teal); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .slip-copy-btn:hover { background: var(--teal); color: #fff; }
+  .section-label { font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px; }
+  .img-preview { width: 100%; border-radius: 10px; max-height: 360px; object-fit: contain; background: var(--bg); border: 1px solid var(--border); cursor: zoom-in; }
+  .note-input { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 10px 14px; border-radius: 8px; font-size: 13px; outline: none; width: 100%; resize: vertical; min-height: 64px; font-family: inherit; }
+  .save-btn { background: var(--teal); color: #fff; border: none; padding: 12px 24px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; width: 100%; }
+  .save-btn:hover { opacity: 0.85; }
+  .mail-section { background: var(--yellow-dim); border: 1.5px solid rgba(245,194,0,0.4); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+  .mail-section .section-label { color: #a07800; margin-bottom: 0; }
+  .mail-to-row { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+  .mail-to-row label { color: var(--muted); font-size: 11px; white-space: nowrap; }
+  .mail-input { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 8px; font-size: 13px; outline: none; flex: 1; font-family: inherit; }
+  .mail-input:focus { border-color: var(--yellow); }
+  .template-select { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 8px; font-size: 13px; outline: none; width: 100%; font-family: inherit; cursor: pointer; }
+  .template-select:focus { border-color: var(--yellow); }
+  .mail-preview { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; font-size: 13px; color: var(--text); line-height: 1.7; min-height: 120px; width: 100%; resize: vertical; font-family: inherit; outline: none; }
+  .mail-preview:focus { border-color: var(--yellow); }
+  .mail-preview-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .mail-preview-label span { font-size: 11px; color: var(--muted); }
+  .mail-reset-btn { font-size: 11px; color: var(--teal); background: none; border: none; cursor: pointer; padding: 2px 6px; border-radius: 4px; }
+  .mail-reset-btn:hover { background: var(--teal-dim); }
+  .lang-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .lang-toggle button { background: var(--surface); color: var(--muted); border: none; padding: 5px 14px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .lang-toggle button + button { border-left: 1px solid var(--border); }
+  .lang-toggle button.active { background: var(--yellow); color: #1a1a1a; }
+  .mail-amount-row { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+  .mail-amount-row label { color: var(--muted); font-size: 11px; white-space: nowrap; }
+  .amount-input { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 8px 12px; border-radius: 8px; font-size: 14px; font-weight: 700; outline: none; width: 120px; font-family: 'DM Mono', monospace; text-align: right; }
+  .amount-input:focus { border-color: var(--yellow); }
+  .send-mail-btn { background: var(--yellow); color: #5c3a0a; border: none; padding: 11px 24px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; width: 100%; font-family: inherit; transition: opacity 0.15s; }
+  .send-mail-btn:hover { opacity: 0.85; }
+  .send-mail-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  /* ★ 添付ファイルエリア */
+  .attach-area { border: 1.5px dashed rgba(245,194,0,0.6); border-radius: 8px; padding: 10px 14px; cursor: pointer; background: #fffdf0; text-align: center; font-size: 13px; color: var(--muted); transition: all 0.15s; position: relative; }
+  .attach-area:hover { border-color: var(--yellow); background: var(--yellow-dim); color: var(--text); }
+  .attach-area input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+  .attach-list { display: flex; flex-direction: column; gap: 6px; }
+  .attach-item { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; font-size: 12px; }
+  .attach-item-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text2); }
+  .attach-item-size { color: var(--muted); font-size: 11px; font-family: 'DM Mono', monospace; white-space: nowrap; }
+  .attach-remove { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 14px; padding: 0 2px; line-height: 1; }
+  .attach-remove:hover { color: var(--red); }
+  .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 300; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.2s; cursor: zoom-out; }
+  .lightbox.show { opacity: 1; pointer-events: all; }
+  .lightbox img { max-width: 92vw; max-height: 92vh; object-fit: contain; border-radius: 8px; }
+  .empty { text-align: center; padding: 64px 32px; color: var(--muted); }
+  .empty-icon { font-size: 48px; margin-bottom: 16px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.6s linear infinite; }
+  .spinner-teal { border: 2px solid rgba(8,145,178,0.3); border-top-color: var(--teal); }
+  .toast { position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--ok); color: #fff; padding: 12px 24px; border-radius: 10px; font-size: 14px; font-weight: 600; z-index: 400; transition: transform 0.3s; white-space: nowrap; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.error { background: var(--red); }
+  #loginOverlay { position: fixed; inset: 0; background: var(--bg); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 16px; }
+  #loginOverlay.show { display: flex; }
+  .login-card { width: 100%; max-width: 360px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+  .login-card h2 { font-size: 16px; margin-bottom: 4px; }
+  .login-card .login-sub { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+  .login-card input { width: 100%; padding: 10px 12px; margin-bottom: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; font-family: inherit; }
+  .login-card button { width: 100%; background: var(--teal); color: #fff; border: none; padding: 10px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: inherit; }
+  .login-card button:disabled { opacity: 0.6; cursor: default; }
+  #loginError { color: var(--red); font-size: 13px; min-height: 18px; margin-top: 8px; }
+  .btn-logout { background: transparent; color: var(--muted); border: 1px solid var(--border); padding: 8px 14px; border-radius: 8px; font-size: 13px; cursor: pointer; font-family: inherit; }
+  .btn-logout:hover { color: var(--red); border-color: var(--red); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">💳</div>
+    <div>
+      <div class="logo-text">Slip Management / จัดการสลิป</div>
+      <div class="logo-sub">Saito Foods — Web Upload</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <span class="last-updated" id="lastUpdated">---</span>
+    <button class="btn-refresh" id="fetchBtn" onclick="loadAll()">
+      <span id="fetchIcon">↻</span> Refresh / รีเฟรช
+    </button>
+    <button class="btn-logout" onclick="logout()">Logout / ออกจากระบบ</button>
+  </div>
+</header>
+
+<div id="loginOverlay">
+  <div class="login-card">
+    <h2>Staff Login / เข้าสู่ระบบพนักงาน</h2>
+    <div class="login-sub">Slip Management — Saito Foods</div>
+    <input type="email" id="loginEmail" placeholder="Email / อีเมล" autocomplete="username" onkeydown="if(event.key==='Enter')login()">
+    <input type="password" id="loginPassword" placeholder="Password / รหัสผ่าน" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">
+    <button id="loginBtn" onclick="login()">Login / เข้าสู่ระบบ</button>
+    <div id="loginError"></div>
+  </div>
+</div>
+
+<div class="stats-bar" id="statsBar"></div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab('slips',this)" id="tab-slips">
+    📋 Slips <span class="tab-badge" id="badge-slips" style="display:none"></span>
+  </button>
+  <button class="tab-btn" onclick="switchTab('sms',this)" id="tab-sms">
+    📱 SCB SMS <span class="tab-badge orange" id="badge-sms" style="display:none"></span>
+  </button>
+</div>
+
+<div class="tab-panel active" id="panel-slips">
+  <div class="toolbar">
+    <div class="filter-group">
+      <button class="filter-btn active" onclick="setFilter('all',this)">All / ทั้งหมด</button>
+      <button class="filter-btn" onclick="setFilter('未確認',this)">Unconfirmed / ยังไม่ยืนยัน</button>
+      <button class="filter-btn" onclick="setFilter('確認済み',this)">Confirmed / ยืนยันแล้ว</button>
+    </div>
+    <input type="text" class="search-input" placeholder="🔍 Search name / amount...">
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead id="tableHead"></thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+    <div class="empty" id="emptyState" style="display:none;">
+      <div class="empty-icon">📭</div>
+      <div>No slips yet / ยังไม่มีสลิป</div>
+    </div>
+  </div>
+</div>
+
+<div class="tab-panel" id="panel-sms">
+  <div class="sms-toolbar">
+    <span style="font-size:13px;color:var(--muted);">直近1週間分のSCB入金通知 / SCB notifications (last 7 days)</span>
+    <span id="smsCount" style="font-size:13px;font-weight:600;color:var(--orange);margin-left:8px;"></span>
+    <div class="sms-search-wrap" style="margin-left:16px;">
+      <input type="number" id="smsSearch" class="sms-search-input" placeholder="🔍 ค้นหายอด / Search amount..." oninput="renderSms()">
+      <button class="sms-search-clear" onclick="clearSmsSearch()" title="Clear">✕</button>
+    </div>
+  </div>
+  <div id="smsContent" class="sms-date-group">
+    <div class="empty"><div class="empty-icon">📱</div><div>Loading...</div></div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalName"></div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="meta-grid">
+        <div class="meta-item"><label>Name / ชื่อ</label><span id="mName"></span></div>
+        <div class="meta-item"><label>Received / รับเมื่อ</label><span id="mDate" style="font-family:'DM Mono',monospace;font-size:12px;"></span></div>
+        <div class="meta-item"><label>Language / ภาษา</label><span id="mLang"></span></div>
+        <div class="meta-item"><label>Order Ref</label><span id="mRef"></span></div>
+        <div class="meta-item" style="grid-column:1/-1"><label>Email / เมล</label><span id="mEmail" style="font-size:13px;word-break:break-all;"></span></div>
+      </div>
+
+      <div>
+        <div class="section-label">💡 Slip Data / ข้อมูลสลิป</div>
+        <div class="slip-info-box">
+          <div class="slip-inline">
+            <span class="s-amount" id="sAmount">---</span>
+            <span class="s-sep">|</span>
+            <span class="s-date" id="sDate">---</span>
+            <span class="s-sep">|</span>
+            <span class="s-name" id="sName">---</span>
+          </div>
+          <button class="slip-copy-btn" onclick="copySlip()">📋 Copy</button>
+        </div>
+        <button class="read-btn" id="readBtn" style="margin-top:10px;width:100%;padding:10px;" onclick="readSlip()">
+          <span id="readContent">🔍 Re-read with Claude AI / อ่านซ้ำด้วย Claude AI</span>
+        </button>
+      </div>
+
+      <!-- メール送信セクション -->
+      <div class="mail-section">
+        <button class="send-mail-btn" id="sendMailBtn" onclick="sendMail()">
+          <span id="sendMailContent">📨 メールを送信する</span>
+        </button>
+        <div class="section-label">✉️ 入金確認メールを送る / Send Confirmation Email</div>
+
+        <div class="mail-to-row">
+          <label>送信先メールアドレス</label>
+          <input type="email" class="mail-input" id="mailTo" placeholder="customer@example.com">
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <label style="font-size:11px;color:var(--muted);">定型文を選択</label>
+            <div class="lang-toggle">
+              <button type="button" id="langBtnJa" class="active" onclick="setMailLang('ja')">日本語</button>
+              <button type="button" id="langBtnEn" onclick="setMailLang('en')">English</button>
+            </div>
+          </div>
+          <select class="template-select" id="templateSelect" onchange="applyTemplate()">
+            <option value="0">✅ お振込みありがとうございました。配送させていただきます。（デフォルト）</option>
+            <option value="1">🙏 お振込みありがとうございました。今後とも宜しくお願いします。</option>
+            <option value="2">⚠️ 量り売り：金額が不足しています（追加振込または現金）</option>
+            <option value="3">⚠️ 量り売り：金額が超過しています（返金先口座のご案内）</option>
+          </select>
+        </div>
+
+        <div id="amountRow" style="display:none;flex-direction:column;gap:8px;">
+          <div class="mail-amount-row">
+            <label>スリップ読取金額</label>
+            <input type="number" class="amount-input" id="slipAmountInput" placeholder="0" oninput="calcDiff()">
+            <span style="font-size:13px;color:var(--muted);">baht</span>
+          </div>
+          <div class="mail-amount-row">
+            <label>ご請求金額</label>
+            <input type="number" class="amount-input" id="chargeAmountInput" placeholder="0" oninput="calcDiff()">
+            <span style="font-size:13px;color:var(--muted);">baht</span>
+          </div>
+          <div class="mail-amount-row" id="diffRow" style="display:none;">
+            <label>差額</label>
+            <span id="diffDisplay" style="font-size:16px;font-weight:700;font-family:'DM Mono',monospace;"></span>
+            <span style="font-size:13px;color:var(--muted);">baht</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="mail-preview-label">
+            <span>送信内容（直接編集できます）</span>
+            <button class="mail-reset-btn" onclick="applyTemplate()">↺ テンプレートに戻す</button>
+          </div>
+          <textarea class="mail-preview" id="mailPreview" rows="6"></textarea>
+        </div>
+
+        <!-- ★ 添付ファイルエリア -->
+        <div>
+          <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:6px;">📎 添付ファイル（任意）</label>
+          <div class="attach-area" id="attachArea">
+            <input type="file" id="attachInput" multiple accept="image/*,application/pdf" onchange="onAttachChange(event)">
+            📎 ファイルをタップして選択（画像・PDF）
+          </div>
+          <div class="attach-list" id="attachList" style="margin-top:8px;"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">Status / สถานะ</div>
+        <div style="display:flex;gap:8px;">
+          <button class="status-toggle-btn pending" id="modal-btn-pending" onclick="setModalStatus('未確認')" style="flex:1;padding:10px;border-radius:8px;border:1px solid var(--border);">🔴 Unconfirmed / ยังไม่ยืนยัน</button>
+          <button class="status-toggle-btn done" id="modal-btn-done" onclick="setModalStatus('確認済み')" style="flex:1;padding:10px;border-radius:8px;border:1px solid var(--border);">🟢 Confirmed / ยืนยันแล้ว</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">Note / หมายเหตุ</div>
+        <textarea class="note-input" id="modalNote" placeholder="Note / หมายเหตุ..."></textarea>
+      </div>
+
+      <button class="save-btn" onclick="saveStatus()">Save / บันทึก</button>
+
+      <div>
+        <div class="section-label">📎 Slip Image / รูปสลิป</div>
+        <img class="img-preview" id="slipImg" src="" onclick="openLightbox(this.src)" alt="">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lightboxImg" src="" alt="">
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+  // All staff-only operations (list / smsList / updateStatus / readSlip / sendMail) go through the
+  // Supabase Edge Function "slip-admin", which checks the staff/admin login and adds the secret token.
+  // No token is stored in this page.
+  const SUPABASE_URL = 'https://sdjgmgyghnlpqydrnllj.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_GzbK9P2cp7FPFxrnyBjVug_IMCbjOpk';
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  let appStarted = false;
+
+  async function slipApi(action, params = {}) {
+    const { data, error } = await sb.functions.invoke('slip-admin', { body: { action, ...params } });
+    if (error) {
+      const code = error.context && error.context.status;
+      if (code === 401 || code === 403) showLogin(code === 403 ? 'This account has no access. / บัญชีนี้ไม่มีสิทธิ์เข้าใช้' : 'Please log in again. / กรุณาเข้าสู่ระบบอีกครั้ง');
+      throw error;
+    }
+    return data;
+  }
+
+  function showLogin(msg) {
+    document.getElementById('loginOverlay').classList.add('show');
+    document.getElementById('loginError').textContent = msg || '';
+  }
+
+  async function login() {
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+    const btn = document.getElementById('loginBtn');
+    if (!email || !password) { document.getElementById('loginError').textContent = 'Enter email and password / กรอกอีเมลและรหัสผ่าน'; return; }
+    btn.disabled = true;
+    document.getElementById('loginError').textContent = '';
+    const { error } = await sb.auth.signInWithPassword({ email, password });
+    btn.disabled = false;
+    if (error) { document.getElementById('loginError').textContent = 'Login failed / เข้าสู่ระบบไม่สำเร็จ'; return; }
+    document.getElementById('loginPassword').value = '';
+    document.getElementById('loginOverlay').classList.remove('show');
+    startApp();
+    loadAll();
+  }
+
+  async function logout() {
+    await sb.auth.signOut();
+    allData = []; allSmsData = [];
+    document.getElementById('tableBody').innerHTML = '';
+    document.getElementById('smsContent').innerHTML = '';
+    showLogin('');
+  }
+
+  let allData = [];
+  let allSmsData = [];
+  let currentFilter = 'all';
+  let currentSlip = null;
+  let currentStatus = '';
+  let activeTab = 'slips';
+  let attachedFiles = []; // ★ 添付ファイル管理
+  let isLoading = false;  // ★ 多重実行防止フラグ
+  let lastLoadTime = 0;   // ★ 直近の更新完了時刻（スロットル用）
+
+  function sleep(ms) { return new Promise(r => setTimeout(r, ms)); } // ★ リトライ待機用
+
+  // 各定型文は日本語(ja)・英語(en)の両方を持つ
+  const TEMPLATES = [
+    { needsAmount: false,
+      ja: `お振込みありがとうございました。\n配送させていただきます。`,
+      en: `Thank you for your payment.\nWe will proceed with your delivery.` },
+    { needsAmount: false,
+      ja: `お振込みありがとうございました。\n今後とも宜しくお願いします。`,
+      en: `Thank you for your payment.\nWe appreciate your continued support.` },
+    { needsAmount: true,
+      ja: (amt) => `量り売りの商品がございまして最終的な合計金額が変更になりお代金が${amt}baht不足していました。お手数ですが、追加でお振込み頂くか商品お受け取り時に現金でお渡し頂けますでしょうか？よろしくお願いします。`,
+      en: (amt) => `Some of your items are sold by weight, so the final total has changed and your payment was short by ${amt} baht. Could you please either transfer the additional amount or pay it in cash when you receive your order? Thank you for your understanding.` },
+    { needsAmount: true,
+      ja: (amt) => `量り売りの商品がございまして最終的な合計金額が変更になりお代金が${amt}baht超過していました。お手数ですが、ご返金先の銀行口座をご指示頂けますでしょうか？ポイントとしてご返金も可能です。ご指示をお待ちしております。`,
+      en: (amt) => `Some of your items are sold by weight, so the final total has changed and your payment exceeded the amount due by ${amt} baht. Could you please let us know the bank account you would like the refund sent to? We can also refund the amount as points. We look forward to hearing from you.` },
+  ];
+
+  // ===== メール言語（ja / en） =====
+  let mailLang = 'ja';
+
+  function setMailLang(lang) {
+    mailLang = (lang === 'en') ? 'en' : 'ja';
+    document.getElementById('langBtnJa').classList.toggle('active', mailLang === 'ja');
+    document.getElementById('langBtnEn').classList.toggle('active', mailLang === 'en');
+    applyTemplate();
+  }
+
+  // ===== タブ =====
+  function switchTab(tab, btn) {
+    activeTab = tab;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + tab).classList.add('active');
+    if (tab === 'sms' && allSmsData.length === 0) loadSms();
+  }
+
+  // ===== データ読み込み =====
+  // ★ 多重実行防止：前回の読み込みが終わっていない間は新規実行しない
+  //   （タブ復帰・定期更新・手動リフレッシュが重なって同時多発リクエストになるのを防ぐ）
+  async function loadAll() {
+    if (isLoading) return;
+    isLoading = true;
+    const icon = document.getElementById('fetchIcon');
+    icon.innerHTML = '<span class="spinner spinner-teal"></span>';
+    try {
+      await Promise.all([loadData(), loadSms()]);
+      document.getElementById('lastUpdated').textContent = new Date().toLocaleTimeString('en-GB');
+    } finally {
+      icon.textContent = '↻';
+      isLoading = false;
+      lastLoadTime = Date.now();
+    }
+  }
+
+  // ★ retry引数：通信失敗時に1.5秒待って1回だけ自動リトライしてからエラー表示
+  //   （GAS側の一時的な503/404はリトライで回復することが多いため）
+  async function loadData(retry = true) {
+    try {
+      const json = await slipApi('list');
+      allData = json.data || [];
+      updateStats();
+      renderTable();
+    } catch(e) {
+      if (retry) { await sleep(1500); return loadData(false); }
+      showToast('Load error', true);
+    }
+  }
+
+  async function loadSms(retry = true) {
+    try {
+      const json = await slipApi('smsList');
+      allSmsData = json.data || [];
+      renderSms();
+    } catch(e) {
+      if (retry) { await sleep(1500); return loadSms(false); }
+      document.getElementById('smsContent').innerHTML = '<div class="empty"><div class="empty-icon">⚠️</div><div>Load error</div></div>';
+    }
+  }
+
+  // ===== SMS =====
+  function clearSmsSearch() { document.getElementById('smsSearch').value = ''; renderSms(); }
+
+  function renderSms() {
+    const container = document.getElementById('smsContent');
+    const countEl = document.getElementById('smsCount');
+    const searchVal = (document.getElementById('smsSearch')?.value || '').trim();
+    const searchNum = searchVal ? parseFloat(searchVal) : null;
+    let data = allSmsData;
+    if (searchNum !== null && !isNaN(searchNum)) {
+      data = allSmsData.filter(s => Math.abs(Number(s.amount || 0) - searchNum) < 0.01);
+    }
+    const badge = document.getElementById('badge-sms');
+    badge.textContent = allSmsData.length;
+    badge.style.display = allSmsData.length ? '' : 'none';
+    if (!data.length) {
+      container.innerHTML = `<div class="empty"><div class="empty-icon">${searchNum ? '🔍' : '📱'}</div><div>${searchNum ? 'No results for ' + searchNum : 'No SMS data yet'}</div></div>`;
+      countEl.textContent = searchNum ? `0 / ${allSmsData.length}件` : '';
+      return;
+    }
+    countEl.textContent = searchNum ? `${data.length} / ${allSmsData.length}件` : `${allSmsData.length}件`;
+    const groups = {};
+    data.forEach(s => {
+      const dateKey = s.received_at ? s.received_at.substring(0, 10) : 'Unknown';
+      if (!groups[dateKey]) groups[dateKey] = [];
+      groups[dateKey].push(s);
+    });
+    const today = new Date().toISOString().substring(0, 10);
+    const yesterday = new Date(Date.now() - 86400000).toISOString().substring(0, 10);
+    let html = '';
+    Object.keys(groups).sort().reverse().forEach(dateKey => {
+      let label = dateKey === today ? `📅 Today — ${dateKey}` : dateKey === yesterday ? `📅 Yesterday — ${dateKey}` : `📅 ${dateKey}`;
+      html += `<div class="sms-date-label">${label} <span style="color:var(--orange);font-weight:700;">(${groups[dateKey].length}件)</span></div>`;
+      groups[dateKey].forEach(s => {
+        const txTime = s.tx_date ? s.tx_date.slice(-5) : '';
+        const isMatch = searchNum !== null && Math.abs(Number(s.amount || 0) - searchNum) < 0.01;
+        const amountClass = isMatch ? 'sms-amount highlight' : 'sms-amount';
+        const amountDisplay = s.amount ? Number(s.amount).toLocaleString() + ' ฿' : '---';
+        html += `<div class="sms-card">
+          <div class="${amountClass}">${amountDisplay}</div>
+          <div class="sms-meta">
+            <div class="sms-meta-row">
+              ${s.bank ? `<span class="sms-bank">${esc(s.bank)}</span>` : ''}
+              ${s.ref_code ? `<span class="sms-ref">${esc(s.ref_code)}</span>` : ''}
+              ${s.account_no ? `<span class="sms-acc">→ ${esc(s.account_no)}</span>` : ''}
+              <span class="sms-time">${txTime}</span>
+            </div>
+            <div class="sms-raw">${esc(s.raw_text || '')}</div>
+          </div>
+          <button class="sms-copy-btn" onclick="copyText('${esc(s.amount)} | ${esc(s.bank||'')} | ${esc(s.ref_code||'')} | ${esc(s.tx_date||'')}')">📋 Copy</button>
+        </div>`;
+      });
+    });
+    container.innerHTML = html;
+  }
+
+  // ===== 統計 =====
+  function updateStats() {
+    const pending = allData.filter(d => d.status === '未確認').length;
+    const done = allData.filter(d => d.status === '確認済み').length;
+    document.getElementById('statsBar').innerHTML = `
+      <div class="stat-card pending"><div class="stat-num">${pending}</div><div class="stat-label">Unconfirmed / ยังไม่ยืนยัน</div></div>
+      <div class="stat-card done"><div class="stat-num">${done}</div><div class="stat-label">Confirmed / ยืนยันแล้ว</div></div>
+      <div class="stat-card sms"><div class="stat-num" id="smsStatNum">${allSmsData.length || '—'}</div><div class="stat-label">SCB SMS (7 days)</div></div>`;
+    const badge = document.getElementById('badge-slips');
+    if (pending > 0) { badge.textContent = pending; badge.style.display = ''; } else badge.style.display = 'none';
+    document.title = pending > 0 ? `(${pending}) Slip Management` : 'Slip Management';
+  }
+
+  function setFilter(f, btn) {
+    currentFilter = f;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderTable();
+  }
+
+  document.querySelector('.search-input').addEventListener('input', function() { renderTable(this.value.toLowerCase()); });
+
+  function renderTable(search) {
+    // 引数なしで呼ばれた場合(自動更新・フィルタ切替・保存後など)も、検索欄の文字で必ず絞り込む
+    if (search === undefined) search = (document.querySelector('.search-input').value || '').toLowerCase();
+    let data = allData;
+    if (currentFilter !== 'all') data = data.filter(d => d.status === currentFilter);
+    if (search) data = data.filter(d => (d.name||'').toLowerCase().includes(search) || (d.amount||'').toString().toLowerCase().includes(search));
+    const thead = document.getElementById('tableHead');
+    const tbody = document.getElementById('tableBody');
+    const empty = document.getElementById('emptyState');
+    thead.innerHTML = `<tr><th>Status / สถานะ</th><th>Name / ชื่อ</th><th>Amount & Name / ยอดและชื่อ</th><th>Image / รูป</th><th>Received / รับเมื่อ</th></tr>`;
+    if (!data.length) { tbody.innerHTML=''; empty.style.display=''; return; }
+    empty.style.display = 'none';
+    tbody.innerHTML = data.map(d => {
+      const isPending = d.status === '未確認';
+      const statusToggle = `<div class="status-toggle"><button class="status-toggle-btn pending ${isPending?'active':''}" onclick="event.stopPropagation();toggleStatus(${d.row},'未確認',this)">● Unconfirmed</button><button class="status-toggle-btn done ${!isPending?'active':''}" onclick="event.stopPropagation();toggleStatus(${d.row},'確認済み',this)">● Confirmed</button></div>`;
+      // 注文番号(UUID)が付いていないスリップは注文に自動で結び付かないため、直近14日分に目印を出す
+      const isUnlinked = !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(d.orderRef||'').trim())
+        && d.receivedAt && (Date.now() - new Date(d.receivedAt).getTime() < 14*86400000);
+      const unlinkedTag = isUnlinked ? `<div style="display:inline-block;margin-top:3px;padding:1px 7px;border-radius:5px;background:#fff1d6;color:#b45309;border:1px solid #f5c27a;font-size:10.5px;font-weight:700;">⚠ 注文未連携 / ไม่ผูกคำสั่งซื้อ</div>` : '';
+      const name = `<div class="sender-name">${esc(d.name)||'(unknown)'}</div>${unlinkedTag}`;
+      const slip = d.amount
+        ? `<div class="slip-row"><span class="slip-amount">${esc(d.amount)}</span><span class="slip-sep">|</span><span class="slip-name">${esc(d.slipName||'')}</span><button class="copy-btn" onclick="event.stopPropagation();copyText('${esc(d.amount)} | ${esc(d.slipDate||'')} | ${esc(d.slipName||'')}')">📋</button></div>`
+        : `<button class="read-btn" onclick="event.stopPropagation();quickRead(${d.row},this)">🔍 Read / อ่าน</button>`;
+      const img = `<span class="img-chip" onclick="event.stopPropagation();previewImg('${esc(driveImageUrl(d.driveUrl))}')">📎 View</span>`;
+      return `<tr class="${isPending?'':'done-row'}" onclick="openModal(${d.row})"><td>${statusToggle}</td><td>${name}</td><td>${slip}</td><td>${img}</td><td class="date-cell">${formatDate(d.receivedAt)}</td></tr>`;
+    }).join('');
+  }
+
+  async function toggleStatus(row, newStatus, btn) {
+    const tr = btn.closest('tr');
+    try {
+      await slipApi('updateStatus', { row, status: newStatus });
+      const d = allData.find(x => x.row === row);
+      if (d) d.status = newStatus;
+      const toggle = btn.closest('.status-toggle');
+      toggle.querySelectorAll('.status-toggle-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      tr.className = newStatus === '確認済み' ? 'done-row' : '';
+      updateStats();
+      showToast(newStatus === '確認済み' ? '✅ Confirmed' : '🔴 Unconfirmed');
+    } catch(e) { showToast('Error', true); }
+  }
+
+  async function quickRead(row, btn) {
+    btn.disabled = true; btn.textContent = '...';
+    try {
+      const json = await slipApi('readSlip', { row });
+      if (json.status === 'ok') {
+        const d = allData.find(x => x.row === row);
+        if (d) { d.amount = json.amount; d.slipDate = json.date; d.slipName = json.name; }
+        renderTable(document.querySelector('.search-input').value.toLowerCase());
+        showToast('✨ Read complete');
+      } else { showToast('Read failed', true); btn.disabled = false; btn.textContent = '🔍 Read / อ่าน'; }
+    } catch(e) { showToast('Error', true); btn.disabled = false; btn.textContent = '🔍 Read / อ่าน'; }
+  }
+
+  // ===== 差額計算 =====
+  function calcDiff() {
+    const slip = parseFloat(document.getElementById('slipAmountInput').value) || 0;
+    const charge = parseFloat(document.getElementById('chargeAmountInput').value) || 0;
+    const diffRow = document.getElementById('diffRow');
+    const diffDisplay = document.getElementById('diffDisplay');
+    if (slip > 0 && charge > 0) {
+      const diff = Math.abs(charge - slip);
+      diffRow.style.display = 'flex';
+      diffDisplay.textContent = diff;
+      diffDisplay.style.color = diff === 0 ? 'var(--ok)' : 'var(--red)';
+    } else { diffRow.style.display = 'none'; }
+    applyTemplate();
+  }
+
+  function applyTemplate() {
+    const idx = parseInt(document.getElementById('templateSelect').value);
+    const tmpl = TEMPLATES[idx];
+    const amountRow = document.getElementById('amountRow');
+    const preview = document.getElementById('mailPreview');
+    const name = currentSlip ? currentSlip.name : '';
+    if (tmpl.needsAmount) {
+      amountRow.style.display = 'flex';
+      const slip = parseFloat(document.getElementById('slipAmountInput').value) || 0;
+      const charge = parseFloat(document.getElementById('chargeAmountInput').value) || 0;
+      const diff = (slip > 0 && charge > 0) ? Math.abs(charge - slip) : 0;
+      const amt = diff > 0 ? diff : (mailLang === 'en' ? 'XX' : '〇〇');
+      preview.value = buildMailText(name, tmpl[mailLang](amt));
+    } else {
+      amountRow.style.display = 'none';
+      preview.value = buildMailText(name, tmpl[mailLang]);
+    }
+  }
+
+  // 宛名と署名を言語に合わせて付ける
+  function buildMailText(name, bodyText) {
+    if (mailLang === 'en') return `Dear ${name},\n\n${bodyText}\n\nBest regards,\nSaito Foods`;
+    return `${name} 様\n\n${bodyText}\n\nサイトウフーズ`;
+  }
+
+  // ===== ★ 添付ファイル管理 =====
+  function onAttachChange(e) {
+    const files = Array.from(e.target.files);
+    files.forEach(f => {
+      if (!attachedFiles.find(x => x.name === f.name && x.size === f.size)) {
+        attachedFiles.push(f);
+      }
+    });
+    renderAttachList();
+    document.getElementById('attachInput').value = '';
+  }
+
+  function renderAttachList() {
+    const list = document.getElementById('attachList');
+    if (!attachedFiles.length) { list.innerHTML = ''; return; }
+    list.innerHTML = attachedFiles.map((f, i) => `
+      <div class="attach-item">
+        <span>${f.type.startsWith('image/') ? '🖼️' : '📄'}</span>
+        <span class="attach-item-name">${esc(f.name)}</span>
+        <span class="attach-item-size">${(f.size/1024).toFixed(0)}KB</span>
+        <button class="attach-remove" onclick="removeAttach(${i})">✕</button>
+      </div>`).join('');
+  }
+
+  function removeAttach(idx) {
+    attachedFiles.splice(idx, 1);
+    renderAttachList();
+  }
+
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = e => resolve(e.target.result.split(',')[1]);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // メールアドレスに混ざった余計な文字(「コピー」等のボタン文字・全角文字・空白)を取り除き、アドレス部分だけ返す
+  function cleanEmail(s) {
+    const str = String(s || '').trim();
+    const m = str.match(/[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}/);
+    return m ? m[0] : str;
+  }
+
+  // ===== メール送信（POST） =====
+  async function sendMail() {
+    const toEmail = cleanEmail(document.getElementById('mailTo').value);
+    if (!toEmail) { showToast('送信先メールアドレスを入力してください', true); return; }
+    const fullBody = document.getElementById('mailPreview').value.trim();
+    if (!fullBody) { showToast('送信内容を入力してください', true); return; }
+    const idx = parseInt(document.getElementById('templateSelect').value);
+    const tmpl = TEMPLATES[idx];
+    if (tmpl.needsAmount) {
+      const slip = parseFloat(document.getElementById('slipAmountInput').value) || 0;
+      const charge = parseFloat(document.getElementById('chargeAmountInput').value) || 0;
+      if (!slip || !charge) { showToast('スリップ金額と請求金額を入力してください', true); return; }
+      if (Math.abs(charge - slip) === 0) { showToast('差額が0です。金額を確認してください', true); return; }
+    }
+
+    const btn = document.getElementById('sendMailBtn');
+    btn.disabled = true;
+    document.getElementById('sendMailContent').innerHTML = '<span class="spinner"></span> 送信中...';
+
+    try {
+      // 添付ファイルをBase64に変換
+      const attachments = await Promise.all(attachedFiles.map(async f => ({
+        fileName: f.name,
+        fileType: f.type || 'application/octet-stream',
+        fileData: await fileToBase64(f)
+      })));
+
+      const json = await slipApi('sendMail', {
+        toEmail,
+        toName: currentSlip ? currentSlip.name : '',
+        body: fullBody,
+        lang: mailLang,
+        attachments
+      });
+
+      if (json.status === 'ok') {
+        // メール送信後に確認済みに更新
+        const memo = document.getElementById('modalNote').value;
+        try { await slipApi('updateStatus', { row: currentSlip.row, status: '確認済み', memo }); } catch(e) {}
+        currentSlip.status = '確認済み'; currentSlip.memo = memo;
+        closeModal();
+        showToast('✉️ メール送信 & 確認済みに更新しました');
+        await loadData();
+      } else {
+        showToast('送信エラー: ' + (json.message || ''), true);
+      }
+    } catch(e) {
+      showToast('送信エラー', true);
+    } finally {
+      btn.disabled = false;
+      document.getElementById('sendMailContent').textContent = '📨 メールを送信する';
+    }
+  }
+
+  // ===== ユーティリティ =====
+  function esc(s) { return (s||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/'/g,'&#39;'); }
+  function driveImageUrl(url) { const m = (url||'').match(/[-\w]{25,}/); return m ? `https://drive.google.com/thumbnail?id=${m[0]}&sz=w800` : url; }
+  function formatDate(s) {
+    if (!s) return '';
+    try { const d = new Date(s); if (isNaN(d)) return s; return d.toLocaleDateString('en-GB') + ' ' + d.toLocaleTimeString('en-GB', {hour:'2-digit',minute:'2-digit'}); } catch { return s; }
+  }
+  function previewImg(src) { openLightbox(src); }
+
+  function openModal(row) {
+    const d = allData.find(x => x.row === row);
+    if (!d) return;
+    currentSlip = d; currentStatus = d.status;
+    document.getElementById('modalName').textContent = d.name || '(unknown)';
+    document.getElementById('mName').textContent = d.name || '(unknown)';
+    document.getElementById('mDate').textContent = formatDate(d.receivedAt);
+    document.getElementById('mLang').textContent = d.lang || '-';
+    document.getElementById('mRef').textContent = d.orderRef || '-';
+    document.getElementById('mEmail').textContent = cleanEmail(d.email) || '-';
+    document.getElementById('sAmount').textContent = d.amount || '---';
+    document.getElementById('sDate').textContent = d.slipDate || '---';
+    document.getElementById('sName').textContent = d.slipName || '---';
+    document.getElementById('slipImg').src = driveImageUrl(d.driveUrl);
+    document.getElementById('modalNote').value = d.memo || '';
+    document.getElementById('mailTo').value = cleanEmail(d.email);
+    const rawAmt = String(d.amount || '').replace(/[^0-9.]/g, '');
+    document.getElementById('slipAmountInput').value = rawAmt || '';
+    document.getElementById('chargeAmountInput').value = '';
+    document.getElementById('diffRow').style.display = 'none';
+    document.getElementById('templateSelect').value = '0';
+    // 添付ファイルリセット
+    attachedFiles = [];
+    renderAttachList();
+    // お客様の言語(en)なら英語、それ以外は日本語を初期値にする（切り替えボタンで変更可）
+    setMailLang(/^en/i.test(String(d.lang || '').trim()) ? 'en' : 'ja');
+    updateModalStatusButtons(d.status);
+    document.getElementById('modalOverlay').classList.add('show');
+    const modalEl = document.querySelector('.modal');
+    if (modalEl) modalEl.scrollTop = 0;
+  }
+
+  function setModalStatus(s) { currentStatus = s; updateModalStatusButtons(s); }
+  function updateModalStatusButtons(s) {
+    const p = document.getElementById('modal-btn-pending');
+    const d = document.getElementById('modal-btn-done');
+    p.style.background = s==='未確認' ? 'var(--red)' : '';
+    p.style.color = s==='未確認' ? '#fff' : '';
+    d.style.background = s==='確認済み' ? 'var(--ok)' : '';
+    d.style.color = s==='確認済み' ? '#fff' : '';
+  }
+
+  function closeModal() { document.getElementById('modalOverlay').classList.remove('show'); }
+  const overlay = document.getElementById('modalOverlay');
+  overlay.addEventListener('mousedown', e => { if (e.target===overlay) overlay.dataset.close='1'; });
+  overlay.addEventListener('mouseup', e => { if (e.target===overlay && overlay.dataset.close==='1') closeModal(); delete overlay.dataset.close; });
+
+  async function readSlip() {
+    if (!currentSlip) return;
+    const btn = document.getElementById('readBtn');
+    btn.disabled = true;
+    document.getElementById('readContent').innerHTML = '<span class="spinner spinner-teal"></span> Reading...';
+    try {
+      const json = await slipApi('readSlip', { row: currentSlip.row });
+      if (json.status === 'ok') {
+        document.getElementById('sAmount').textContent = json.amount || '---';
+        document.getElementById('sDate').textContent = json.date || '---';
+        document.getElementById('sName').textContent = json.name || '---';
+        currentSlip.amount = json.amount; currentSlip.slipDate = json.date; currentSlip.slipName = json.name;
+        showToast('✨ Read complete');
+        renderTable(document.querySelector('.search-input').value.toLowerCase());
+      } else { showToast('Read failed', true); }
+    } catch(e) { showToast('Error', true); }
+    finally { btn.disabled = false; document.getElementById('readContent').textContent = '🔍 Re-read with Claude AI / อ่านซ้ำด้วย Claude AI'; }
+  }
+
+  function copySlip() { copyText(`${document.getElementById('sAmount').textContent} | ${document.getElementById('sDate').textContent} | ${document.getElementById('sName').textContent}`); }
+  function copyText(text) { navigator.clipboard.writeText(text).then(() => showToast('📋 Copied')); }
+
+  async function saveStatus() {
+    if (!currentSlip) return;
+    const memo = document.getElementById('modalNote').value;
+    try {
+      await slipApi('updateStatus', { row: currentSlip.row, status: currentStatus, memo });
+      currentSlip.status = currentStatus; currentSlip.memo = memo;
+      closeModal(); showToast('Saved'); await loadData();
+    } catch(e) { showToast('Save error', true); }
+  }
+
+  function openLightbox(src) { document.getElementById('lightboxImg').src = src; document.getElementById('lightbox').classList.add('show'); }
+  function closeLightbox() { document.getElementById('lightbox').classList.remove('show'); }
+
+  function showToast(msg, isError=false) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.className = 'toast' + (isError?' error':''); t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  // ===== 自動更新（タブが表示中の時だけ実行） =====
+  // 複数タブ・複数端末で開きっぱなしになると、それぞれが独立して
+  // 60秒ごとにGASへアクセスし続け、同時アクセスが積み重なって
+  // GAS側の実行制限に触れやすくなるため、非表示タブでは更新を止める。
+  // ★ さらに、直前の更新から15秒以内のタブ復帰は間隔が近すぎるためスキップし、
+  //    intervalとvisibilitychangeの重複発火を防ぐ。
+  function startApp() {
+    if (appStarted) return;
+    appStarted = true;
+    setInterval(() => {
+      if (document.visibilityState === 'visible') loadAll();
+    }, 60000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && Date.now() - lastLoadTime > 15000) loadAll();
+    });
+  }
+
+  (async function init() {
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) { showLogin(''); return; }
+    startApp();
+    loadAll();
+  })();
+</script>
+</body>
+</html>

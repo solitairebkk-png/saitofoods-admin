@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お振込みスリップ送信 | サイトウフーズ</title>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.0.3/qrcode.min.js"></script>
+<style>
+  :root {
+    --yellow: #F5C200;
+    --yellow-dark: #e0af00;
+    --yellow-light: #fff8d6;
+    --orange: #e07c00;
+    --brown: #5c3a0a;
+    --white: #ffffff;
+    --border: #e8d88a;
+    --text: #3a2400;
+    --muted: #997755;
+    --ok: #1a9a5c;
+    --red: #d43c3c;
+    --red-dim: rgba(212,60,60,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'M PLUS Rounded 1c', sans-serif; background: var(--yellow-light); color: var(--text); min-height: 100vh; padding-bottom: 48px; }
+  header { background: var(--yellow); padding: 0 16px; height: 72px; display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid var(--yellow-dark); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .logo-wrap { display: flex; align-items: center; gap: 12px; }
+  .logo-icon { font-size: 36px; }
+  .logo-main { font-size: 20px; font-weight: 800; color: var(--brown); letter-spacing: 0.04em; }
+  .logo-sub { font-size: 10px; font-weight: 500; color: var(--orange); letter-spacing: 0.08em; }
+  .lang-switcher { display: flex; gap: 4px; }
+  .lang-btn { padding: 5px 10px; border: 1.5px solid var(--brown); border-radius: 20px; background: transparent; color: var(--brown); font-size: 12px; font-weight: 700; cursor: pointer; font-family: 'M PLUS Rounded 1c', sans-serif; transition: all 0.15s; }
+  .lang-btn.active { background: var(--brown); color: var(--yellow); }
+  .container { max-width: 520px; margin: 0 auto; padding: 28px 16px; }
+  .page-title { text-align: center; margin-bottom: 28px; }
+  .page-title h1 { font-size: 20px; font-weight: 800; color: var(--brown); margin-bottom: 6px; }
+  .page-title p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .card { background: var(--white); border-radius: 16px; padding: 24px; margin-bottom: 20px; border: 1.5px solid var(--border); box-shadow: 0 2px 12px rgba(200,160,0,0.1); }
+  .card-title { font-size: 13px; font-weight: 700; color: var(--orange); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 16px; }
+  .qr-section { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .qr-image { width: 200px; height: 200px; border-radius: 12px; overflow: hidden; border: 2px solid var(--border); background: #fff; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+  .qr-image img { width: 100%; height: 100%; object-fit: contain; }
+  .amount-box { width: 100%; }
+  .amount-box label { display: block; font-size: 13px; font-weight: 700; color: var(--brown); margin-bottom: 8px; }
+  .amount-input-row { display: flex; align-items: center; gap: 8px; }
+  .amount-input-row .form-input { text-align: right; font-size: 18px; font-weight: 800; color: var(--orange); }
+  .amount-unit { font-size: 14px; font-weight: 700; color: var(--muted); flex-shrink: 0; }
+  .amount-hint { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.6; }
+  .qr-mode-badge { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; }
+  .qr-mode-badge.dynamic { background: #e6fff5; color: var(--ok); }
+  .qr-mode-badge.static { background: #f0f0f0; color: var(--muted); }
+  .account-box { width: 100%; background: var(--yellow-light); border: 1.5px solid var(--border); border-radius: 12px; padding: 16px; }
+  .account-row { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 0; border-bottom: 1px dashed #e0d090; }
+  .account-row:last-child { border-bottom: none; }
+  .account-label { font-size: 11px; color: var(--muted); font-weight: 500; min-width: 80px; }
+  .account-value { font-weight: 700; color: var(--brown); text-align: right; font-size: 14px; }
+  .account-value.big { font-size: 17px; color: var(--orange); letter-spacing: 0.04em; }
+  .notice { background: #fff8d6; border-left: 3px solid var(--yellow-dark); border-radius: 8px; padding: 12px 14px; font-size: 12px; color: var(--brown); line-height: 1.7; }
+  .notice strong { color: var(--orange); }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 700; color: var(--brown); margin-bottom: 8px; }
+  .required { color: var(--red); margin-left: 4px; font-size: 11px; }
+  .form-input { width: 100%; border: 1.5px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 15px; font-family: 'M PLUS Rounded 1c', sans-serif; color: var(--text); background: var(--white); outline: none; transition: border-color 0.15s; }
+  .form-input:focus { border-color: var(--yellow-dark); }
+  .form-input::placeholder { color: #bba870; }
+  .file-drop-area { border: 2.5px dashed var(--border); border-radius: 12px; padding: 28px 16px; text-align: center; cursor: pointer; transition: all 0.15s; background: #fffdf0; position: relative; }
+  .file-drop-area:hover, .file-drop-area.dragover { border-color: var(--yellow-dark); background: var(--yellow-light); }
+  .file-drop-area input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .file-drop-icon { font-size: 36px; margin-bottom: 8px; }
+  .file-drop-text { font-size: 14px; font-weight: 700; color: var(--orange); margin-bottom: 4px; }
+  .file-drop-sub { font-size: 11px; color: var(--muted); }
+  .file-preview { display: none; margin-top: 12px; position: relative; }
+  .file-preview img { width: 100%; border-radius: 10px; border: 1.5px solid var(--border); max-height: 280px; object-fit: contain; }
+  .file-preview-name { font-size: 12px; color: var(--muted); margin-top: 6px; text-align: center; }
+  .file-remove-btn { position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,0.5); color: white; border: none; border-radius: 50%; width: 28px; height: 28px; font-size: 14px; cursor: pointer; }
+  .submit-btn { width: 100%; background: var(--yellow); color: var(--brown); border: none; border-radius: 12px; padding: 16px; font-size: 16px; font-weight: 800; font-family: 'M PLUS Rounded 1c', sans-serif; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 12px rgba(200,160,0,0.3); }
+  .submit-btn:hover { background: var(--yellow-dark); }
+  .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spinner { width: 18px; height: 18px; border: 2.5px solid rgba(100,70,0,0.3); border-top-color: var(--brown); border-radius: 50%; animation: spin 0.6s linear infinite; display: inline-block; vertical-align: middle; }
+  .sending-note { display: none; margin-top: 12px; font-size: 12px; color: var(--muted); line-height: 1.7; text-align: center; }
+  .error-msg { display: none; background: var(--red-dim); border: 1px solid rgba(212,60,60,0.3); color: var(--red); border-radius: 8px; padding: 12px 14px; font-size: 13px; margin-top: 12px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-wrap">
+    <div class="logo-icon">🛵</div>
+    <div>
+      <div class="logo-main">サイトウフーズ</div>
+      <div class="logo-sub">SAITO FOODS CO.,LTD. Since 1997</div>
+    </div>
+  </div>
+  <div class="lang-switcher">
+    <button class="lang-btn active" onclick="setLang('ja')">日本語</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('th')">ไทย</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="page-title">
+    <h1 id="t-title">💳 お振込みスリップ送信</h1>
+    <p id="t-subtitle">お振込み後、こちらのページからスリップ画像を<br>お送りください。</p>
+  </div>
+
+  <!-- 振込先情報 -->
+  <div class="card">
+    <div class="card-title" id="t-bank-title">🏦 振込先情報</div>
+    <div class="qr-section">
+
+      <!-- ★ 金額入力(新規追加) -->
+      <div class="amount-box">
+        <label id="t-amount-field">💰 お支払い金額（メールに記載の金額を入力）</label>
+        <div class="amount-input-row">
+          <input type="number" class="form-input" id="amountInput" placeholder="0" min="0" step="0.01" inputmode="decimal">
+          <span class="amount-unit">THB</span>
+        </div>
+        <div class="amount-hint" id="t-amount-hint">金額を入力すると、その金額入りのQRコードが表示されます。</div>
+      </div>
+
+      <div class="qr-image">
+        <div id="qrDynamic" style="display:none;"></div>
+        <img id="qrImg" src="./qr.jpg" style="display:none;" onerror="this.style.display='none';document.getElementById('qrFallback').style.display='flex'" alt="QR">
+        <div id="qrFallback" style="display:none;flex-direction:column;align-items:center;gap:8px;">
+          <div style="font-size:48px">📱</div>
+          <div style="font-size:11px;color:#bba870;text-align:center" id="t-qr-preparing">QRコード準備中</div>
+        </div>
+      </div>
+      <div id="qrModeBadge" class="qr-mode-badge static" style="display:none;"></div>
+
+      <button onclick="downloadQR()" style="width:100%;padding:10px;border:1.5px solid var(--border);border-radius:10px;background:#fffdf0;color:var(--orange);font-size:13px;font-weight:700;cursor:pointer;font-family:'M PLUS Rounded 1c',sans-serif;">
+        📥 <span id="t-qr-download">QRコードを保存する</span>
+      </button>
+      <div style="width:100%;background:#f0f9ff;border-left:3px solid #0891b2;border-radius:8px;padding:12px 14px;font-size:12px;color:#164e63;line-height:1.7;">
+        <strong id="t-cash-head">💵 お支払い方法について</strong><br>
+        <span id="t-cash-body">お振込みのほか、商品お届け時に現金（タイバーツ）でのお支払いも可能です。現金でお支払いの場合、スリップの送信は不要です。</span>
+      </div>
+      <div class="account-box">
+        <div class="account-row">
+          <span class="account-label" id="t-bank-label">銀行</span>
+          <span class="account-value">SCB Siam Commercial Bank</span>
+        </div>
+        <div class="account-row">
+          <span class="account-label" id="t-acct-label">口座番号</span>
+          <span class="account-value big">071-296992-2</span>
+        </div>
+        <div class="account-row">
+          <span class="account-label" id="t-name-label">口座名義</span>
+          <span class="account-value">SAITO FOODS CO.,LTD.</span>
+        </div>
+        <div class="account-row">
+          <span class="account-label">Biller ID</span>
+          <span class="account-value">010554007919109</span>
+        </div>
+      </div>
+      <div class="notice">
+        <strong id="t-notice-head">📌 お願い</strong><br>
+        <span id="t-notice-body">お振込み後は必ずこのページからスリップ画像をお送りくださいませ。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- フォーム -->
+  <div class="card" id="formCard">
+    <div class="card-title" id="t-form-title">📤 スリップを送る</div>
+
+    <div class="form-group">
+      <label id="t-name-field">お名前（ローマ字）<span class="required">必須</span></label>
+      <input type="text" class="form-input" id="nameInput" placeholder="例：SAITO TARO">
+    </div>
+
+    <!-- ★ メールアドレス欄（新規追加） -->
+    <div class="form-group">
+      <label id="t-email-field">メールアドレス<span class="required">必須</span></label>
+      <input type="email" class="form-input" id="emailInput" placeholder="例：taro@example.com">
+    </div>
+
+    <div class="form-group">
+      <label id="t-file-field">スリップ画像<span class="required">必須</span></label>
+      <div class="file-drop-area" id="dropArea">
+        <input type="file" id="fileInput" accept="image/*">
+        <div class="file-drop-icon">📸</div>
+        <div class="file-drop-text" id="t-drop-text">画像をタップして選択</div>
+        <div class="file-drop-sub" id="t-drop-sub">スクリーンショット・写真(PDFは不可)</div>
+      </div>
+      <div class="file-preview" id="filePreview">
+        <img id="previewImg" src="" alt="">
+        <div class="file-preview-name" id="previewName"></div>
+        <button class="file-remove-btn" onclick="removeFile()">✕</button>
+      </div>
+    </div>
+
+    <div class="error-msg" id="errorMsg"></div>
+
+    <button class="submit-btn" id="submitBtn" onclick="submitSlip()">
+      <span id="submitContent">📨 スリップを送信する</span>
+    </button>
+    <div class="sending-note" id="sendingNote"></div>
+  </div>
+</div>
+
+<script>
+  const GAS_URL = 'https://script.google.com/macros/s/AKfycbwhV5IKDbadgS7-nAEo8At2sc6KlFLhDUtckURVUNOUsuHZy76NZQF7LzKxRnOJ1gc/exec';
+
+  const LANG = {
+    ja: {
+      'title': '💳 お振込みスリップ送信',
+      'subtitle': 'お振込み後、こちらのページからスリップ画像をお送りください。',
+      'bank-title': '🏦 振込先情報', 'bank-label': '銀行', 'acct-label': '口座番号', 'name-label': '口座名義',
+      'amount-field': '💰 お支払い金額（メールに記載の金額を入力）',
+      'amount-hint': '金額を入力すると、その金額入りのQRコードが表示されます。',
+      'qr-mode-dynamic': '✓ この金額のQRコードです', 'qr-mode-static': '金額未入力（スキャン後に金額入力が必要です）',
+      'notice-head': '📌 お願い',
+      'notice-body': 'お振込み後は必ずこのページからスリップ画像をお送りください。スリップのご確認後、ご注文が確定となります。',
+      'form-title': '📤 スリップを送る',
+      'name-field': 'お名前（ローマ字）',
+      'email-field': 'メールアドレス',
+      'file-field': 'スリップ画像',
+      'drop-text': '画像をタップして選択', 'drop-sub': 'スクリーンショット・写真(PDFは不可)',
+      'submit': '📨 スリップを送信する', 'sending': '送信中...',
+      'sending-note': '送信しています。内容の確認に最大30秒ほどかかりますので、画面を閉じずにそのままお待ちください。',
+      'err-name': 'お名前をご入力ください。',
+      'err-email': 'メールアドレスをご入力ください。',
+      'err-file': 'スリップ画像を選択してください。',
+      'err-image': 'この画像は読み込めませんでした。お手数ですが、スリップ画面のスクリーンショットを撮って、そのスクリーンショットを選んでください(PDFは送れません)。',
+      'err-timeout': '通信に時間がかかっています。電波の良い場所でもう一度お試しください。何度も失敗する場合は、スリップ画像を orders@saitofoods.com 宛にメールでお送りください。',
+      'err-send': '送信エラー。もう一度お試しください。うまくいかない場合は、スリップ画像を orders@saitofoods.com 宛にメールでお送りください。',
+      'success-title': '送信しました！',
+      'success-body': 'スリップを受け付けました。\n\nありがとうございました🙏',
+      'name-placeholder': '例：SAITO TARO',
+      'email-placeholder': '例：taro@example.com',
+      'qr-preparing': 'QRコード準備中', 'qr-download': 'QRコードを保存する',
+      'cash-head': '💵 お支払い方法について',
+      'cash-body': 'お振込みのほか、商品お届け時に現金（タイバーツ）でのお支払いも可能です。現金でお支払いの場合、スリップの送信は不要です。',
+      'required': '必須',
+    },
+    en: {
+      'title': '💳 Upload Payment Slip',
+      'subtitle': 'Please upload your transfer slip after making the payment.',
+      'bank-title': '🏦 Bank Account Details', 'bank-label': 'Bank', 'acct-label': 'Account No.', 'name-label': 'Account Name',
+      'amount-field': '💰 Payment amount (enter the amount shown in your email)',
+      'amount-hint': 'Enter the amount to show a QR code pre-filled with that amount.',
+      'qr-mode-dynamic': '✓ QR code for this amount', 'qr-mode-static': 'No amount entered (you will need to enter it after scanning)',
+      'notice-head': '📌 Important',
+      'notice-body': 'Please upload your slip from this page after transferring. Your order will be confirmed once we verify the payment.',
+      'form-title': '📤 Send Your Slip',
+      'name-field': 'Your Name (as on the order)',
+      'email-field': 'Email Address',
+      'file-field': 'Slip Image',
+      'drop-text': 'Tap to select image', 'drop-sub': 'Screenshot or photo (PDF not supported)',
+      'submit': '📨 Submit Slip', 'sending': 'Sending...',
+      'sending-note': 'Sending your slip. Checking it can take up to 30 seconds, so please keep this page open.',
+      'err-name': 'Please enter your name.',
+      'err-email': 'Please enter your email address.',
+      'err-file': 'Please select a slip image.',
+      'err-image': 'This image could not be read. Please take a screenshot of your transfer slip and select that screenshot instead (PDF is not supported).',
+      'err-timeout': 'The connection is slow. Please try again with a better signal. If it keeps failing, please email your slip image to orders@saitofoods.com.',
+      'err-send': 'Send failed. Please try again. If it still does not work, please email your slip image to orders@saitofoods.com.',
+      'success-title': 'Submitted!',
+      'success-body': 'Your slip has been received.\n\nThank you! 🙏',
+      'name-placeholder': 'e.g. Taro Saito',
+      'email-placeholder': 'e.g. taro@example.com',
+      'qr-preparing': 'QR Code coming soon', 'qr-download': 'Save QR Code',
+      'cash-head': '💵 Payment Options',
+      'cash-body': 'You can also pay in cash (Thai Baht) upon delivery. No slip is needed if you pay by cash.',
+      'required': 'Required',
+    },
+    th: {
+      'title': '💳 ส่งสลิปการโอนเงิน',
+      'subtitle': 'หลังโอนเงินแล้ว กรุณาส่งรูปสลิปผ่านหน้านี้',
+      'bank-title': '🏦 ข้อมูลบัญชีธนาคาร', 'bank-label': 'ธนาคาร', 'acct-label': 'เลขบัญชี', 'name-label': 'ชื่อบัญชี',
+      'amount-field': '💰 จำนวนเงินที่ต้องชำระ (กรอกยอดตามที่ระบุในอีเมล)',
+      'amount-hint': 'กรอกจำนวนเงินเพื่อแสดง QR code พร้อมยอดที่ต้องชำระ',
+      'qr-mode-dynamic': '✓ QR code สำหรับยอดนี้', 'qr-mode-static': 'ยังไม่ได้กรอกยอด (ต้องกรอกยอดเองหลังสแกน)',
+      'notice-head': '📌 ข้อควรทราบ',
+      'notice-body': 'กรุณาส่งสลิปผ่านหน้านี้ทุกครั้งหลังโอนเงิน คำสั่งซื้อจะได้รับการยืนยันเมื่อเราตรวจสอบสลิปแล้ว',
+      'form-title': '📤 ส่งสลิป',
+      'name-field': 'ชื่อผู้สั่งซื้อ',
+      'email-field': 'อีเมล',
+      'file-field': 'รูปสลิป',
+      'drop-text': 'แตะเพื่อเลือกรูปภาพ', 'drop-sub': 'ภาพหน้าจอหรือรูปถ่าย (ไม่รองรับ PDF)',
+      'submit': '📨 ส่งสลิป', 'sending': 'กำลังส่ง...',
+      'sending-note': 'กำลังส่งสลิป การตรวจสอบอาจใช้เวลาสูงสุดประมาณ 30 วินาที กรุณาอย่าปิดหน้านี้',
+      'err-name': 'กรุณากรอกชื่อของคุณ',
+      'err-email': 'กรุณากรอกอีเมลของคุณ',
+      'err-file': 'กรุณาเลือกรูปสลิป',
+      'err-image': 'ไม่สามารถเปิดรูปนี้ได้ กรุณาแคปหน้าจอสลิปแล้วเลือกรูปภาพที่แคปไว้ (ไม่รองรับ PDF)',
+      'err-timeout': 'การเชื่อมต่อช้า กรุณาลองใหม่อีกครั้งในที่ที่สัญญาณดี หากยังไม่สำเร็จ กรุณาส่งรูปสลิปทางอีเมลไปที่ orders@saitofoods.com',
+      'err-send': 'เกิดข้อผิดพลาด กรุณาลองใหม่ หากยังไม่สำเร็จ กรุณาส่งรูปสลิปทางอีเมลไปที่ orders@saitofoods.com',
+      'success-title': 'ส่งสำเร็จ!',
+      'success-body': 'ได้รับสลิปของคุณแล้ว\n\nขอบคุณมากครับ/ค่ะ 🙏',
+      'name-placeholder': 'เช่น สมชาย ใจดี',
+      'email-placeholder': 'เช่น somchai@example.com',
+      'qr-preparing': 'QR Code กำลังเตรียม', 'qr-download': 'บันทึก QR Code',
+      'cash-head': '💵 วิธีชำระเงิน',
+      'cash-body': 'นอกจากการโอนเงินแล้ว สามารถชำระเป็นเงินสด (บาทไทย) ตอนส่งของได้ หากชำระเงินสด ไม่จำเป็นต้องส่งสลิป',
+      'required': 'จำเป็น',
+    }
+  };
+
+  let currentLang = 'ja';
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    const t = LANG[lang];
+    const ids = ['title','subtitle','bank-title','bank-label','acct-label','name-label',
+      'amount-field','amount-hint',
+      'notice-head','notice-body','form-title',
+      'name-field','email-field','file-field','drop-text','drop-sub',
+      'qr-preparing','qr-download','cash-head','cash-body'];
+    ids.forEach(id => {
+      const el = document.getElementById('t-' + id);
+      if (el) el.textContent = t[id];
+    });
+    const nameLabel = document.getElementById('t-name-field');
+    if (nameLabel) nameLabel.innerHTML = t['name-field'] + `<span class="required"> ${t['required']}</span>`;
+    const emailLabel = document.getElementById('t-email-field');
+    if (emailLabel) emailLabel.innerHTML = t['email-field'] + `<span class="required"> ${t['required']}</span>`;
+    const fileLabel = document.getElementById('t-file-field');
+    if (fileLabel) fileLabel.innerHTML = t['file-field'] + `<span class="required"> ${t['required']}</span>`;
+    document.getElementById('nameInput').placeholder = t['name-placeholder'];
+    document.getElementById('emailInput').placeholder = t['email-placeholder'];
+    if (!document.getElementById('submitBtn').disabled) {
+      document.getElementById('submitContent').textContent = '📨 ' + t['submit'].replace('📨 ','');
+    }
+    updateQrModeBadge();
+  }
+
+  function dataURLtoBlob(dataurl) {
+    const arr = dataurl.split(',');
+    const mime = arr[0].match(/:(.*?);/)[1];
+    const bstr = atob(arr[1]);
+    let n = bstr.length;
+    const u8arr = new Uint8Array(n);
+    while (n--) { u8arr[n] = bstr.charCodeAt(n); }
+    return new Blob([u8arr], { type: mime });
+  }
+
+  function showQrSaveOverlay(dataUrl) {
+    const old = document.getElementById('qrSaveOverlay');
+    if (old) old.remove();
+
+    const msg = currentLang === 'ja'
+      ? 'このQRコードを長押しして「イメージを保存」を選んでください。'
+      : currentLang === 'th'
+        ? 'กดค้างที่ QR Code นี้ แล้วเลือก "บันทึกรูปภาพ"'
+        : 'Long-press this QR code and choose "Save Image".';
+    const closeLabel = currentLang === 'ja' ? '閉じる' : currentLang === 'th' ? 'ปิด' : 'Close';
+
+    const overlay = document.createElement('div');
+    overlay.id = 'qrSaveOverlay';
+    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;';
+    overlay.innerHTML =
+      '<div style="background:#fff;padding:16px;border-radius:12px;">' +
+      '<img src="' + dataUrl + '" style="display:block;max-width:80vw;max-height:55vh;" />' +
+      '</div>' +
+      '<div style="color:#fff;font-size:14px;text-align:center;max-width:280px;line-height:1.6;">' + msg + '</div>' +
+      '<button id="qrSaveOverlayClose" style="padding:10px 28px;border-radius:20px;border:none;background:#fff;color:#333;font-weight:700;font-family:inherit;">' + closeLabel + '</button>';
+    document.body.appendChild(overlay);
+    document.getElementById('qrSaveOverlayClose').onclick = () => overlay.remove();
+  }
+
+  function downloadQR() {
+    const filename = 'saito-foods-qr.jpg';
+    let dataUrl = null;
+
+    if (qrCanvasActive) {
+      const img = document.querySelector('#qrDynamic img');
+      // createImgTag()はクワイエットゾーン(白い余白)込みのdata URL(GIF)を
+      // 持つimgタグを返すので、そのsrcをそのまま使えばよい。
+      if (img && img.src) dataUrl = img.src;
+    }
+
+    if (!dataUrl) {
+      // 静的QR画像: 同一オリジンのimg要素をcanvasに描画してdataURL化
+      const img = document.getElementById('qrImg');
+      try {
+        const c = document.createElement('canvas');
+        c.width = img.naturalWidth;
+        c.height = img.naturalHeight;
+        c.getContext('2d').drawImage(img, 0, 0);
+        dataUrl = c.toDataURL('image/jpeg', 0.92);
+      } catch (e) {
+        // 描画できない場合は素直にimgのURLをダウンロードリンクにする
+        const a = document.createElement('a');
+        a.href = img.src;
+        a.download = filename;
+        a.click();
+        return;
+      }
+    }
+
+    const isIOS = /iP(hone|od|ad)/.test(navigator.userAgent);
+    const isMobile = isIOS || /Android/i.test(navigator.userAgent);
+
+    if (isMobile) {
+      const blob = dataURLtoBlob(dataUrl);
+      const file = new File([blob], filename, { type: 'image/jpeg' });
+      // 共有シートに対応していれば「イメージを保存」でアルバムに直接保存できる
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file] }).catch(() => {});
+        return;
+      }
+      // 共有APIが使えないブラウザ(iOS Chromeなど)は、別タブを開かず
+      // その場に画像を表示して長押し保存してもらう
+      showQrSaveOverlay(dataUrl);
+      return;
+    }
+
+    // PC: 通常のファイルダウンロード
+    const blob = dataURLtoBlob(dataUrl);
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+
+  // メールアドレスに混ざった余計な文字(「コピー」等のボタン文字・全角文字・空白)を取り除き、アドレス部分だけ返す
+  function cleanEmail(s) {
+    const str = String(s || '').trim();
+    const m = str.match(/[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}/);
+    return m ? m[0] : str;
+  }
+
+  // 二重にエンコードされたリンクにも対応しつつ、「%」を含む名前などでデコードに失敗しても
+  // ここで止まらないようにする(止まると、以降のファイル選択・送信が一切動かなくなるため)。
+  function safeDecode(s) {
+    try { return decodeURIComponent(s); } catch (e) { return s; }
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  try {
+    if (params.get('name')) document.getElementById('nameInput').value = safeDecode(params.get('name'));
+    if (params.get('email')) document.getElementById('emailInput').value = cleanEmail(safeDecode(params.get('email')));
+  } catch (e) { /* リンクからの自動入力に失敗しても、手入力で送れるようにする */ }
+
+  // ═══════════════════════════════════════════════
+  // PromptPay QR生成(EMVCo Merchant Presented QR仕様)
+  // rakugo.storeのorder.html / admin.htmlと同一のBiller ID・ターミナルIDを使用
+  // (同じSCB口座 071-296992-2 を共有しているため)
+  // ═══════════════════════════════════════════════
+  const PROMPTPAY_BILLER_ID = '010554007919109';
+  const PROMPTPAY_REF1 = 'REF001';
+  const PROMPTPAY_REF2 = 'REF002';
+  const PROMPTPAY_TERMINAL = 'IFB0639311943';
+
+  function tlv(tag, value) { return `${tag}${String(value.length).padStart(2,'0')}${value}`; }
+
+  function crc16(str) {
+    let crc = 0xFFFF;
+    for (let i = 0; i < str.length; i++) {
+      crc ^= (str.charCodeAt(i) << 8);
+      for (let j = 0; j < 8; j++) {
+        crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) & 0xFFFF : (crc << 1) & 0xFFFF;
+      }
+    }
+    return crc.toString(16).toUpperCase().padStart(4, '0');
+  }
+
+  function buildPromptPayPayload(amount) {
+    const merchantInfo = tlv('00', 'A000000677010112') + tlv('01', PROMPTPAY_BILLER_ID) + tlv('02', PROMPTPAY_REF1) + tlv('03', PROMPTPAY_REF2);
+    const amountStr = amount.toFixed(2);
+    const payload =
+      tlv('00', '01') +
+      tlv('01', '12') +
+      tlv('30', merchantInfo) +
+      tlv('53', '764') +
+      tlv('54', amountStr) +
+      tlv('58', 'TH') +
+      tlv('62', tlv('07', PROMPTPAY_TERMINAL));
+    const withCrcTag = payload + '6304';
+    return withCrcTag + crc16(withCrcTag);
+  }
+
+  let qrCanvasActive = false;
+
+  function updateQrModeBadge() {
+    const badge = document.getElementById('qrModeBadge');
+    const t = LANG[currentLang];
+    badge.style.display = 'inline-block';
+    if (qrCanvasActive) {
+      badge.className = 'qr-mode-badge dynamic';
+      badge.textContent = t['qr-mode-dynamic'];
+    } else {
+      badge.className = 'qr-mode-badge static';
+      badge.textContent = t['qr-mode-static'];
+    }
+  }
+
+  function renderQrForAmount() {
+    const raw = document.getElementById('amountInput').value;
+    const amount = parseFloat(raw);
+    const dynamicWrap = document.getElementById('qrDynamic');
+    const staticImg = document.getElementById('qrImg');
+
+    if (!raw || isNaN(amount) || amount <= 0) {
+      // 金額未入力 → 元の静的QR画像に戻す
+      qrCanvasActive = false;
+      dynamicWrap.style.display = 'none';
+      dynamicWrap.innerHTML = '';
+      staticImg.style.display = 'block';
+      updateQrModeBadge();
+      return;
+    }
+
+    // qrcode-generatorでQRコードを生成する。
+    // 注意: このライブラリはtypeNumberに0(自動選択)を渡すと内部エラーで
+    // 落ちてしまうバグがあるため、容量が足りるtypeNumberを1から順に試す。
+    // createDataURL()は古いバージョンには存在しないため、createImgTag()
+    // (<img>タグの文字列をそのまま返す)を使う。
+    let qr = null;
+    for (let typeNumber = 1; typeNumber <= 40; typeNumber++) {
+      try {
+        const candidate = qrcode(typeNumber, 'M');
+        candidate.addData(buildPromptPayPayload(amount));
+        candidate.make();
+        qr = candidate;
+        break;
+      } catch (e) { /* 容量不足 → 次のtypeNumberを試す */ }
+    }
+    if (!qr) {
+      // 万一QR生成に失敗した場合は静止画にフォールバックする
+      qrCanvasActive = false;
+      dynamicWrap.style.display = 'none';
+      dynamicWrap.innerHTML = '';
+      staticImg.style.display = 'block';
+      updateQrModeBadge();
+      return;
+    }
+
+    dynamicWrap.innerHTML = qr.createImgTag(6, 4);
+    const dynImg = dynamicWrap.querySelector('img');
+    if (dynImg) dynImg.style.cssText = 'width:100%;height:100%;';
+    dynamicWrap.style.display = 'flex';
+    staticImg.style.display = 'none';
+    qrCanvasActive = true;
+    updateQrModeBadge();
+  }
+
+  document.getElementById('amountInput').addEventListener('input', renderQrForAmount);
+  renderQrForAmount(); // 初期表示(金額未入力なら静止画QRを正しく表示する)
+
+  // メールのリンクに ?amount=660 のように付けて来た場合、自動で反映する
+  // (現状のEC-CUBE標準メールでは未対応だが、将来的な自動連携に備えて残しておく)
+  if (params.get('amount')) {
+    document.getElementById('amountInput').value = params.get('amount');
+    renderQrForAmount();
+  }
+
+  const fileInput = document.getElementById('fileInput');
+  const dropArea = document.getElementById('dropArea');
+  let selectedFile = null;
+
+  fileInput.addEventListener('change', e => { if (e.target.files[0]) showPreview(e.target.files[0]); });
+  dropArea.addEventListener('dragover', e => { e.preventDefault(); dropArea.classList.add('dragover'); });
+  dropArea.addEventListener('dragleave', () => dropArea.classList.remove('dragover'));
+  dropArea.addEventListener('drop', e => {
+    e.preventDefault(); dropArea.classList.remove('dragover');
+    if (e.dataTransfer.files[0]) showPreview(e.dataTransfer.files[0]);
+  });
+
+  // 画像ファイルを読み込む。読み込めない場合(HEICなど非対応形式・PDF・壊れたファイル)や
+  // 20秒たっても読み込めない場合は、止まらずにエラーにする。
+  function loadImageFromFile(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      let finished = false;
+      const fail = () => {
+        if (finished) return;
+        finished = true;
+        clearTimeout(timer);
+        URL.revokeObjectURL(url);
+        const err = new Error('image');
+        err.kind = 'image';
+        reject(err);
+      };
+      const timer = setTimeout(fail, 20000);
+      img.onload = () => {
+        if (finished) return;
+        if (!img.naturalWidth || !img.naturalHeight) { fail(); return; }
+        finished = true;
+        clearTimeout(timer);
+        resolve({ img, url });
+      };
+      img.onerror = fail;
+      img.src = url;
+    });
+  }
+
+  let previewUrl = null;
+
+  function showPreview(file) {
+    document.getElementById('errorMsg').style.display = 'none';
+    // 選んだ時点で画像として読めるかを確かめる。読めない画像は、送信ボタンを押す前にここで知らせる。
+    loadImageFromFile(file).then(({ url }) => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = url;
+      selectedFile = file;
+      document.getElementById('previewImg').src = url;
+      document.getElementById('previewName').textContent = file.name;
+      document.getElementById('filePreview').style.display = 'block';
+      dropArea.style.display = 'none';
+    }).catch(() => {
+      selectedFile = null;
+      fileInput.value = '';
+      showError(LANG[currentLang]['err-image']);
+    });
+  }
+
+  function removeFile() {
+    selectedFile = null;
+    fileInput.value = '';
+    if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = null; }
+    document.getElementById('previewImg').src = '';
+    document.getElementById('filePreview').style.display = 'none';
+    dropArea.style.display = 'block';
+  }
+
+  async function submitSlip() {
+    const t = LANG[currentLang];
+    document.getElementById('errorMsg').style.display = 'none';
+    const name = document.getElementById('nameInput').value.trim();
+    const email = cleanEmail(document.getElementById('emailInput').value);
+    document.getElementById('emailInput').value = email;
+    if (!name) { showError(t['err-name']); return; }
+    if (!email) { showError(t['err-email']); return; }
+    if (!selectedFile) { showError(t['err-file']); return; }
+
+    const btn = document.getElementById('submitBtn');
+    const sendingNote = document.getElementById('sendingNote');
+    btn.disabled = true;
+    document.getElementById('submitContent').innerHTML = `<span class="spinner"></span> ${t['sending']}`;
+    // 送信後、サーバーが内容を確認し終えるまで10秒以上かかることがあるため、その旨を表示する
+    // (何も出ないと「固まった」と思って再読み込みし、二重送信になりやすい)
+    sendingNote.textContent = t['sending-note'];
+    sendingNote.style.display = 'block';
+
+    // 画像を縮小してJPEGにする。読み込めない・変換できない場合は止まらずにエラーにする。
+    const compressImage = async (file) => {
+      const { img, url } = await loadImageFromFile(file);
+      try {
+        const MAX = 1200;
+        let w = img.naturalWidth, h = img.naturalHeight;
+        if (w > MAX || h > MAX) {
+          if (w > h) { h = Math.round(h * MAX / w); w = MAX; }
+          else { w = Math.round(w * MAX / h); h = MAX; }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+        if (!dataUrl || dataUrl.indexOf('data:image/jpeg') !== 0) {
+          const err = new Error('image'); err.kind = 'image'; throw err;
+        }
+        return dataUrl.split(',')[1];
+      } catch (e) {
+        if (!e.kind) e.kind = 'image';
+        throw e;
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    };
+
+    let abortTimer = null;
+    try {
+      const base64 = await compressImage(selectedFile);
+      const payload = {
+        name, email,
+        fileName: selectedFile.name.replace(/\.[^.]+$/, '.jpg'),
+        fileType: 'image/jpeg', fileData: base64,
+        uploadedAt: new Date().toLocaleString('ja-JP', {timeZone:'Asia/Bangkok'}),
+        orderRef: params.get('ref') || '', lang: currentLang
+      };
+      // 電波の悪い場所などで永遠に待たされないよう、90秒で打ち切る
+      const controller = new AbortController();
+      abortTimer = setTimeout(() => controller.abort(), 90000);
+      await fetch(GAS_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(payload), signal: controller.signal });
+      clearTimeout(abortTimer);
+      document.getElementById('formCard').innerHTML = `
+        <div style="text-align:center;padding:32px 16px">
+          <div style="font-size:64px;margin-bottom:16px">✅</div>
+          <div style="font-size:20px;font-weight:800;color:#1a9a5c;margin-bottom:12px">${t['success-title']}</div>
+          <div style="font-size:14px;color:#997755;line-height:1.8;white-space:pre-line">${t['success-body']}</div>
+        </div>`;
+    } catch (e) {
+      if (abortTimer) clearTimeout(abortTimer);
+      if (e && e.kind === 'image') {
+        // 画像が読めなかった場合は、選び直してもらう
+        removeFile();
+        showError(LANG[currentLang]['err-image']);
+      } else if (e && e.name === 'AbortError') {
+        showError(LANG[currentLang]['err-timeout']);
+      } else {
+        showError(LANG[currentLang]['err-send']);
+      }
+      btn.disabled = false;
+      sendingNote.style.display = 'none';
+      document.getElementById('submitContent').textContent = '📨 ' + LANG[currentLang]['submit'].replace('📨 ','');
+    }
+  }
+
+  function showError(msg) {
+    const el = document.getElementById('errorMsg');
+    el.textContent = msg;
+    el.style.display = 'block';
+  }
+</script>
+</body>
+</html>
