@@ -274,6 +274,16 @@
     .toolbar, .hint-text { display: none !important; }
     .page-shell { max-width: none; padding: 0; }
     .receipt-paper { box-shadow: none; border-radius: 0; padding: 8mm 9mm; }
+    /* 他県宛て(箱に同梱する伝票): お客様や配送人が「代引き」と誤解しないよう、スタッフ向けの集金・受け渡し表示は印刷しない。
+       (2026-12-10: 「現金を集金 776baht」を見た配送人が代引きと勘違いして請求した事例への対応)
+       入金済みなら PAID の判子だけ残し、未入金なら支払い欄(Payment options)ごと消す。 */
+    body.area-parcel .due-stamp,
+    body.area-parcel .pay-grid,
+    body.area-parcel .change-box,
+    body.area-parcel .hand-flag,
+    body.area-parcel .call-flag,
+    body.area-parcel #f-delivery-flags-note { display: none !important; }
+    body.area-parcel.unpaid .pay-section { display: none !important; }
     /* フッターは途中で切れて次ページに1〜2行だけ残らないよう、ひとかたまりにする */
     .receipt-foot { margin-top: 8px; padding-top: 6px; break-inside: avoid; page-break-inside: avoid; }
     /* モノクロレーザー印刷用: オレンジは中間グレーになり白抜き文字が読みにくいため、真っ黒+白抜き文字にする */
@@ -685,6 +695,7 @@ function renderStatusStamps(order) {
   const total = Number(order.total_amount) || 0;
   const paid = Number(order.paid_amount) || 0;
   const isPaid = (total > 0 && paid >= total) || order.manual_payment_confirmed || order.payment_status === 'paid';
+  document.body.classList.toggle('unpaid', !isPaid);   // 他県宛て伝票の印刷で、未入金のときは支払い欄ごと消すために使う
 
   // 未払いの注文には、PAIDとは形も色も違う「回収」スタンプをタイ語で大きく表示する。
   // 「支払い済みだと思って集金せずに帰ってしまう」ミスを防ぐため。卸売りは別途集金なので対象外。
@@ -761,6 +772,10 @@ function renderReceipt(order) {
   const areaClassMap = { Bangkok: 'area-bangkok', Sriracha: 'area-sriracha', Pattaya: 'area-pattaya' };
   areaBanner.textContent = `📍 ${areaName}`;
   areaBanner.className = 'area-banner ' + (areaClassMap[areaName] || 'area-other');
+  // 他県宛て(Other Provinces)は箱に伝票を同梱して宅配便・郵便で送る。自社スタッフが現金を受け取る配達ではないので、
+  // 印刷時はスタッフ向けの集金表示(現金集金の判子・お釣り・QR/口座・受け渡し指示)を消す(下の @media print 参照)。
+  // 画面上の表示は変えない(スタッフが未入金のまま発送しないよう確認できるように)。
+  document.body.classList.toggle('area-parcel', areaName === 'Other Provinces');
 
   if (isWholesale) {
     document.getElementById('f-customer-name').textContent = `🏢 ${order.wholesale_restaurant_name || 'Wholesale'}`;
