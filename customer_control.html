@@ -83,6 +83,7 @@
   .scroll-fab-wrap { position: fixed; right: 16px; bottom: 20px; display: flex; flex-direction: column; gap: 8px; z-index: 500; }
   .scroll-fab { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--border); background: #fff; color: var(--navy); font-size: 15px; cursor: pointer; opacity: 0.85; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
   .scroll-fab:hover { opacity: 1; border-color: var(--navy); }
+  .tel-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -179,6 +180,16 @@ function escapeHtml(v) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+// 電話番号をタップで発信できるリンクにする(2026-12-10)。スマホで管理画面を見ているときに使う。
+// 番号以外の文字(ハイフン・空白など)は発信用URLから取り除き、表示は登録どおりにする。
+function telLink(t) {
+  const raw = String(t || '').trim();
+  if (!raw) return '';
+  const num = raw.replace(/[^0-9+]/g, '');
+  if (num.length < 6) return escapeHtml(raw);
+  return `<a class="tel-link" href="tel:${num}" onclick="event.stopPropagation()">${escapeHtml(raw)}</a>`;
 }
 
 let currentCustomer = null;
@@ -441,7 +452,7 @@ function renderCustomerRow(c) {
     <td><button class="btn ghost small" onclick="toggleEdit('${c.id}')">編集 / Edit</button></td>
     <td><span class="tag ${areaBadgeClass(c.area_id)}">${escapeHtml(areaName(c.area_id))}</span></td>
     <td>${escapeHtml(c.family_name || '')} ${escapeHtml(c.first_name || '')}${c.tax_invoice_needed ? ` <span title="TAX Invoice: ${escapeHtml(c.tax_company_name || '')}" style="font-size:11px;background:#e0efff;color:#0b3d91;border:1px solid #2f6fd6;border-radius:4px;padding:0 4px;white-space:nowrap;">🧾 TAX</span>` : ''}<br><span style="color:var(--text-muted);font-size:11px;">${escapeHtml(c.family_name_kana || '')} ${escapeHtml(c.first_name_kana || '')}</span><br>${tags}</td>
-    <td>${escapeHtml(c.tel1 || '-')}${c.tel2 ? '<br><span style="color:var(--text-muted);font-size:11px;">' + escapeHtml(c.tel2) + '</span>' : ''}</td>
+    <td>${c.tel1 ? telLink(c.tel1) : '-'}${c.tel2 ? '<br><span style="color:var(--text-muted);font-size:11px;">' + telLink(c.tel2) + '</span>' : ''}</td>
     <td style="font-size:12px;">${addressText}</td>
     <td>${c.point_balance ?? 0}</td>
     <td style="font-size:12px;">${escapeHtml(c.email || '-')}</td>

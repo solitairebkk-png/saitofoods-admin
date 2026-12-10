@@ -700,6 +700,7 @@
   #staff-chat-badge.ment { background: #dc2626; }
   #staff-chat-body { height: 280px; border-top: 1px solid var(--border); }
   @media (max-width: 700px) { #staff-chat-toggle { padding: 9px 14px; } }
+  .tel-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -1142,6 +1143,16 @@ function escapeHtml(v) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+// 電話番号をタップで発信できるリンクにする(2026-12-10)。スマホで管理画面を見ているときに使う。
+// 番号以外の文字(ハイフン・空白など)は発信用URLから取り除き、表示は登録どおりにする。
+function telLink(t) {
+  const raw = String(t || '').trim();
+  if (!raw) return '';
+  const num = raw.replace(/[^0-9+]/g, '');
+  if (num.length < 6) return escapeHtml(raw);
+  return `<a class="tel-link" href="tel:${num}" onclick="event.stopPropagation()">${escapeHtml(raw)}</a>`;
 }
 
 // escapeHtml済みの文字列の中のURLだけをクリック可能な<a>リンクに変換する。
@@ -3419,7 +3430,7 @@ function renderOrderRow(order, idx, showDate, countForDate, displayDate) {
           + `</div>`;
       })()
     : '';
-  const tel = escapeHtml([order.customers?.tel1, order.customers?.tel2].filter(Boolean).join(' / '));
+  const tel = [order.customers?.tel1, order.customers?.tel2].filter(Boolean).map(telLink).join(' / ');
   const email = escapeHtml(order.customers?.email || '');
   const addressParts = [order.customers?.address1, order.customers?.address2].filter(Boolean);
   const address = escapeHtml(addressParts.join(', '));
@@ -5043,7 +5054,7 @@ function renderInboxWho(item, whoMap) {
     const amt = (o.total_amount != null) ? ' · ฿' + Number(o.total_amount).toLocaleString() : '';
     orderHtml = `<br>🧾 最新の注文 / ออเดอร์ล่าสุด: #${escapeHtml(String(o.id).slice(0, 8))} · ${escapeHtml(d)}${amt}${o.payment_status ? ' · ' + escapeHtml(String(o.payment_status)) : ''}`;
   }
-  const tel = c.tel1 ? ` · ☎ ${escapeHtml(c.tel1)}` : '';
+  const tel = c.tel1 ? ` · ☎ ${telLink(c.tel1)}` : '';
   return `<div class="sns-who">👤 登録お客様 / ลูกค้า: <b>${escapeHtml(name)}</b>${tel}${orderHtml}</div>`;
 }
 

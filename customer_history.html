@@ -76,6 +76,7 @@
 
   .empty-state { text-align: center; color: var(--text-muted); padding: 30px; font-size: 13px; }
   .loading { text-align: center; color: var(--text-muted); padding: 30px; font-size: 13px; }
+  .tel-link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 </style>
 </head>
 <body>
@@ -142,6 +143,16 @@ function escapeHtml(v) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+// 電話番号をタップで発信できるリンクにする(2026-12-10)。スマホで管理画面を見ているときに使う。
+// 番号以外の文字(ハイフン・空白など)は発信用URLから取り除き、表示は登録どおりにする。
+function telLink(t) {
+  const raw = String(t || '').trim();
+  if (!raw) return '';
+  const num = raw.replace(/[^0-9+]/g, '');
+  if (num.length < 6) return escapeHtml(raw);
+  return `<a class="tel-link" href="tel:${num}" onclick="event.stopPropagation()">${escapeHtml(raw)}</a>`;
 }
 
 let currentStaff = null;
@@ -291,7 +302,7 @@ function renderProfileCard(c, orders) {
   document.getElementById('profile-card').innerHTML = `
     <div class="name">${escapeHtml(c.family_name || '')} ${escapeHtml(c.first_name || '')}</div>
     <div class="meta">
-      <span>📞 ${escapeHtml(c.tel1 || '-')}${c.tel2 ? ' / ' + escapeHtml(c.tel2) : ''}</span>
+      <span>📞 ${c.tel1 ? telLink(c.tel1) : '-'}${c.tel2 ? ' / ' + telLink(c.tel2) : ''}</span>
       <span>✉️ ${escapeHtml(c.email || '-')}</span>
       <span class="tag ${areaBadgeClass(c.area_id)}">${escapeHtml(areaName(c.area_id))}</span>
       <span>${escapeHtml(c.province || '')} ${escapeHtml(c.address1 || '')} ${escapeHtml(c.address2 || '')}</span>
