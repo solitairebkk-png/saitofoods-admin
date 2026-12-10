@@ -377,7 +377,7 @@
       <description>Shrimp paste topped with green shiso, coated and deep-fried. Goes well with soba noodles.</description>
       <link>https://saitofoods.com/en/products/28.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784884363598_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>80.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -390,7 +390,7 @@
       <description>タイ産じゃがいもを使用した製品に変更になりました。 原材料は、タイ産じゃがいもとパームオイルのみ。 無添加です。(500g入) *写真は調理例となります。* この商品は油調理が必要です。 凍ったままの商品をつめたい油に入れ強火で加熱し、 商品が浮いてきて狐色になればOK! 同時に調理する個数により加熱時間が変わりますので、 ご注意くださいませ。</description>
       <link>https://saitofoods.com/en/products/174.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785484837216_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>102.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -671,19 +671,6 @@
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>On Promotion</g:product_type>
-    </item>
-    <item>
-      <g:id>1273</g:id>
-      <title>Additive-Free Grilled Saba Shio 20gx10pcs</title>
-      <description>優しい塩味のサバ塩焼き20g*10切れパック。 既に焼いてありますので、解凍するだけでお召し上がりいただけます。 骨取りでお子様でも安心。</description>
-      <link>https://saitofoods.com/en/products/1273.html</link>
-      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784884156393_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
-      <g:price>150.00 THB</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>Saito Foods</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>Good selling</g:product_type>
     </item>
     <item>
       <g:id>1272</g:id>
@@ -1099,7 +1086,7 @@
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>Seasonings</g:product_type>
+      <g:product_type>New Year Menu</g:product_type>
     </item>
     <item>
       <g:id>1314</g:id>
@@ -1211,7 +1198,7 @@
       <description>【金メダル印の元祖シラチャソース STRONG 200ml】 日本でもすっかり人気のシラチャソース。 タイでは種類が多くて選択に迷いますが、特別感と美味しさイチオシなのが バンコク旧市街の老舗Hattakam Makarn หัตถกรรมมาคารで1932年から90年以上に渡り販売され、 “元祖シラチャソース”ともいわれるGOLD MEDALS BRANDのコチラ! 4代目オーナーさんによると、遡ればその歴史はなんと120年にもなるそうです。 他メーカーに比べてサラっとしたテクスチャーで、甘みはほぼなし。 シンプルだからこそ、唐辛子の旨みがストレートに届き、まさに病みつき注意の一本です。 【ラインナップ】 〈MILD〉と 〈STRONG 〉の2種類。 〈MILD〉MILDと言いつつしっかり辛い!STRONGと比べると少しの甘みを感じます。 〈STRONG〉キレのある爽やかな辛さが潔い。 パンチの効いた本格的な辛さですが、どちらも“辛さ耐性中級レベル”のサイトウフーズ 中の人でも美味しく楽しめる辛さレベルです。 【タイらしいレトロなパッケージ】 ご自宅用でも気分が上がり、 お土産としてもインパクト大。 タイ好きの友人たちからも時々リクエストをもらいます。 【使い方は無限大】 我が家ではタコライス、唐揚げ、ピザ、卵料理、肉魚の焼き物、ちょい足しならマヨネーズと混ぜたり、スープや味噌汁に数滴など…キリがないのでこの辺で(笑) ※2層に分離しますが品質に問題はありません。ご使用前によく振ってお召し上がりください。 ※製造工程上、ラベルにズレや擦れが多々ございます。ご了承のうえお買い求めください。 ※200ml ※開封後要冷蔵</description>
       <link>https://saitofoods.com/en/products/1326.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/11180753_691bc3770ecde.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>63.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1290,12 +1277,12 @@
       <description>お味噌に新ラインナップです。 大阪に本社を置く一久味噌の白味噌です。 味噌自体はタイで製造されております。 400g入り。</description>
       <link>https://saitofoods.com/en/products/257.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784883306751_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>46.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>Good selling</g:product_type>
+      <g:product_type>New Year Menu</g:product_type>
     </item>
     <item>
       <g:id>142</g:id>
@@ -1750,7 +1737,7 @@
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>Imported from Japan</g:product_type>
+      <g:product_type>New Year Menu</g:product_type>
     </item>
     <item>
       <g:id>1188</g:id>
@@ -1921,7 +1908,7 @@
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>Original Products</g:product_type>
+      <g:product_type>New Year Menu</g:product_type>
     </item>
     <item>
       <g:id>1132</g:id>
@@ -2874,7 +2861,7 @@
       <description>〈PAPA PINEAPPLE〉 プーレー種 パイナップルジャム200g チェンライ名産のミニパイナップル「プーレー種」を贅沢に使った 果肉たっぷりのトロトロ ジャム! 防腐剤を使っていないため【賞味期限は約3ヶ月】と短めです。(本ロット賞味期限30/12/2026)、 小さな果実に凝縮された濃厚な甘みと香りは格別! 日本へのお土産にもご好評いただいています。 個人的には食パンよりも、少々塩気のあるクロワッサンなどといただくのがお気に入りです。 ※防腐剤・香料・着色料 不使用 ※タイの一村一品運動〈OTOP〉認定・5つ星中4つ星獲得商品★★★★ チェンライに惚れ込んだアーノンPAPAさんが、リタイヤ後に始めたパイナップル栽培から生まれた 家族経営ブランド〈PAPA PINEAPPLE〉では、 化学農薬を使わず大切に育てられたプーレー種を使用しています。 タイ各地美味しいものや「OTOP」認定製品の中から選りすぐりの品々をお届けする 【メー・カノム(ตรา แม่ขนม)】からのセレクト品。 賞味期限 2026年10月1日</description>
       <link>https://saitofoods.com/en/products/1329.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/01141611_69675dd882c3a.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>100.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2939,7 +2926,7 @@
       <description>タイらしい4種のドライフルーツ(マンゴー/ココナツ/パイナップル/パパイヤ)と4種のナッツが織りなすハーモニー! ドライフルーツのやさしい甘みとナッツの香ばしさ&amp;塩気が絶妙にマッチしポリポリが止まりませーん!一時帰国のたびに日本からのリクエストが止まらない我が家の定番タイ土産です! ※乾燥剤を封入しています。開封後お捨ていただきお子様やペットの誤飲にご注意下さい※ パッキングサイズ 縦15cm横10cm 賞味期限 30/Aug/2026 **画像クリックでクローズアップ!** 原材料:ピーナッツ、グリーンピース、ソラマメ、カシューナッツ、マンゴー、ココナツ果肉、パイナップル、パパイヤ、砂糖、塩</description>
       <link>https://saitofoods.com/en/products/1256.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/07151736_68762f349bc6f.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>45.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -3303,7 +3290,7 @@
       <description>デコクラフトさんの手作りクリスマスミニクッキーです! 5種類で5つのテイスト! 1.タイティー 2.ココナツシュガー 3.ココア 4.ビーツ 5.抹茶</description>
       <link>https://saitofoods.com/en/products/1135.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1796183525166_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>50.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
