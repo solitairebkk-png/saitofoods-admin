@@ -1068,7 +1068,7 @@
       <description>大阪の一久味噌さんがタイで生産している塩こうじです。隠し味やお肉を柔らかくする下味にも。</description>
       <link>https://saitofoods.com/products/216.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785489341361_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>56.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1364,8 +1364,8 @@
     </item>
     <item>
       <g:id>1176</g:id>
-      <title>北海道 納豆 小粒 3パックセット</title>
-      <description>北海道大豆を使用した小粒の納豆です。3パックセット タレ、からし付き</description>
+      <title>北海道 納豆 3パックセット</title>
+      <description>北海道大豆を使用した納豆です。3パックセット タレ、からし付き</description>
       <link>https://saitofoods.com/products/1176.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784868855340_slot1.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
@@ -1402,12 +1402,12 @@
       <g:product_type>日本からの輸入品</g:product_type>
     </item>
     <item>
-      <g:id>1358</g:id>
-      <title>有機そだち 小粒納豆 3段=JC-Nออร์แกนิก</title>
-      <description>使用大豆:アメリカ産 有機小粒大豆、契約栽培大豆を100%使用。 有機栽培大豆とは… ①畑は、2年以上有機肥料で土作りをします ②農薬や化学肥料に頼らないことを基本としています ③遺伝子組換え技術を使用しません 大豆の栽培から納豆の製造まで有機認証を受けた納豆です。 有機しょうゆ使用たれとからし付。 40g * 3パック</description>
-      <link>https://saitofoods.com/products/1358.html</link>
-      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/05201401_6a0d5c592fe48.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:id>1175</g:id>
+      <title>金の粒 たまご醤油たれ 納豆 3パックセット</title>
+      <description>ミツカン金の粒シリーズのたまご醤油たれ納豆 3パックセットです。付属のたれを使用すると生卵を混ぜたような出来上がりになります。タレに卵黄が入っております。</description>
+      <link>https://saitofoods.com/products/1175.html</link>
+      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785489026721_slot1.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
       <g:price>60.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1498,7 +1498,7 @@
       <description>紀文の定番ちくわ 竹笛 5本入り 32g*5本</description>
       <link>https://saitofoods.com/products/1130.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785489876742_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>62.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1537,7 +1537,7 @@
       <description>日本製造のコシの強い冷凍うどんです。 125g*5玉入りです。</description>
       <link>https://saitofoods.com/products/485.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784889500007_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>142.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1790,6 +1790,20 @@
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>無添加の商品</g:product_type>
+    </item>
+    <item>
+      <g:id>1168</g:id>
+      <title>日本産大豆100% Soft 絹ごし豆腐 300G</title>
+      <description>これは便利!常温保管できる日本から輸入の日本産大豆100%のお豆腐300g入りです。 Softはお箸で持ち上げられない程度の硬さです。 冷奴や柔らかい絹ごしがお好みの方へ しっかりと豆の味がする美味しいお豆腐です。</description>
+      <link>https://saitofoods.com/products/1168.html</link>
+      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784883251033_slot2.jpg</g:image_link>
+      <g:additional_image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/07161049_6695ede653495.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>58.00 THB</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Saito Foods</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>日本からの輸入品</g:product_type>
     </item>
     <item>
       <g:id>1169</g:id>
@@ -2480,7 +2494,7 @@
       <description>プーケット産のキハダマグロのタタキです。 油脂が多すぎずさっぱりとお召し上がりいただけます。 250g</description>
       <link>https://saitofoods.com/products/971.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785484871994_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>315.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2887,7 +2901,7 @@
       <description>酸味の少ないパイナップル プーレ種のペーストが入ったサクサククッキー。お土産に。</description>
       <link>https://saitofoods.com/products/1334.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784788906253_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>84.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2941,19 +2955,6 @@
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/05211701_6a0ed801e45c3.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:price>68.00 THB</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>Saito Foods</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>スイーツ</g:product_type>
-    </item>
-    <item>
-      <g:id>1363</g:id>
-      <title>北海道もちもち[[抹茶]]プリン 75g</title>
-      <description>病みつきになる食感! 北海道産の生乳と本わらび粉、宇治抹茶を使用した、まるでお餅のようにもっ ちりとした食感が特徴です。75g 卵はミルク、メロン、抹茶どのもちもちプリンにも含まれておりません。但し、牛乳、生クリームといった乳脂肪分は含まれています為、乳アレルギーという観点では対象となります。</description>
-      <link>https://saitofoods.com/products/1363.html</link>
-      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/06080934_6a262a2980aa2.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>66.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -3290,7 +3291,7 @@
       <description>デコクラフトさんの手作りクリスマスミニクッキーです! 5種類で5つのテイスト! 1.タイティー 2.ココナツシュガー 3.ココア 4.ビーツ 5.抹茶</description>
       <link>https://saitofoods.com/products/1135.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1796183525166_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>50.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
