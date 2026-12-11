@@ -395,11 +395,11 @@
             </div>
             <div class="form-group">
               <label data-i18n="my.signupFamilyNameLabel">お名前(姓) / Family Name</label>
-              <input type="text" class="form-input" id="signup-family-name" placeholder="Sato">
+              <input type="text" class="form-input" id="signup-family-name" lang="en" autocapitalize="words" autocomplete="off" spellcheck="false" placeholder="Sato">
             </div>
             <div class="form-group">
               <label data-i18n="my.signupFirstNameLabel">お名前(名) / First Name</label>
-              <input type="text" class="form-input" id="signup-first-name" placeholder="Taro">
+              <input type="text" class="form-input" id="signup-first-name" lang="en" autocapitalize="words" autocomplete="off" spellcheck="false" placeholder="Taro">
               <div class="form-hint" style="margin-top:6px;" data-i18n-html="my.nameRomajiHint">お名前は<b>ローマ字</b>(例: Sato / Taro)で入力してください。漢字・ひらがな・カタカナだと、当店の登録内容と照合できません。</div>
             </div>
             <div class="form-group">
@@ -487,11 +487,11 @@
           </div>
           <div class="form-group" style="margin-top:16px;">
             <label data-i18n="my.profileFamilyNameLabel">お名前(姓) / Family Name</label>
-            <input type="text" class="form-input" id="profile-family-name">
+            <input type="text" class="form-input" id="profile-family-name" lang="en" autocapitalize="words" autocomplete="off" spellcheck="false">
           </div>
           <div class="form-group">
             <label data-i18n="my.profileFirstNameLabel">お名前(名) / First Name</label>
-            <input type="text" class="form-input" id="profile-first-name">
+            <input type="text" class="form-input" id="profile-first-name" lang="en" autocapitalize="words" autocomplete="off" spellcheck="false">
           </div>
           <div class="form-group">
             <label data-i18n="my.telLabel">電話番号</label>
@@ -750,6 +750,10 @@ async function login() {
   await loadMyPage(data.user);
 }
 // 漢字・ひらがな・カタカナ(半角カナ含む)が含まれるか。旧データの名前はローマ字のため、これらは照合できない。
+// お名前は英字(ローマ字)のみ受け付ける。漢字・かな・タイ文字などは不可(2026-12-11)
+function isEnglishName(s) {
+  return /^[A-Za-z][A-Za-z .'\-]*$/.test(s || '');
+}
 function hasJapaneseChars(s) {
   return /[぀-ヿ㐀-鿿ｦ-ﾟ]/.test(s || '');
 }
@@ -773,7 +777,7 @@ async function signup() {
   if (!familyName || !firstName) { showAuthMsg('お名前(姓・名)を入力してください。', true); return; }
   // iCloud系はメールが届かず、メールなしの手続き(電話番号での照合)が必要になるため電話番号を必須にする。
   if (isIcloudAddress(email) && tel.replace(/\D/g, '').length < 9) { showAuthMsg(i18nText('my.signupTelRequired'), true); return; }
-  if (isIcloudAddress(email) && (hasJapaneseChars(familyName) || hasJapaneseChars(firstName))) { showAuthMsg(i18nText('my.nameRomajiError'), true); return; }
+  if (!isEnglishName(familyName) || !isEnglishName(firstName)) { showAuthMsg(i18nText('my.nameRomajiError'), true); return; }
   if (password.length < 6) { showAuthMsg(i18nText('my.pwTooShort'), true); return; }
   if (password !== confirm) { showAuthMsg('パスワードが一致しません。', true); return; }
   const btn = document.getElementById('signup-btn');
@@ -1855,6 +1859,9 @@ async function saveReceiveMethod() {
 async function saveProfile() {
   const familyName = document.getElementById('profile-family-name').value.trim();
   const firstName = document.getElementById('profile-first-name').value.trim();
+  // お名前を変更する場合は英字のみ(以前から漢字で登録済みの方は、名前を変えなければそのまま保存できる)
+  const nameChanged = familyName !== ((currentCustomer && currentCustomer.family_name) || '') || firstName !== ((currentCustomer && currentCustomer.first_name) || '');
+  if (nameChanged && ((familyName && !isEnglishName(familyName)) || (firstName && !isEnglishName(firstName)))) { showProfileMsg(i18nText('my.nameRomajiError'), true); return; }
   const tel1 = document.getElementById('profile-tel1').value.trim();
   const address1 = document.getElementById('profile-address1').value.trim();
   const address2 = document.getElementById('profile-address2').value.trim();
