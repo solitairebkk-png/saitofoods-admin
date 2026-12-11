@@ -137,6 +137,7 @@ input,select{font-family:inherit;font-size:17px;padding:10px 12px;border:1px sol
   <div id="top">
     <span class="brand">SAITO POS</span>
     <input id="q" type="search" lang="th" inputmode="text" enterkeyhint="search" placeholder="ค้นหาสินค้า" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <button id="scan" class="lt">📷 สแกน</button>
     <button id="prn" class="lt"><i></i><span>เครื่องพิมพ์</span></button>
     <button id="snd" class="lt"><i></i><span>🔊 เสียงเงินเข้า</span></button>
     <button id="qrw" class="hidden"></button>
@@ -305,10 +306,12 @@ function openModal(node) {
   $("modal").classList.remove("hidden");
 }
 function closeModal() {
+  stopScan();
   $("modal").classList.add("hidden");
   $("mbox").innerHTML = "";
 }
 var ERR_TH = {
+  BAD_BARCODE: "บาร์โค้ดไม่ถูกต้อง",
   NOT_AUTHORIZED: "\u0E44\u0E21\u0E48\u0E21\u0E35\u0E2A\u0E34\u0E17\u0E18\u0E34\u0E4C\u0E43\u0E0A\u0E49\u0E07\u0E32\u0E19 \u0E01\u0E23\u0E38\u0E13\u0E32\u0E40\u0E02\u0E49\u0E32\u0E2A\u0E39\u0E48\u0E23\u0E30\u0E1A\u0E1A\u0E43\u0E2B\u0E21\u0E48",
   EMPTY_CART: "\u0E44\u0E21\u0E48\u0E21\u0E35\u0E23\u0E32\u0E22\u0E01\u0E32\u0E23\u0E2A\u0E34\u0E19\u0E04\u0E49\u0E32",
   TOO_MANY_LINES: "\u0E08\u0E33\u0E19\u0E27\u0E19\u0E23\u0E32\u0E22\u0E01\u0E32\u0E23\u0E21\u0E32\u0E01\u0E40\u0E01\u0E34\u0E19\u0E44\u0E1B",
@@ -329,6 +332,7 @@ function errText(e) {
   return m;
 }
 var me = null;
+var barcodes = {};
 var products = {};
 var cats = [];
 var catProducts = {};
@@ -377,7 +381,8 @@ async function loadData() {
     sb.from("products").select("id,name_ja,name_en,name_th,price,unit_price,unit_label,sale_type,image_url,is_monthly_promotion,promotion_price,stock_qty,is_unlimited_stock,sort_order").eq("is_published", true).eq("is_coming_soon", false).order("sort_order").range(0, 999),
     sb.from("categories").select("id,name_ja,name_en,name_th,sort_order").order("sort_order").range(0, 199),
     sb.from("product_categories").select("product_id,category_id,sort_order").range(0, 1999),
-    sb.rpc("pos_top_products", { p_days: 90, p_limit: 60 })
+    sb.rpc("pos_top_products", { p_days: 90, p_limit: 60 }),
+    sb.from("product_barcodes").select("barcode,product_id").range(0, 4999)
   ]);
   if (res[0].error || res[1].error || res[2].error) {
     toast("\u0E42\u0E2B\u0E25\u0E14\u0E02\u0E49\u0E2D\u0E21\u0E39\u0E25\u0E44\u0E21\u0E48\u0E2A\u0E33\u0E40\u0E23\u0E47\u0E08: " + (res[0].error || res[1].error || res[2].error).message, true, 6e3);
@@ -397,6 +402,10 @@ async function loadData() {
     return catProducts[c.id] && catProducts[c.id].length;
   }).map(function(c) {
     return { id: c.id, th: c.name_th || "", en: c.name_en || c.name_ja || "" };
+  });
+  barcodes = {};
+  ((res[4] && res[4].data) || []).forEach(function(b) {
+    barcodes[b.barcode] = b.product_id;
   });
   topIds = res[3].error ? [] : (res[3].data || []).map(function(r) {
     return r.product_id;
@@ -607,6 +616,172 @@ function restoreCart() {
   } catch (e) {
     discount = null;
   }
+}
+var scanStream = null, scanTimer = null, scanLast = { code: "", t: 0 };
+function stopScan() {
+  if (scanTimer) {
+    clearTimeout(scanTimer);
+    scanTimer = null;
+  }
+  if (scanStream) {
+    scanStream.getTracks().forEach(function(t) {
+      t.stop();
+    });
+    scanStream = null;
+  }
+}
+function beep() {
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    var c = new AC(), o = c.createOscillator(), g = c.createGain();
+    o.frequency.value = 1100;
+    g.gain.value = 0.15;
+    o.connect(g);
+    g.connect(c.destination);
+    o.start();
+    setTimeout(function() {
+      o.stop();
+      c.close();
+    }, 110);
+  } catch (e) {
+  }
+}
+async function openScanner() {
+  if (!("BarcodeDetector" in window) || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    toast("เครื่องนี้ยังไม่รองรับการสแกนบาร์โค้ด", true, 5000);
+    return;
+  }
+  var fmts = ["ean_13", "ean_8", "upc_a", "upc_e", "code_128", "code_39", "itf"];
+  try {
+    var sup = await BarcodeDetector.getSupportedFormats();
+    fmts = fmts.filter(function(f) {
+      return sup.indexOf(f) >= 0;
+    });
+  } catch (e) {
+  }
+  if (!fmts.length) {
+    toast("เครื่องนี้ยังไม่รองรับการสแกนบาร์โค้ด", true, 5000);
+    return;
+  }
+  var det = new BarcodeDetector({ formats: fmts });
+  var video = h("video", { playsinline: "", autoplay: "" });
+  video.muted = true;
+  video.style.cssText = "width:min(86vw,520px);max-height:58vh;background:#000;border-radius:10px;display:block;";
+  var info = h("div", { cls: "sub", text: "เล็งบาร์โค้ดให้อยู่ในกรอบ" });
+  openModal(h("div", {}, [
+    h("h2", { text: "📷 สแกนบาร์โค้ด" }),
+    video,
+    info,
+    h("div", { cls: "acts" }, [h("button", { cls: "sec", text: "ปิด", onclick: closeModal })])
+  ]));
+  try {
+    scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+  } catch (e) {
+    closeModal();
+    toast("เปิดกล้องไม่ได้: " + (e && e.name || e), true, 6e3);
+    return;
+  }
+  if ($("modal").classList.contains("hidden")) {
+    stopScan();
+    return;
+  }
+  video.srcObject = scanStream;
+  try {
+    await video.play();
+  } catch (e) {
+  }
+  var busy = false;
+  async function tick() {
+    if (!scanStream) return;
+    if (!busy && video.readyState >= 2) {
+      busy = true;
+      try {
+        var r = await det.detect(video);
+        if (r && r.length && scanStream) {
+          var c = String(r[0].rawValue || "").trim();
+          if (c) await onBarcode(c, info);
+        }
+      } catch (e) {
+      }
+      busy = false;
+    }
+    if (scanStream) scanTimer = setTimeout(tick, 150);
+  }
+  tick();
+}
+async function onBarcode(code, info) {
+  var now = Date.now();
+  if (code === scanLast.code && now - scanLast.t < 2e3) {
+    scanLast.t = now;
+    return;
+  }
+  scanLast = { code, t: now };
+  var id = barcodes[code];
+  if (id && products[id]) {
+    beep();
+    var p = products[id];
+    if (p.sale_type === "weight") {
+      closeModal();
+      tapProduct(id);
+      return;
+    }
+    tapProduct(id);
+    if (info) info.textContent = "✓ " + nameOf(p) + "  ฿" + fmt(effectivePrice(p));
+    else toast("✓ " + nameOf(p), false, 1500);
+    return;
+  }
+  stopScan();
+  pickForBarcode(code);
+}
+function pickForBarcode(code) {
+  var inp = h("input", { type: "search", lang: "th", placeholder: "ค้นหาสินค้า", autocomplete: "off", autocapitalize: "off", spellcheck: "false" });
+  var list = h("div", {});
+  list.style.cssText = "max-height:46vh;overflow:auto;margin-top:8px;";
+  async function register(id) {
+    var r = await sb.rpc("pos_set_barcode", { p_barcode: code, p_product_id: id });
+    if (r.error) {
+      toast(errText(r.error), true, 6e3);
+      return;
+    }
+    barcodes[code] = id;
+    closeModal();
+    toast("✓ บันทึกบาร์โค้ดแล้ว", false, 1800);
+    tapProduct(id);
+  }
+  function draw() {
+    list.innerHTML = "";
+    var q = inp.value.trim().toLowerCase();
+    if (!q) {
+      list.appendChild(h("div", { cls: "sub", text: "พิมพ์ชื่อสินค้าเพื่อค้นหา" }));
+      return;
+    }
+    var ids = Object.keys(products).filter(function(id) {
+      var p = products[id];
+      return [p.name_th, p.name_en, p.name_ja].some(function(s2) {
+        return s2 && String(s2).toLowerCase().indexOf(q) >= 0;
+      });
+    }).slice(0, 40);
+    if (!ids.length) list.appendChild(h("div", { cls: "sub", text: "ไม่พบสินค้า" }));
+    ids.forEach(function(id) {
+      var p = products[id];
+      var b = h("button", { cls: "lt", text: nameOf(p) + "  ฿" + fmt(p.sale_type === "weight" ? p.unit_price : effectivePrice(p)), onclick: function() {
+        register(id);
+      } });
+      b.style.cssText = "display:block;width:100%;text-align:left;margin:0 0 6px;";
+      list.appendChild(b);
+    });
+  }
+  inp.addEventListener("input", draw);
+  openModal(h("div", {}, [
+    h("h2", { text: "บาร์โค้ดนี้ยังไม่ได้ลงทะเบียน" }),
+    h("div", { cls: "sub", text: code }),
+    h("div", { cls: "sub", text: "เลือกสินค้า → ครั้งต่อไปสแกนแล้วขึ้นเลย" }),
+    inp,
+    list,
+    h("div", { cls: "acts" }, [h("button", { cls: "sec", text: "ยกเลิก", onclick: closeModal })])
+  ]));
+  draw();
 }
 function tapProduct(id) {
   var p = products[id];
@@ -1477,6 +1652,37 @@ $("snd").addEventListener("click", function() {
 });
 $("drawer").addEventListener("click", openDrawer);
 $("gear").addEventListener("click", openSettings);
+$("scan").addEventListener("click", openScanner);
+var kbuf = "", kt = 0;
+document.addEventListener("keydown", function(e) {
+  var a = document.activeElement;
+  if (a && (a.tagName === "INPUT" || a.tagName === "SELECT" || a.tagName === "TEXTAREA")) return;
+  if ($("app").classList.contains("hidden") || !$("modal").classList.contains("hidden")) return;
+  var now = Date.now();
+  if (now - kt > 100) kbuf = "";
+  kt = now;
+  if (e.key === "Enter") {
+    var c = kbuf;
+    kbuf = "";
+    if (/^[0-9A-Za-z\-]{6,40}$/.test(c)) {
+      e.preventDefault();
+      onBarcode(c, null);
+    }
+    return;
+  }
+  if (e.key.length === 1) kbuf += e.key;
+});
+$("q").addEventListener("keydown", function(e) {
+  if (e.key !== "Enter") return;
+  var v = $("q").value.trim();
+  if (!/^[0-9]{6,}$/.test(v)) return;
+  e.preventDefault();
+  $("q").value = "";
+  query = "";
+  renderCats();
+  renderGrid();
+  onBarcode(v, null);
+});
 $("reprint").addEventListener("click", function() {
   var rec = null;
   try {
