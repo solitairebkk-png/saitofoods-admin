@@ -114,6 +114,9 @@ input,select{font-family:inherit;font-size:17px;padding:10px 12px;border:1px sol
 .acts{display:flex;margin-top:10px;} .acts button{flex:1;margin-right:8px;} .acts button:last-child{margin-right:0;}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#24292f;color:#fff;padding:10px 18px;border-radius:12px;font-size:16px;z-index:40;max-width:90vw;text-align:center;}
 #toast.bad{background:var(--pri);}
+#lastbar{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);background:#fff;border:2px solid var(--ok);border-radius:12px;padding:6px 8px 6px 14px;z-index:41;display:flex;align-items:center;max-width:94vw;font-size:15px;box-shadow:0 2px 10px rgba(0,0,0,.2);}
+#lastbar span{margin-right:10px;}
+#lastbar button{min-height:40px;font-size:14px;white-space:nowrap;}
 .set label{display:block;font-size:13px;color:var(--mut);margin:10px 0 3px;}
 .set .chk{display:flex;align-items:center;margin:10px 0;font-size:15px;} .set .chk input{width:22px;height:22px;margin-right:8px;}
 </style>
@@ -721,6 +724,7 @@ async function onBarcode(code, info) {
   if (id && products[id]) {
     beep();
     var p = products[id];
+    showLast(code, id);
     if (p.sale_type === "weight") {
       closeModal();
       tapProduct(id);
@@ -734,18 +738,54 @@ async function onBarcode(code, info) {
   stopScan();
   pickForBarcode(code);
 }
-function pickForBarcode(code) {
+var lastBarTimer = null;
+function showLast(code, id) {
+  var old = $("lastbar");
+  if (old) old.remove();
+  clearTimeout(lastBarTimer);
+  var bar = h("div", { id: "lastbar" }, [
+    h("span", { text: "✓ " + nameOf(products[id]) }),
+    h("button", { cls: "sec", text: "ผิด? แก้ไข", onclick: function() {
+      bar.remove();
+      stopScan();
+      pickForBarcode(code, id);
+    } })
+  ]);
+  document.body.appendChild(bar);
+  lastBarTimer = setTimeout(function() {
+    bar.remove();
+  }, 12e3);
+}
+function removeOne(pid) {
+  for (var i = cart.length - 1; i >= 0; i--) if (cart[i].pid === pid) {
+    if (cart[i].qty > 1) cart[i].qty--;
+    else cart.splice(i, 1);
+    saveCart();
+    renderCart();
+    return;
+  }
+}
+function pickForBarcode(code, wrongId) {
   var inp = h("input", { type: "search", lang: "th", placeholder: "ค้นหาสินค้า", autocomplete: "off", autocapitalize: "off", spellcheck: "false" });
+  var num = h("input", { type: "text", inputmode: "numeric", autocomplete: "off", value: code });
+  num.value = code;
+  num.style.cssText = "font-size:20px;letter-spacing:1px;margin-bottom:6px;";
   var list = h("div", {});
-  list.style.cssText = "max-height:46vh;overflow:auto;margin-top:8px;";
+  list.style.cssText = "max-height:40vh;overflow:auto;margin-top:8px;";
   async function register(id) {
-    var r = await sb.rpc("pos_set_barcode", { p_barcode: code, p_product_id: id });
+    var nc = num.value.trim();
+    if (!/^[0-9A-Za-z\-]{4,40}$/.test(nc)) {
+      toast("บาร์โค้ดไม่ถูกต้อง (เลข 4 หลักขึ้นไป)", true, 4e3);
+      return;
+    }
+    var r = await sb.rpc("pos_set_barcode", { p_barcode: nc, p_product_id: id });
     if (r.error) {
       toast(errText(r.error), true, 6e3);
       return;
     }
-    barcodes[code] = id;
+    barcodes[nc] = id;
     closeModal();
+    if (wrongId && wrongId !== id) removeOne(wrongId);
     toast("✓ บันทึกบาร์โค้ดแล้ว", false, 1800);
     tapProduct(id);
   }
@@ -774,9 +814,10 @@ function pickForBarcode(code) {
   }
   inp.addEventListener("input", draw);
   openModal(h("div", {}, [
-    h("h2", { text: "บาร์โค้ดนี้ยังไม่ได้ลงทะเบียน" }),
-    h("div", { cls: "sub", text: code }),
-    h("div", { cls: "sub", text: "เลือกสินค้า → ครั้งต่อไปสแกนแล้วขึ้นเลย" }),
+    h("h2", { text: wrongId ? "แก้ไขบาร์โค้ด" : "บาร์โค้ดนี้ยังไม่ได้ลงทะเบียน" }),
+    h("div", { cls: "sub", text: "เลขบาร์โค้ด (แก้ไขได้)" + (wrongId && products[wrongId] ? "  ตอนนี้: " + nameOf(products[wrongId]) : "") }),
+    num,
+    h("div", { cls: "sub", text: wrongId ? "เลือกสินค้าที่ถูกต้อง (สินค้าที่ผิดจะถูกเอาออกจากตะกร้า 1 ชิ้น)" : "เลือกสินค้า → ครั้งต่อไปสแกนแล้วขึ้นเลย" }),
     inp,
     list,
     h("div", { cls: "acts" }, [h("button", { cls: "sec", text: "ยกเลิก", onclick: closeModal })])
