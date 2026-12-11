@@ -702,7 +702,7 @@ function toggleEdit(productId) {
         </label>
       </div>
       <div class="edit-grid">
-        <label style="grid-column: span 2;">検索キーワード / Search Keywords <span style="font-weight:400;color:var(--text-muted);font-size:10px;">※スペース区切りで複数入力可。お客様の検索でヒットさせたい語句(通称・別名・読み方違いなど)</span>
+        <label style="grid-column: span 2;">検索キーワード / Search Keywords <span style="font-weight:400;color:var(--text-muted);font-size:10px;">※スペース区切りで複数入力可。「まとめて翻訳」を押すと漢字・ひらがな・カタカナ・ローマ字・英語を自動で追加します(既存の語句は残ります)</span>
           <input type="text" class="e-search-keywords" value="${p.search_keywords || ''}" placeholder="例: パイナップルクッキー ばなな パパパイン">
         </label>
       </div>
@@ -1070,14 +1070,166 @@ async function translateAllFields(btn) {
       return;
     }
 
+    // 検索キーワードの自動追加(漢字・ひらがな・カタカナ・ローマ字・英語)。失敗しても翻訳結果はそのまま使える
+    let kwNote = '';
+    const kwInput = editRow.querySelector('.e-search-keywords');
+    if (nameJa && kwInput) {
+      statusEl.textContent = '検索キーワードを作成中... / Making search keywords...';
+      try {
+        const words = await generateSearchKeywords(nameJa, nameEnInput.value.trim());
+        if (words.length) {
+          kwInput.value = mergeKeywords(kwInput.value, words);
+          kwNote = ' / 検索キーワードも追加しました';
+        }
+      } catch (e) {
+        kwNote = ' / 検索キーワードは作れませんでした';
+      }
+    }
+
     statusEl.style.color = 'var(--green)';
-    statusEl.textContent = '翻訳しました ✓ 内容を確認してから保存してください / Translated ✓ Please review before saving';
+    statusEl.textContent = '翻訳しました ✓ 内容を確認してから保存してください / Translated ✓ Please review before saving' + kwNote;
   } catch (err) {
     statusEl.style.color = 'var(--red-accent)';
     statusEl.textContent = '通信エラー / Network error: ' + err.message;
   } finally {
     btn.disabled = false;
   }
+}
+
+// ---------------- 検索キーワード自動生成(まとめて翻訳ボタンと連動) ----------------
+// 日本語の商品名から「漢字・ひらがな・カタカナ・ローマ字・英語」を作り、検索キーワード欄に追記する。
+// 読み仮名はGoogle翻訳の無料エンドポイントのローマ字表記を使ってブラウザ側で変換する(新しい鍵や設定は不要)。
+// 既に入っているキーワードは消さず、無いものだけ足す。
+const KANJI_RE = /[一-鿿々〆㐀-䶿]/;
+
+async function fetchRomaji(text) {
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=ja&tl=en&dt=t&dt=rm&q=${encodeURIComponent(text)}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('romaji ' + res.status);
+  const data = await res.json();
+  const parts = (data && data[0]) || [];
+  const row = parts.find(x => Array.isArray(x) && typeof x[3] === 'string' && x[3]);
+  return row ? row[3] : '';
+}
+
+// Google日本語入力(ひらがな→漢字候補)。商品名に漢字が無い時だけ使う。失敗しても無視。
+function fetchKanjiCandidate(hira) {
+  return new Promise((resolve) => {
+    const cb = 'kj_cb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+    const script = document.createElement('script');
+    const timer = setTimeout(() => { done(''); }, 6000);
+    function done(v) { clearTimeout(timer); delete window[cb]; script.remove(); resolve(v); }
+    window[cb] = (data) => {
+      try {
+        const cand = data && data[0] === 'SUCCESS' ? data[1][0][1][0] : '';
+        done(cand && KANJI_RE.test(cand) ? cand : '');
+      } catch (e) { done(''); }
+    };
+    script.onerror = () => done('');
+    script.src = 'https://inputtools.google.com/request?itc=ja-t-ja-hira-i0-und&num=1&text=' + encodeURIComponent(hira) + '&cb=' + cb;
+    document.body.appendChild(script);
+  });
+}
+
+function kataToHira(s) { return s.replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)); }
+function hiraToKata(s) { return s.replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60)); }
+
+// ローマ字(ヘボン式)→ひらがな。漢字部分の読みに使うので長音記号は「おう」「うう」等に展開する。
+const ROMA_TABLE = (() => {
+  const t = {
+    a:'あ',i:'い',u:'う',e:'え',o:'お',
+    ka:'か',ki:'き',ku:'く',ke:'け',ko:'こ',ga:'が',gi:'ぎ',gu:'ぐ',ge:'げ',go:'ご',
+    sa:'さ',shi:'し',si:'し',su:'す',se:'せ',so:'そ',za:'ざ',ji:'じ',zi:'じ',zu:'ず',ze:'ぜ',zo:'ぞ',
+    ta:'た',chi:'ち',ti:'ち',tsu:'つ',tu:'つ',te:'て',to:'と',da:'だ',di:'ぢ',du:'づ',de:'で',do:'ど',
+    na:'な',ni:'に',nu:'ぬ',ne:'ね',no:'の',ha:'は',hi:'ひ',fu:'ふ',hu:'ふ',he:'へ',ho:'ほ',
+    ba:'ば',bi:'び',bu:'ぶ',be:'べ',bo:'ぼ',pa:'ぱ',pi:'ぴ',pu:'ぷ',pe:'ぺ',po:'ぽ',
+    ma:'ま',mi:'み',mu:'む',me:'め',mo:'も',ya:'や',yu:'ゆ',yo:'よ',
+    ra:'ら',ri:'り',ru:'る',re:'れ',ro:'ろ',wa:'わ',wo:'を',
+    sha:'しゃ',shu:'しゅ',sho:'しょ',she:'しぇ',cha:'ちゃ',chu:'ちゅ',cho:'ちょ',che:'ちぇ',
+    ja:'じゃ',ju:'じゅ',jo:'じょ',je:'じぇ',tsa:'つぁ',fa:'ふぁ',fi:'ふぃ',fe:'ふぇ',fo:'ふぉ',
+    va:'ゔぁ',vi:'ゔぃ',vu:'ゔ',ve:'ゔぇ',vo:'ゔぉ',ti_:'てぃ',
+  };
+  ['k','g','n','h','b','p','m','r'].forEach(c => {
+    const base = { k:'き',g:'ぎ',n:'に',h:'ひ',b:'び',p:'ぴ',m:'み',r:'り' }[c];
+    t[c + 'ya'] = base + 'ゃ'; t[c + 'yu'] = base + 'ゅ'; t[c + 'yo'] = base + 'ょ';
+  });
+  return t;
+})();
+
+function romajiToHira(roma) {
+  let s = roma.toLowerCase()
+    .replace(/ā/g, 'aa').replace(/ī/g, 'ii').replace(/ū/g, 'uu').replace(/ē/g, 'ei').replace(/ō/g, 'ou')
+    .replace(/â/g, 'aa').replace(/î/g, 'ii').replace(/û/g, 'uu').replace(/ê/g, 'ei').replace(/ô/g, 'ou')
+    .replace(/[\s'\-]/g, m => (m === "'" ? "'" : ''));
+  let out = '';
+  let i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (!/[a-z']/.test(c)) { out += c; i++; continue; }
+    if (c === "'") { i++; continue; }
+    // 促音(っ): 同じ子音の重ね、または tch
+    if (i + 1 < s.length && c === s[i + 1] && !'aiueon'.includes(c)) { out += 'っ'; i++; continue; }
+    if (c === 't' && s.substr(i, 3) === 'tch') { out += 'っ'; i++; continue; }
+    let matched = false;
+    for (const len of [3, 2, 1]) {
+      const chunk = s.substr(i, len);
+      if (ROMA_TABLE[chunk]) { out += ROMA_TABLE[chunk]; i += len; matched = true; break; }
+    }
+    if (matched) continue;
+    if (c === 'n' || c === 'm') { out += 'ん'; i++; continue; } // 撥音(n / m+b,p)
+    out += c; i++;
+  }
+  return out;
+}
+
+function stripMacrons(s) {
+  return s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+}
+
+async function generateSearchKeywords(nameJa, nameEn) {
+  // 記号・括弧などを除いた素の商品名
+  const clean = nameJa.replace(/[【】\[\]()()「」『』〈〉《》・,、。!!??"“”'’★☆※//]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!clean) return [];
+
+  // 文字種ごとに区切り、漢字部分だけ読み(ローマ字→ひらがな)を取りに行く
+  const runs = clean.match(/[一-鿿々〆㐀-䶿]+|[^一-鿿々〆㐀-䶿]+/g) || [];
+  const kanjiRuns = [...new Set(runs.filter(r => KANJI_RE.test(r)))];
+  const readings = {};
+  await Promise.all(kanjiRuns.map(async r => {
+    try { readings[r] = romajiToHira(await fetchRomaji(r)); } catch (e) { readings[r] = ''; }
+  }));
+
+  let hira = runs.map(r => KANJI_RE.test(r) ? (readings[r] || r) : kataToHira(r)).join('');
+  if (KANJI_RE.test(hira)) hira = ''; // 読みが取れなかった漢字が残る場合は出さない
+  const kata = hira ? hiraToKata(hira) : '';
+
+  let kanji = KANJI_RE.test(clean) ? clean : '';
+  if (!kanji && hira) {
+    const cand = await fetchKanjiCandidate(hira.replace(/\s/g, ''));
+    if (cand && cand !== clean) kanji = cand;
+  }
+
+  let romaji = '';
+  try { romaji = await fetchRomaji(clean); } catch (e) { romaji = ''; }
+  const romajiPlain = stripMacrons(romaji).toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, '');
+  const romajiLong = stripMacrons(romaji.toLowerCase().replace(/ō/g, 'ou').replace(/ū/g, 'uu'))
+    .replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, '');
+
+  const english = (nameEn || '').toLowerCase().replace(/[^a-z0-9 \-&]/g, ' ').replace(/\s+/g, ' ').trim();
+
+  // スペース区切りで保存されるので、日本語系はスペースを詰めて1語にする
+  const squash = s => (s || '').replace(/\s+/g, '');
+  return [squash(kanji), squash(hira), squash(kata), romajiPlain, romajiLong, english]
+    .filter(Boolean);
+}
+
+function mergeKeywords(existing, additions) {
+  const tokens = (existing || '').split(/\s+/).filter(Boolean);
+  const seen = new Set(tokens.map(t => t.toLowerCase()));
+  additions.join(' ').split(/\s+/).filter(Boolean).forEach(t => {
+    if (!seen.has(t.toLowerCase())) { seen.add(t.toLowerCase()); tokens.push(t); }
+  });
+  return tokens.join(' ');
 }
 
 function toggleWeightFields(sel) {
