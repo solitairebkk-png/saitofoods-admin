@@ -4281,7 +4281,9 @@ async function sendWeightEmailManually(order) {
 let emailModalOrderId = null;
 let emailModalCustomerName = '';
 let emailModalSlipLink = '';      // この注文用のスリップリンク(金額確定前の量り売り注文は空)
-let emailModalTotalAmount = 0;
+let emailModalTotalAmount = 0;   // 請求する金額(一部入金済みなら残額)
+let emailModalOrderTotal = 0;    // 注文の合計
+let emailModalPartial = false;   // 一部入金済みか
 let emailMessageBeforeTranslate = null;
 let emailWasTranslated = false; // 翻訳ボタンを使った場合のみ、本文末尾に機械翻訳の注記を付ける
 const STAFF_EMAIL_FIXED_SUBJECT = 'From Saitofoods Co.,Ltd.'; // 件名は固定
@@ -4357,10 +4359,17 @@ function readFileAsBase64(file) {
 
 // スリップアップロード用リンク(合計金額・お名前・注文IDが入ったもの)を作る。
 // mypage.html の「支払う」ボタンと同じ形式(amount=total_amount, name, ref=注文ID, email)。
+// まだ支払われていない残額(合計 − これまでの入金確認累計)
+function orderBalanceDue(order) {
+  const total = Number(order.total_amount) || 0;
+  const paid = Number(order.paid_amount) || 0;
+  return Math.max(0, Math.round((total - paid) * 100) / 100);
+}
+
 function buildSlipLinkForOrder(order) {
   const customerName = `${order.customers?.family_name || ''} ${order.customers?.first_name || ''}`.trim();
   const params = new URLSearchParams({
-    amount: Number(order.total_amount) || 0,
+    amount: orderBalanceDue(order), // 一部入金済みなら、合計ではなく残額のQR・リンクにする
     name: customerName,
     ref: order.id,
     email: order.customers?.email || '',
@@ -4373,7 +4382,7 @@ function buildSlipLinkForOrder(order) {
 function buildSlipLinkBlock() {
   const checkEl = document.getElementById('email-modal-slip-check');
   if (!checkEl || !checkEl.checked || !emailModalSlipLink) return '';
-  return `\n\n【お支払いのご案内】\n合計金額: ${emailModalTotalAmount} THB\nお支払い後、下記のリンクからスリップ(振込明細)の写真をお送りください。お名前と金額は入力済みです。\n${emailModalSlipLink}`;
+  return `\n\n【お支払いのご案内】\n${emailModalPartial ? 'ご注文合計: ' + emailModalOrderTotal + ' THB / お支払い済み: ' + (emailModalOrderTotal - emailModalTotalAmount) + ' THB\n残りのお支払い金額: ' : '合計金額: '}${emailModalTotalAmount} THB\nお支払い後、下記のリンクからスリップ(振込明細)の写真をお送りください。お名前と金額は入力済みです。\n${emailModalSlipLink}`;
 }
 
 function onEmailSlipCheckChange() {
@@ -4514,6 +4523,8 @@ function openInquiryReplyModal(itemId) {
   document.getElementById('email-modal-slip-check').checked = false;
   emailModalSlipLink = '';
   emailModalTotalAmount = 0;
+  emailModalOrderTotal = 0;
+  emailModalPartial = false;
 
   const addr = String(item.sender_email || '').trim();
   const shown = addr && !/@saitofoods\.(com|shop)$/i.test(addr)
@@ -4561,15 +4572,25 @@ function openEmailModal(order) {
   if (amountPending || total <= 0) {
     emailModalSlipLink = '';
     emailModalTotalAmount = 0;
+    emailModalOrderTotal = 0;
+    emailModalPartial = false;
     slipCheckEl.disabled = true;
     slipInfoEl.textContent = amountPending
       ? 'Not available: the weight/amount is not finalized yet. / ใช้ไม่ได้: ยังไม่ยืนยันน้ำหนัก/ยอดเงิน'
       : 'Not available: this order has no amount. / ใช้ไม่ได้: คำสั่งซื้อนี้ไม่มียอดเงิน';
   } else {
     emailModalSlipLink = buildSlipLinkForOrder(order);
-    emailModalTotalAmount = total;
-    slipCheckEl.disabled = false;
-    slipInfoEl.textContent = `Adds the total (${total} THB), the customer's name and a slip upload link to the email. / เพิ่มยอดรวม (${total} THB) ชื่อลูกค้า และลิงก์อัปโหลดสลิปลงในอีเมล`;
+    const due = orderBalanceDue(order);
+    emailModalOrderTotal = total;
+    emailModalTotalAmount = due;
+    emailModalPartial = due > 0 && due < total;
+    slipCheckEl.disabled = due <= 0;
+    slipInfoEl.textContent = due <= 0
+      ? 'Not available: this order is already fully paid. / ใช้ไม่ได้: ชำระครบแล้ว'
+      : emailModalPartial
+        ? `Partially paid: the link and QR are for the remaining balance (${due} THB of ${total} THB). / ชำระบางส่วนแล้ว: ลิงก์และ QR เป็นยอดคงเหลือ (${due} จาก ${total} THB)`
+        : `Adds the total (${total} THB), the customer's name and a slip upload link to the email. / เพิ่มยอดรวม (${total} THB) ชื่อลูกค้า และลิงก์อัปโหลดสลิปลงในอีเมล`;
+    if (due <= 0) emailModalSlipLink = '';
   }
 
   document.getElementById('email-modal-to').value = order.customers.email;

@@ -1350,7 +1350,7 @@ function renderOrderCard(order, index, childOrderIdSet) {
       <button class="reorder-btn" onclick="reorderOrder(${index})">🔁 もう一度注文する / Order again</button>
     </div>
     ${canPay
-      ? `<button class="change-time-btn" style="border-color:var(--yellow-dark);background:var(--yellow-light);font-weight:800;" onclick="openPaymentModal('${order.id}', ${Number(order.total_amount)})">💰 支払う / Pay now</button>`
+      ? `<button class="change-time-btn" style="border-color:var(--yellow-dark);background:var(--yellow-light);font-weight:800;" onclick="openPaymentModal('${order.id}', ${Math.max(0, Number(order.total_amount) - (Number(order.paid_amount) || 0))})">💰 ${(Number(order.paid_amount) || 0) > 0 ? '残りを支払う / Pay the remaining balance' : '支払う / Pay now'}</button>`
       : ''}
     ${canChangeSchedule
       ? `<button class="change-time-btn" onclick="openScheduleModal('${order.id}', '${order.delivery_date || ''}', '${(order.delivery_time_slot || '').replace(/'/g, "\\'")}')">${i18nText('my.changeScheduleBtn')}</button>`
