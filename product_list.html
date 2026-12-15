@@ -774,6 +774,10 @@ function renderSidebarCategories() {
 
 function setCategoryFilter(catId, btn) {
   currentCategoryFilter = catId;
+  // カテゴリを押したら検索は解除して、そのカテゴリを表示する
+  currentSearchQuery = '';
+  document.getElementById('product-search').value = '';
+  toggleSearchClearBtn('product-search', 'product-search-clear-btn');
   showFavoritesOnly = false;
   document.querySelectorAll('.sidebar-category-item').forEach(t => t.classList.remove('active'));
   const favBtn = document.getElementById('sidebar-fav-quicklink');
@@ -781,6 +785,16 @@ function setCategoryFilter(catId, btn) {
   btn.classList.add('active');
   window.scrollTo({ top: 0, behavior: 'smooth' });
   renderProducts();
+}
+
+// 検索用の正規化: 全角・半角、大文字・小文字、ひらがな・カタカナを区別しない
+function normalizeSearchText(x) {
+  return String(x || '').normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+}
+// 空白で区切った単語がすべて含まれていれば一致(順番は問わない)
+function matchesSearch(query, fields) {
+  const haystack = normalizeSearchText(fields.filter(Boolean).join(' '));
+  return normalizeSearchText(query).split(/\s+/).filter(Boolean).every(word => haystack.includes(word));
 }
 
 function getFilteredProducts() {
@@ -791,7 +805,8 @@ function getFilteredProducts() {
     matches = matches.filter(p => favoriteProductIds.has(p.id));
   }
 
-  if (currentCategoryFilter !== null) {
+  // 検索中は選択中のカテゴリに関係なく、全商品から探す
+  if (currentCategoryFilter !== null && !currentSearchQuery) {
     const pcRowsForCat = allProductCategories.filter(pc => pc.category_id == currentCategoryFilter);
     const idsInCategory = new Set(pcRowsForCat.map(pc => pc.product_id));
     matches = matches.filter(p => idsInCategory.has(p.id));
@@ -801,13 +816,9 @@ function getFilteredProducts() {
   }
 
   if (currentSearchQuery) {
-    const q = currentSearchQuery.toLowerCase();
-    matches = matches.filter(p => {
-      const haystack = [
-        p.name_ja, p.name_en, p.description_ja, p.description_en, p.search_keywords
-      ].filter(Boolean).join(' ').toLowerCase();
-      return haystack.includes(q);
-    });
+    matches = matches.filter(p => matchesSearch(currentSearchQuery, [
+      p.name_ja, p.name_en, p.description_ja, p.description_en, p.search_keywords
+    ]));
   }
 
   if (categoryOrderMap) {

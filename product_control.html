@@ -187,7 +187,7 @@
   <div class="filter-bar">
     <label>ค้นหา / Search
       <div class="search-clear-wrap">
-        <input type="text" id="filter-search" placeholder="name_ja / name_en / name_th" oninput="applyFilters(); toggleSearchClearBtn('filter-search','filter-search-clear-btn');">
+        <input type="text" id="filter-search" placeholder="ชื่อ / คีย์เวิร์ด — name / keyword" oninput="applyFilters(); toggleSearchClearBtn('filter-search','filter-search-clear-btn');">
         <button type="button" class="search-clear-btn" id="filter-search-clear-btn" onclick="clearSearchInput('filter-search','filter-search-clear-btn', applyFilters)">×</button>
       </div>
     </label>
@@ -455,8 +455,18 @@ function isOutOfStock(p) {
   return !p.is_unlimited_stock && p.stock_qty === 0;
 }
 
+// 検索用の正規化: 全角・半角、大文字・小文字、ひらがな・カタカナを区別しない
+function normalizeSearchText(x) {
+  return String(x || '').normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+}
+// 空白で区切った単語がすべて含まれていれば一致(順番は問わない)
+function matchesSearch(query, fields) {
+  const haystack = normalizeSearchText(fields.filter(Boolean).join(' '));
+  return normalizeSearchText(query).split(/\s+/).filter(Boolean).every(word => haystack.includes(word));
+}
+
 function applyFilters() {
-  const q = document.getElementById('filter-search').value.trim().toLowerCase();
+  const q = document.getElementById('filter-search').value.trim();
   const catId = document.getElementById('filter-category').value;
   const saleType = document.getElementById('filter-saletype').value;
   const storageFilter = document.getElementById('filter-storage').value;
@@ -471,8 +481,7 @@ function applyFilters() {
     // 非公開の商品は、「Show hidden items」または「非公開のみ」がオンでない限り一覧から隠す
     if (!showHidden && !unpublishedOnly && p.is_published === false) return false;
     if (q) {
-      const hay = [p.name_ja, p.name_en, p.name_th].filter(Boolean).join(' ').toLowerCase();
-      if (!hay.includes(q)) return false;
+      if (!matchesSearch(q, [p.name_ja, p.name_en, p.name_th, p.search_keywords])) return false;
     }
     if (catId) {
       const cats = productCategoryMap[p.id] || [];
