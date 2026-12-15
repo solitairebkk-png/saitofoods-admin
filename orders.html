@@ -259,6 +259,8 @@
 
   .slip-thumb { width: 140px; height: 180px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border); cursor: pointer; }
   .slip-thumb:hover { border-color: var(--navy); }
+  .slip-multi { display: flex; flex-direction: column; gap: 6px; }
+  .slip-cap { font-size: 11px; font-weight: 700; color: var(--text-muted); text-align: center; margin-top: 2px; }
 
   /* スリップ列: 左に出発管理(スタッフ選択+出発ボタン)、右にスリップサムネイルを並べる */
   .slip-cell-inner { display: flex; align-items: flex-start; justify-content: center; gap: 8px; }
@@ -2366,6 +2368,7 @@ async function _loadOrdersInner() {
       delivered_at, delivery_photo_paths, delivery_photo_email_sent_at, delivery_sms_sent_at, delivery_handed_over, delivery_photo_skipped,
       delivery_lat, delivery_lng, delivery_accuracy_m,
       order_delivery_memos ( memo, memo_by, memo_at ),
+      order_slips ( image_url, amount, created_at ),
       walkin_nationality, walkin_age_bracket, walkin_gender,
       is_store_pickup, is_date_tbd,
       is_wholesale, wholesale_restaurant_name,
@@ -3495,11 +3498,24 @@ function renderOrderRow(order, idx, showDate, countForDate, displayDate) {
     ? `<div class="mail-badge">📮 SEND BY POST / ส่งทางไปรษณีย์<span class="mail-badge-sub">${escapeHtml(orderAreaName(order))} — NOT Bangkok / ไม่ใช่กรุงเทพฯ</span></div>`
     : '';
 
-  const slipThumbHtml = order.slip_image_url
-    ? (isStorageSlip(order.slip_image_url)
-        // 非公開の保存先(walkin-slips)の画像: srcは後でhydrateStorageSlipが一時URLを入れる
-        ? `<img class="slip-thumb slip-storage" alt="slip">`
-        : `<img src="${driveImageUrl(order.slip_image_url)}" class="slip-thumb" onclick="openSlipModal('${driveImageUrl(order.slip_image_url, true)}')">`)
+  // スリップは複数枚ありうる(残額を後から振り込んだ場合など)。order_slips(履歴)に加え、
+  // 注文の slip_image_url(最新の1枚)も、履歴に無ければ先頭に出す。
+  const slipList = [];
+  (order.order_slips || []).slice().sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)))
+    .forEach(x => { if (x.image_url) slipList.push({ url: x.image_url, amount: x.amount }); });
+  if (order.slip_image_url && !slipList.some(x => x.url === order.slip_image_url)) {
+    slipList.unshift({ url: order.slip_image_url, amount: slipList.length ? null : order.slip_amount_detected });
+  }
+  const slipThumbHtml = slipList.length
+    ? `<div class="slip-multi">` + slipList.map((x, i) => {
+        const img = isStorageSlip(x.url)
+          // 非公開の保存先(walkin-slips)の画像: srcは後でhydrateStorageSlipが一時URLを入れる
+          ? `<img class="slip-thumb slip-storage" alt="slip" data-slip-ref="${escapeHtml(x.url)}">`
+          : `<img src="${driveImageUrl(x.url)}" class="slip-thumb" onclick="openSlipModal('${driveImageUrl(x.url, true)}')">`;
+        const cap = (slipList.length > 1 || Number(x.amount) > 0)
+          ? `<div class="slip-cap">${slipList.length > 1 ? '#' + (i + 1) + ' ' : ''}${Number(x.amount) > 0 ? '฿' + Number(x.amount) : ''}</div>` : '';
+        return `<div>${img}${cap}</div>`;
+      }).join('') + `</div>`
     : '<span style="color:var(--text-muted);font-size:11px;">-</span>';
 
   const paidStampHtml = isOrderPaid(order)
@@ -3574,7 +3590,7 @@ function renderOrderRow(order, idx, showDate, countForDate, displayDate) {
   idRare.className = 'id-rare';
 
   // 非公開の保存先に入っているスリップ画像は、一時的な閲覧用URLを取ってサムネイルに反映する
-  if (isStorageSlip(order.slip_image_url)) hydrateStorageSlip(tr.querySelector('.slip-storage'), order.slip_image_url);
+  tr.querySelectorAll('.slip-storage').forEach(el => hydrateStorageSlip(el, el.dataset.slipRef));
 
   if (order.is_cancelled) {
     // キャンセル済み: 閲覧のみ(adminはDeleteも可能)、Edit/Complete/Cancelは出さない
