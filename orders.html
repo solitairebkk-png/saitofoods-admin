@@ -1007,6 +1007,13 @@
         <option value="th">ไทย — Thai customers / ลูกค้าชาวไทย</option>
       </select>
     </div>
+    <div class="email-field" id="email-modal-opening-field" style="display:none;">
+      <label>Name line / บรรทัดชื่อผู้รับ</label>
+      <input type="text" id="email-modal-greeting" oninput="refreshEmailPreview()">
+      <label style="margin-top:8px;">Opening sentence / ประโยคเปิด (can be changed or left empty / แก้ไขหรือเว้นว่างได้)</label>
+      <textarea id="email-modal-opening" oninput="refreshEmailPreview()" style="min-height:56px;"></textarea>
+      <a href="#" style="font-size:11.5px;text-decoration:underline;" onclick="event.preventDefault(); resetInquiryOpening();">↺ Reset to default / กลับเป็นข้อความเดิม</a>
+    </div>
     <div class="email-field">
       <div style="display:flex;justify-content:space-between;align-items:baseline;">
         <label style="margin-bottom:0;">Message / ข้อความ (เขียนภาษาไทยได้ แล้วกดปุ่มแปล / You can write in Thai and translate)</label>
@@ -1038,7 +1045,7 @@
       </div>
     </div>
     <div class="email-field">
-      <label style="font-weight:400;color:var(--text-muted);">Preview (fixed greeting + signature are added automatically) / ตัวอย่าง (คำทักทาย/ลายเซ็นจะถูกเพิ่มอัตโนมัติ)</label>
+      <label style="font-weight:400;color:var(--text-muted);">Preview (greeting + signature are added automatically) / ตัวอย่าง (คำทักทาย/ลายเซ็นจะถูกเพิ่มอัตโนมัติ)</label>
       <div id="email-modal-preview" style="white-space:pre-wrap;font-size:12px;background:#f8f7f4;border:1px solid var(--border);border-radius:6px;padding:10px 12px;color:var(--text-muted);line-height:1.7;max-height:160px;overflow-y:auto;"></div>
     </div>
     <div id="email-modal-actions">
@@ -4373,24 +4380,65 @@ function onEmailSlipCheckChange() {
   refreshEmailPreview();
 }
 
+// お問い合わせ返信の宛名と書き出し。初期値は定型文で、画面の入力欄で自由に変更できる(空欄ならその行は入れない)
+let inquiryOpeningDrafts = {};   // 言語を切り替えても、書き直した内容を言語ごとに保持する
+let inquiryOpeningShownLang = null;
+
+function defaultInquiryOpening(lang, customerName) {
+  if (lang === 'th') {
+    return {
+      greeting: `เรียน ${customerName ? `คุณ${customerName}` : 'ท่านลูกค้า'}`,
+      opening: 'ขอบคุณที่ติดต่อสอบถามมายัง Saitofoods Co.,Ltd.',
+    };
+  }
+  return {
+    greeting: customerName ? `${customerName}様` : 'お客様',
+    opening: 'この度はお問い合わせいただき、誠にありがとうございます。',
+  };
+}
+
+function showInquiryOpening(lang) {
+  const greetingEl = document.getElementById('email-modal-greeting');
+  const openingEl = document.getElementById('email-modal-opening');
+  if (inquiryOpeningShownLang) {
+    inquiryOpeningDrafts[inquiryOpeningShownLang] = { greeting: greetingEl.value, opening: openingEl.value };
+  }
+  const v = inquiryOpeningDrafts[lang] || defaultInquiryOpening(lang, emailModalCustomerName);
+  greetingEl.value = v.greeting;
+  openingEl.value = v.opening;
+  inquiryOpeningShownLang = lang;
+}
+
+function resetInquiryOpening() {
+  const v = defaultInquiryOpening(emailModalLang, emailModalCustomerName);
+  document.getElementById('email-modal-greeting').value = v.greeting;
+  document.getElementById('email-modal-opening').value = v.opening;
+  refreshEmailPreview();
+}
+
+// 宛名と書き出しをまとめる(空欄の行は詰める)
+function inquiryHeadText() {
+  return ['email-modal-greeting', 'email-modal-opening']
+    .map(id => document.getElementById(id).value.trim())
+    .filter(Boolean)
+    .map(t => t + '\n\n')
+    .join('');
+}
+
 function buildEmailPreview(customerName, message) {
   // お問い合わせへの返信(タイ人のお客様向け): タイ語の挨拶と署名
   if (emailModalMode === 'inquiry' && emailModalLang === 'th') {
     const msgTh = message || '(พิมพ์ข้อความที่นี่ / message goes here)';
-    const greetName = customerName ? `คุณ${customerName}` : 'ท่านลูกค้า';
-    return `เรียน ${greetName}\n\nขอบคุณที่ติดต่อสอบถามมายัง Saitofoods Co.,Ltd.\n\n${msgTh}\n\n\nSaitofoods Co.,Ltd.\n23/7 Soi Naphasub Yeak 2 Soi Sukhumvit 36\nKlongton Klontoey Bangkok 10110\norders@saitofoods.com\n02-258-9878,06-5618-9906`;
+    return `${inquiryHeadText()}${msgTh}\n\n\nSaitofoods Co.,Ltd.\n23/7 Soi Naphasub Yeak 2 Soi Sukhumvit 36\nKlongton Klontoey Bangkok 10110\norders@saitofoods.com\n02-258-9878,06-5618-9906`;
   }
   const msg = message || '(メッセージをここに入力 / message goes here)';
   const translateNote = emailWasTranslated
     ? '\n\n※このメールの一部は機械翻訳を使用しております。表現に至らない点がございましたら何卒ご容赦ください。'
     : '';
-  const greeting = (emailModalMode === 'inquiry' && !customerName)
-    ? 'お客様'
-    : `${customerName}様`;
-  const opening = emailModalMode === 'inquiry'
-    ? 'この度はお問い合わせいただき、誠にありがとうございます。'
-    : '毎度当店をご利用いただきまして誠にありがとうございます。';
-  return `${greeting}\n\n${opening}\n\n${msg}${buildSlipLinkBlock()}${translateNote}\n\n\nサイトウフーズ株式会社\n23/7 Soi Naphasub Yeak 2 Soi Sukhumvit 36\nKlongton Klontoey Bangkok 10110\norders@saitofoods.com\n02-258-9878,06-5618-9906`;
+  const head = emailModalMode === 'inquiry'
+    ? inquiryHeadText()
+    : `${customerName}様\n\n毎度当店をご利用いただきまして誠にありがとうございます。\n\n`;
+  return `${head}${msg}${buildSlipLinkBlock()}${translateNote}\n\n\nサイトウフーズ株式会社\n23/7 Soi Naphasub Yeak 2 Soi Sukhumvit 36\nKlongton Klontoey Bangkok 10110\norders@saitofoods.com\n02-258-9878,06-5618-9906`;
 }
 
 // モーダルの表示を「注文のお客様へ(order)」「お問い合わせへの返信(inquiry)」で切り替える
@@ -4410,6 +4458,7 @@ function setEmailModalMode(mode) {
     : subEl.dataset.orig;
   document.getElementById('email-modal-lang-field').style.display = inquiry ? '' : 'none';
   document.getElementById('email-modal-slip-field').style.display = inquiry ? 'none' : '';
+  document.getElementById('email-modal-opening-field').style.display = inquiry ? '' : 'none';
   if (!inquiry) {
     emailModalLang = 'ja';
     document.getElementById('email-translate-row').style.display = 'flex';
@@ -4429,6 +4478,7 @@ function onEmailLangChange() {
     document.getElementById('email-translate-status').textContent = '';
     document.getElementById('email-translate-undo').style.display = 'none';
   }
+  showInquiryOpening(emailModalLang);
   refreshEmailPreview();
 }
 
@@ -4478,6 +4528,8 @@ function openInquiryReplyModal(itemId) {
   document.getElementById('email-modal-send-btn').disabled = false;
   document.getElementById('email-modal-send-btn').textContent = 'Send / ส่ง';
   document.getElementById('email-modal-lang').value = 'ja'; // 標準は日本語(2026-12-04)。タイ人のお客様への返信はタイ語に切り替える
+  inquiryOpeningDrafts = {};      // 開くたびに定型文へ戻す
+  inquiryOpeningShownLang = null;
   onEmailLangChange(); // 選んだ言語に合わせて表示を整え、プレビューも更新する
   document.getElementById('email-modal').classList.add('open');
   document.getElementById('email-modal-message').oninput = refreshEmailPreview;
