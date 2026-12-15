@@ -44,6 +44,32 @@
       <g:product_type>Original Products</g:product_type>
     </item>
     <item>
+      <g:id>1002</g:id>
+      <title>Tanba Black Beans 250g (Chilled)</title>
+      <description>プリっとした大きめの黒豆に程よい甘さ。 癖になります。箸休めに。 250g</description>
+      <link>https://saitofoods.com/en/products/1002.html</link>
+      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784882957358_slot1.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>142.00 THB</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Saito Foods</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>New Year Menu</g:product_type>
+    </item>
+    <item>
+      <g:id>1031</g:id>
+      <title>Ajikan Frozen Atsuyaki Tamago (Sweet Omelet) 500g</title>
+      <description>日本からの輸入品。 冷凍の厚焼き玉子です。 1製品あたりの卵は約6個 カロリーは 185kgcal/100g</description>
+      <link>https://saitofoods.com/en/products/1031.html</link>
+      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785483897497_slot1.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>128.00 THB</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Saito Foods</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Imported from Japan</g:product_type>
+    </item>
+    <item>
       <g:id>302</g:id>
       <title>Rice Bran 1kg</title>
       <description>毎日の精米作業で出てくる生ぬかを販売開始。 新鮮なぬかをお届けいたします。 今話題の健康食品のぬか付けをご自宅で作りませんか? 1kg入</description>
@@ -1055,7 +1081,7 @@
       <description>webサイトはコチラ! 酸味・塩味をバランスよく整えた、風味豊かなコクのある卵黄型のマヨネーズです。卵黄の風味がふわっと香り、コクのあるまろやかな味わいです。</description>
       <link>https://saitofoods.com/en/products/567.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784888831152_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>125.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1485,7 +1511,7 @@
       <description>白身魚のすり身とお豆腐を混ぜ合わせたフワフワな食感の魚河岸揚げです。 35g*4個入り</description>
       <link>https://saitofoods.com/en/products/1328.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/01081714_695f837e3e020.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>64.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1563,7 +1589,7 @@
       <description>こしが強く、なめらかな美味しい蕎麦です。ゆで時間4分。</description>
       <link>https://saitofoods.com/en/products/817.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785486236591_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>70.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1719,7 +1745,7 @@
       <description>水洗いでそのまま使える白しらたき400gです。 すき焼きですかね。。。?</description>
       <link>https://saitofoods.com/en/products/1189.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784882738800_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>55.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1764,19 +1790,6 @@
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>Good selling</g:product_type>
-    </item>
-    <item>
-      <g:id>1031</g:id>
-      <title>Ajikan Frozen Atsuyaki Tamago (Sweet Omelet) 500g</title>
-      <description>日本からの輸入品。 冷凍の厚焼き玉子です。 1製品あたりの卵は約6個 カロリーは 185kgcal/100g</description>
-      <link>https://saitofoods.com/en/products/1031.html</link>
-      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785483897497_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>128.00 THB</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>Saito Foods</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>Imported from Japan</g:product_type>
     </item>
     <item>
       <g:id>1319</g:id>
@@ -1956,7 +1969,7 @@
       <description>This product comes fully cooked. You can heat it to your preferred temperature either by placing the bag in hot water or by transferring the contents to a dish and microwaving.</description>
       <link>https://saitofoods.com/en/products/1361.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/06051804_6a22ad5450f58.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>120.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2661,19 +2674,6 @@
       <g:product_type>Pickles</g:product_type>
     </item>
     <item>
-      <g:id>1002</g:id>
-      <title>Tanba Black Beans 250g (Chilled)</title>
-      <description>プリっとした大きめの黒豆に程よい甘さ。 癖になります。箸休めに。 250g</description>
-      <link>https://saitofoods.com/en/products/1002.html</link>
-      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784882957358_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>142.00 THB</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>Saito Foods</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>New Year Menu</g:product_type>
-    </item>
-    <item>
       <g:id>1000</g:id>
       <title>Domotoya Shiso Konbu 120g (Chilled)</title>
       <description>暑いご飯に乗せて、おにぎりの具に、サラダに、冷ややっこに。 色々と使える紫蘇昆布。懐かしい味。 120g</description>
@@ -2914,7 +2914,7 @@
       <description>タイらしい4種のドライフルーツ(マンゴー/ココナツ/パイナップル/パパイヤ)と4種のナッツが織りなすハーモニー! ドライフルーツのやさしい甘みとナッツの香ばしさ&amp;塩気が絶妙にマッチしポリポリが止まりませーん!一時帰国のたびに日本からのリクエストが止まらない我が家の定番タイ土産です! ※乾燥剤を封入しています。開封後お捨ていただきお子様やペットの誤飲にご注意下さい※ 賞味期限 30/Aug/2026 パッキングサイズ 縦20cm横12cm **画像クリックでクローズアップ!** 原材料:ピーナッツ、グリーンピース、ソラマメ、カシューナッツ、マンゴー、ココナツ果肉、パイナップル、パパイヤ、砂糖、塩</description>
       <link>https://saitofoods.com/en/products/1257.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/07151736_68762f10aa323.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>85.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2942,6 +2942,19 @@
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/05211701_6a0ed801e45c3.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:price>68.00 THB</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Saito Foods</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>sweets</g:product_type>
+    </item>
+    <item>
+      <g:id>1363</g:id>
+      <title>Hokkaido Mochi Matcha Pudding 75g</title>
+      <description>病みつきになる食感! 北海道産の生乳と本わらび粉、宇治抹茶を使用した、まるでお餅のようにもっ ちりとした食感が特徴です。75g 卵はミルク、メロン、抹茶どのもちもちプリンにも含まれておりません。但し、牛乳、生クリームといった乳脂肪分は含まれています為、乳アレルギーという観点では対象となります。</description>
+      <link>https://saitofoods.com/en/products/1363.html</link>
+      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/06080934_6a262a2980aa2.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>66.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -3273,17 +3286,17 @@
       <g:product_type>local products</g:product_type>
     </item>
     <item>
-      <g:id>1400</g:id>
-      <title>Frozen Fried Burdock Root 250g</title>
-      <description>Delicious as always! Addictively tasty! Crispy fried burdock root. Simply thaw and enjoy.</description>
-      <link>https://saitofoods.com/en/products/1400.html</link>
-      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1797211481445_slot1.jpg</g:image_link>
+      <g:id>1135</g:id>
+      <title>Deco Craft Christmas Mini Cookies</title>
+      <description>デコクラフトさんの手作りクリスマスミニクッキーです! 5種類で5つのテイスト! 1.タイティー 2.ココナツシュガー 3.ココア 4.ビーツ 5.抹茶</description>
+      <link>https://saitofoods.com/en/products/1135.html</link>
+      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1796183525166_slot1.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>193.00 THB</g:price>
+      <g:price>50.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>Good selling</g:product_type>
+      <g:product_type>sweets</g:product_type>
     </item>
     <item>
       <g:id>1293</g:id>
@@ -3299,17 +3312,17 @@
       <g:product_type>Frozen Foods</g:product_type>
     </item>
     <item>
-      <g:id>1135</g:id>
-      <title>Deco Craft Christmas Mini Cookies</title>
-      <description>デコクラフトさんの手作りクリスマスミニクッキーです! 5種類で5つのテイスト! 1.タイティー 2.ココナツシュガー 3.ココア 4.ビーツ 5.抹茶</description>
-      <link>https://saitofoods.com/en/products/1135.html</link>
-      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1796183525166_slot1.jpg</g:image_link>
+      <g:id>1400</g:id>
+      <title>Frozen Fried Burdock Root 250g</title>
+      <description>Delicious as always! Addictively tasty! Crispy fried burdock root. Simply thaw and enjoy.</description>
+      <link>https://saitofoods.com/en/products/1400.html</link>
+      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1797211481445_slot1.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>50.00 THB</g:price>
+      <g:price>193.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>sweets</g:product_type>
+      <g:product_type>Good selling</g:product_type>
     </item>
   </channel>
 </rss>
