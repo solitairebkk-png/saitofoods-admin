@@ -57,19 +57,6 @@
       <g:product_type>お正月 おせち等</g:product_type>
     </item>
     <item>
-      <g:id>1031</g:id>
-      <title>あじかん 冷凍 厚焼き玉子 500g</title>
-      <description>日本からの輸入品。 冷凍の厚焼き玉子です。 1製品あたりの卵は約6個 カロリーは 185kgcal/100g</description>
-      <link>https://saitofoods.com/products/1031.html</link>
-      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785483897497_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>128.00 THB</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>Saito Foods</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>日本からの輸入品</g:product_type>
-    </item>
-    <item>
       <g:id>302</g:id>
       <title>生ぬか 1kg</title>
       <description>毎日の精米作業で出てくる生ぬかを販売開始。 新鮮なぬかをお届けいたします。 今話題の健康食品のぬか付けをご自宅で作りませんか? 1kg入</description>
@@ -82,6 +69,19 @@
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>お米、農産品</g:product_type>
+    </item>
+    <item>
+      <g:id>1031</g:id>
+      <title>あじかん 冷凍 厚焼き玉子 500g</title>
+      <description>日本からの輸入品。 冷凍の厚焼き玉子です。 1製品あたりの卵は約6個 カロリーは 185kgcal/100g</description>
+      <link>https://saitofoods.com/products/1031.html</link>
+      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785483897497_slot1.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>128.00 THB</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Saito Foods</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>日本からの輸入品</g:product_type>
     </item>
     <item>
       <g:id>744</g:id>
@@ -1498,7 +1498,7 @@
       <description>山芋と魚肉で作った紀文のはんぺんです。 チーズを乗せて焼いてお酒のお供に、鍋等に。 60g 1枚入り。冷凍です。</description>
       <link>https://saitofoods.com/products/275.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785483742743_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>37.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1811,7 +1811,7 @@
       <link>https://saitofoods.com/products/1168.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784883251033_slot2.jpg</g:image_link>
       <g:additional_image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/07161049_6695ede653495.jpg</g:additional_image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>58.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1825,7 +1825,7 @@
       <link>https://saitofoods.com/products/1169.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784883203421_slot2.jpg</g:image_link>
       <g:additional_image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/07161052_6695ee853ad13.jpg</g:additional_image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>58.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1879,19 +1879,6 @@
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785488144670_slot1.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
       <g:price>120.00 THB</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>Saito Foods</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>無添加の商品</g:product_type>
-    </item>
-    <item>
-      <g:id>957</g:id>
-      <title>冷凍　筑前煮 200g</title>
-      <description>サイトウフーズオリジナル商品の冷凍筑前煮です。</description>
-      <link>https://saitofoods.com/products/957.html</link>
-      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785555942655_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>78.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -3286,6 +3273,19 @@
       <g:product_type>日本へのお土産に!</g:product_type>
     </item>
     <item>
+      <g:id>1400</g:id>
+      <title>冷凍 ゴボウからあげ 250g</title>
+      <description>やっぱり美味しい！止まらない！ ごぼうの唐揚げです。 解凍してお召し上がりください。</description>
+      <link>https://saitofoods.com/products/1400.html</link>
+      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1797211481445_slot1.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>193.00 THB</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Saito Foods</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>売れ筋商品</g:product_type>
+    </item>
+    <item>
       <g:id>1135</g:id>
       <title>Deco クラフト クリスマス　ミニクッキー</title>
       <description>デコクラフトさんの手作りクリスマスミニクッキーです! 5種類で5つのテイスト! 1.タイティー 2.ココナツシュガー 3.ココア 4.ビーツ 5.抹茶</description>
@@ -3310,19 +3310,6 @@
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>冷凍食品</g:product_type>
-    </item>
-    <item>
-      <g:id>1400</g:id>
-      <title>冷凍 ゴボウからあげ 250g</title>
-      <description>やっぱり美味しい！止まらない！ ごぼうの唐揚げです。 解凍してお召し上がりください。</description>
-      <link>https://saitofoods.com/products/1400.html</link>
-      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1797211481445_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>193.00 THB</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>Saito Foods</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>売れ筋商品</g:product_type>
     </item>
   </channel>
 </rss>
