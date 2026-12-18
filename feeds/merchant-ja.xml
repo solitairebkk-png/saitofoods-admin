@@ -237,7 +237,7 @@
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>サイトウフーズオリジナル商品</g:product_type>
+      <g:product_type>新製品!</g:product_type>
     </item>
     <item>
       <g:id>1352</g:id>
@@ -442,7 +442,7 @@
       <description>豚肉を使用した冷凍のメンチカツです。冷凍のままきつね色になるまで揚げてお召し上がりください。</description>
       <link>https://saitofoods.com/products/1318.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/11071140_690d784f6f05f.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>106.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -631,7 +631,7 @@
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>冷凍食品</g:product_type>
+      <g:product_type>新製品!</g:product_type>
     </item>
     <item>
       <g:id>1392</g:id>
@@ -683,7 +683,7 @@
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>セール中!!</g:product_type>
+      <g:product_type>新製品!</g:product_type>
     </item>
     <item>
       <g:id>1266</g:id>
@@ -756,7 +756,7 @@
       <description>日本人好みの銀鮭切り身を西京味噌漬けにしてみました。 解凍後に、オーブントースターで約15分焼いてください。 1枚約110gです。 適度な脂乗りと本物の鮭の味をお楽しみください。 銀鮭 チリ産 骨取り加工 タイ 味噌漬け込み サイトウフーズ 鮭・酒・味噌・砂糖・重曹 *合成保存料・着色料は不使用*</description>
       <link>https://saitofoods.com/products/872.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785488885432_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>112.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1055,7 +1055,7 @@
       <description>合鴨肉の切り落としブロックの燻製です。 おそばに乗せたり、サラダに入れたり非常に美味です。 食べだしたら止まらないおいしさ。200g</description>
       <link>https://saitofoods.com/products/1020.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785485725727_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>98.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1081,7 +1081,7 @@
       <description>webサイトはコチラ! 酸味・塩味をバランスよく整えた、風味豊かなコクのある卵黄型のマヨネーズです。卵黄の風味がふわっと香り、コクのあるまろやかな味わいです。</description>
       <link>https://saitofoods.com/products/567.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784888831152_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>125.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1120,7 +1120,7 @@
       <description>めんつゆと、白だしの良い所どりの、だしのうま味・甘みのきいたこれまでにない洋食にも合う濃縮つゆ。料理の色が上品に仕上がるため、うどんつゆはもちろん、照焼き、野菜の焼き浸し、煮物、炊き込みご飯、パスタ、丼物にもお使いいただけ、料理初心者から上級者までこれ一本でぱぱっとおいしいメニューができる、万能つゆです。</description>
       <link>https://saitofoods.com/products/1314.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785485110765_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>195.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1498,7 +1498,7 @@
       <description>山芋と魚肉で作った紀文のはんぺんです。 チーズを乗せて焼いてお酒のお供に、鍋等に。 60g 1枚入り。冷凍です。</description>
       <link>https://saitofoods.com/products/275.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785483742743_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>37.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1511,7 +1511,7 @@
       <description>白身魚のすり身とお豆腐を混ぜ合わせたフワフワな食感の魚河岸揚げです。 35g*4個入り</description>
       <link>https://saitofoods.com/products/1328.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/01081714_695f837e3e020.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>64.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1628,7 +1628,7 @@
       <description>まるちゃんの冷凍焼きそば麺、生めんタイプです。 粉末ソースもついてます。 スパゲティソースをかけても美味しくお召し上がりいただけます。 160g*3玉入り 解凍後の賞味期限はチルド5度の温度帯で3週間(解凍後)です。</description>
       <link>https://saitofoods.com/products/513.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784889610185_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>113.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1698,7 +1698,7 @@
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>セール中!!</g:product_type>
+      <g:product_type>新製品!</g:product_type>
     </item>
     <item>
       <g:id>1026</g:id>
@@ -1745,7 +1745,7 @@
       <description>水洗いでそのまま使える白しらたき400gです。 すき焼きですかね。。。?</description>
       <link>https://saitofoods.com/products/1189.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784882738800_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>55.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1811,7 +1811,7 @@
       <link>https://saitofoods.com/products/1168.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784883251033_slot2.jpg</g:image_link>
       <g:additional_image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/07161049_6695ede653495.jpg</g:additional_image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>58.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1825,7 +1825,7 @@
       <link>https://saitofoods.com/products/1169.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784883203421_slot2.jpg</g:image_link>
       <g:additional_image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/07161052_6695ee853ad13.jpg</g:additional_image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>58.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2171,7 +2171,7 @@
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>冷凍魚</g:product_type>
+      <g:product_type>新製品!</g:product_type>
     </item>
     <item>
       <g:id>682</g:id>
@@ -2192,7 +2192,7 @@
       <description>薄塩の冷凍干しシシャモです。丁度良いサイズ。</description>
       <link>https://saitofoods.com/products/987.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785489607291_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>289.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2601,7 +2601,7 @@
       <description>レンジで簡単に出来上がるお手軽パスタです。</description>
       <link>https://saitofoods.com/products/1321.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/11111435_6912e756b84fa.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>89.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2614,7 +2614,7 @@
       <description>電子レンジでチンするだけで、絶妙なアルデンテで仕上がる冷凍パスタです。小腹がすいた時に、手抜きしたい時に!1人前。 ***画像クリックで出来上がりの写真が表示されます。</description>
       <link>https://saitofoods.com/products/1309.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/10091500_68e76ba7eba00.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>89.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2896,32 +2896,6 @@
       <g:product_type>メー・カノム /🇹🇭の美味</g:product_type>
     </item>
     <item>
-      <g:id>1257</g:id>
-      <title>4 Mixフルーツ&amp;ナッツ 140g Pink Bag</title>
-      <description>タイらしい4種のドライフルーツ(マンゴー/ココナツ/パイナップル/パパイヤ)と4種のナッツが織りなすハーモニー! ドライフルーツのやさしい甘みとナッツの香ばしさ&amp;塩気が絶妙にマッチしポリポリが止まりませーん!一時帰国のたびに日本からのリクエストが止まらない我が家の定番タイ土産です! ※乾燥剤を封入しています。開封後お捨ていただきお子様やペットの誤飲にご注意下さい※ 賞味期限 30/Aug/2026 パッキングサイズ 縦20cm横12cm **画像クリックでクローズアップ!** 原材料:ピーナッツ、グリーンピース、ソラマメ、カシューナッツ、マンゴー、ココナツ果肉、パイナップル、パパイヤ、砂糖、塩</description>
-      <link>https://saitofoods.com/products/1257.html</link>
-      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/07151736_68762f10aa323.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
-      <g:price>85.00 THB</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>Saito Foods</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>日本へのお土産に!</g:product_type>
-    </item>
-    <item>
-      <g:id>1256</g:id>
-      <title>4 Mixフルーツ&amp;ナッツ 65g Green bag</title>
-      <description>タイらしい4種のドライフルーツ(マンゴー/ココナツ/パイナップル/パパイヤ)と4種のナッツが織りなすハーモニー! ドライフルーツのやさしい甘みとナッツの香ばしさ&amp;塩気が絶妙にマッチしポリポリが止まりませーん!一時帰国のたびに日本からのリクエストが止まらない我が家の定番タイ土産です! ※乾燥剤を封入しています。開封後お捨ていただきお子様やペットの誤飲にご注意下さい※ パッキングサイズ 縦15cm横10cm 賞味期限 30/Aug/2026 **画像クリックでクローズアップ!** 原材料:ピーナッツ、グリーンピース、ソラマメ、カシューナッツ、マンゴー、ココナツ果肉、パイナップル、パパイヤ、砂糖、塩</description>
-      <link>https://saitofoods.com/products/1256.html</link>
-      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/07151736_68762f349bc6f.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
-      <g:price>45.00 THB</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>Saito Foods</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>日本へのお土産に!</g:product_type>
-    </item>
-    <item>
       <g:id>1360</g:id>
       <title>北海道もちもち[[メロン]]プリン 75g</title>
       <description>ふるふるトロトロなやみつき食感がたまりません! 北海道産の生乳と本わらび粉、北海道メロンピューレを使用したメロンが芳る大人も子供も大好きな幸せテイストです。75g 卵はミルク、メロン、抹茶どのもちもちプリンにも含まれておりません。但し、牛乳、生クリームといった乳脂肪分は含まれています為、乳アレルギーという観点では対象となります。</description>
@@ -3101,7 +3075,7 @@
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>飲料</g:product_type>
+      <g:product_type>売れ筋商品</g:product_type>
     </item>
     <item>
       <g:id>1248</g:id>
@@ -3273,19 +3247,6 @@
       <g:product_type>日本へのお土産に!</g:product_type>
     </item>
     <item>
-      <g:id>1400</g:id>
-      <title>冷凍 ゴボウからあげ 250g</title>
-      <description>やっぱり美味しい！止まらない！ ごぼうの唐揚げです。 解凍してお召し上がりください。</description>
-      <link>https://saitofoods.com/products/1400.html</link>
-      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1797211481445_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>193.00 THB</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>Saito Foods</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>売れ筋商品</g:product_type>
-    </item>
-    <item>
       <g:id>1135</g:id>
       <title>Deco クラフト クリスマス　ミニクッキー</title>
       <description>デコクラフトさんの手作りクリスマスミニクッキーです! 5種類で5つのテイスト! 1.タイティー 2.ココナツシュガー 3.ココア 4.ビーツ 5.抹茶</description>
@@ -3297,6 +3258,19 @@
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>スイーツ</g:product_type>
+    </item>
+    <item>
+      <g:id>1400</g:id>
+      <title>冷凍 ゴボウからあげ 250g</title>
+      <description>やっぱり美味しい！止まらない！ ごぼうの唐揚げです。 解凍してお召し上がりください。</description>
+      <link>https://saitofoods.com/products/1400.html</link>
+      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1797211481445_slot1.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>193.00 THB</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Saito Foods</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>売れ筋商品</g:product_type>
     </item>
     <item>
       <g:id>1293</g:id>
