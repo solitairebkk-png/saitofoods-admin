@@ -57,6 +57,19 @@
       <g:product_type>New Year Menu</g:product_type>
     </item>
     <item>
+      <g:id>1031</g:id>
+      <title>Ajikan Frozen Atsuyaki Tamago (Sweet Omelet) 500g</title>
+      <description>日本からの輸入品。 冷凍の厚焼き玉子です。 1製品あたりの卵は約6個 カロリーは 185kgcal/100g</description>
+      <link>https://saitofoods.com/en/products/1031.html</link>
+      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785483897497_slot1.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>128.00 THB</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Saito Foods</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Imported from Japan</g:product_type>
+    </item>
+    <item>
       <g:id>302</g:id>
       <title>Rice Bran 1kg</title>
       <description>毎日の精米作業で出てくる生ぬかを販売開始。 新鮮なぬかをお届けいたします。 今話題の健康食品のぬか付けをご自宅で作りませんか? 1kg入</description>
@@ -69,19 +82,6 @@
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>Rice,Agricultual Products</g:product_type>
-    </item>
-    <item>
-      <g:id>1031</g:id>
-      <title>Ajikan Frozen Atsuyaki Tamago (Sweet Omelet) 500g</title>
-      <description>日本からの輸入品。 冷凍の厚焼き玉子です。 1製品あたりの卵は約6個 カロリーは 185kgcal/100g</description>
-      <link>https://saitofoods.com/en/products/1031.html</link>
-      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785483897497_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>128.00 THB</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>Saito Foods</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>Imported from Japan</g:product_type>
     </item>
     <item>
       <g:id>744</g:id>
@@ -756,7 +756,7 @@
       <description>日本人好みの銀鮭切り身を西京味噌漬けにしてみました。 解凍後に、オーブントースターで約15分焼いてください。 1枚約110gです。 適度な脂乗りと本物の鮭の味をお楽しみください。 銀鮭 チリ産 骨取り加工 タイ 味噌漬け込み サイトウフーズ 鮭・酒・味噌・砂糖・重曹 *合成保存料・着色料は不使用*</description>
       <link>https://saitofoods.com/en/products/872.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785488885432_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>112.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1441,6 +1441,19 @@
       <g:product_type>Imported from Japan</g:product_type>
     </item>
     <item>
+      <g:id>1358</g:id>
+      <title>Organic Small Bean Natto 3-Pack</title>
+      <description>使用大豆:アメリカ産 有機小粒大豆、契約栽培大豆を100%使用。 有機栽培大豆とは… ①畑は、2年以上有機肥料で土作りをします ②農薬や化学肥料に頼らないことを基本としています ③遺伝子組換え技術を使用しません 大豆の栽培から納豆の製造まで有機認証を受けた納豆です。 有機しょうゆ使用たれとからし付。 40g * 3パック</description>
+      <link>https://saitofoods.com/en/products/1358.html</link>
+      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/05201401_6a0d5c592fe48.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>60.00 THB</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Saito Foods</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Imported from Japan</g:product_type>
+    </item>
+    <item>
       <g:id>309</g:id>
       <title>Kibun Yasai Tsumire (Vegetable Fish Balls)</title>
       <description>白身の魚のすり身に野菜を入れたつみれです。 約七個入り135g。 保存料不使用。</description>
@@ -1459,7 +1472,7 @@
       <description>いわゆる野菜が入ったさつま揚げです。 40gが3枚入りです。</description>
       <link>https://saitofoods.com/en/products/760.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785489777572_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>45.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1956,7 +1969,7 @@
       <description>This product comes fully cooked. You can heat it to your preferred temperature either by placing the bag in hot water or by transferring the contents to a dish and microwaving.</description>
       <link>https://saitofoods.com/en/products/1361.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/06051804_6a22ad5450f58.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>120.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2192,7 +2205,7 @@
       <description>Lightly salted, frozen dried shishamo smelt. A just-right size.</description>
       <link>https://saitofoods.com/en/products/987.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785489607291_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>289.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2429,7 +2442,7 @@
       <description>Yellowtail from Kagoshima Prefecture cut into approximately 110g portions. How about teriyaki? Promotional price 100 baht/100g. This product is sold by weight. Please note that the total amount at delivery may differ from the amount shown in the automated email confirmation.</description>
       <link>https://saitofoods.com/en/products/1177.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785486402902_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>120.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2601,7 +2614,7 @@
       <description>An easy pasta dish ready in the microwave.</description>
       <link>https://saitofoods.com/en/products/1321.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/11111435_6912e756b84fa.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>89.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2614,7 +2627,7 @@
       <description>電子レンジでチンするだけで、絶妙なアルデンテで仕上がる冷凍パスタです。小腹がすいた時に、手抜きしたい時に!1人前。 ***画像クリックで出来上がりの写真が表示されます。</description>
       <link>https://saitofoods.com/en/products/1309.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/10091500_68e76ba7eba00.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>89.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2763,19 +2776,6 @@
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>Non Preservative Products</g:product_type>
-    </item>
-    <item>
-      <g:id>1327</g:id>
-      <title>Frozen Daigaku Imo Candied Sweet Potato 200g (Beni Haruka)</title>
-      <description>自然解凍で飛び切り美味しい冷凍大学芋が出来上がりました! 茨城県産の紅ハルカを使用して、外側カリッ、中は甘くて柔らかい大学芋です。 200g入り。</description>
-      <link>https://saitofoods.com/en/products/1327.html</link>
-      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/12190942_6944bb9c6be80.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
-      <g:price>128.00 THB</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>Saito Foods</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>sweets</g:product_type>
     </item>
     <item>
       <g:id>770</g:id>
@@ -2953,7 +2953,7 @@
       <description>Handmade granola by Deco Craft. Made with low-GI coconut sugar, a good choice for those watching their blood sugar.</description>
       <link>https://saitofoods.com/en/products/924.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785556145501_slot1.jpeg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>320.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -3096,7 +3096,7 @@
       <description>Single-origin coffee grown around Doi Inthanon, Thailand's highest peak, where temperatures swing widely. Comes in easy-to-use bags.</description>
       <link>https://saitofoods.com/en/products/1307.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/10090913_68e71a5931fa2.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>50.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -3247,17 +3247,17 @@
       <g:product_type>local products</g:product_type>
     </item>
     <item>
-      <g:id>1135</g:id>
-      <title>Deco Craft Christmas Mini Cookies</title>
-      <description>デコクラフトさんの手作りクリスマスミニクッキーです! 5種類で5つのテイスト! 1.タイティー 2.ココナツシュガー 3.ココア 4.ビーツ 5.抹茶</description>
-      <link>https://saitofoods.com/en/products/1135.html</link>
-      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1796183525166_slot1.jpg</g:image_link>
+      <g:id>1374</g:id>
+      <title>Limited SALE 50B to 35B! Chiku Chiku Ton Ton Coffee Bag / (SALE 50</title>
+      <description>【数量限定 SALE! 50→35バーツ!】 この美味しさと手軽さを、賞味期限間近につきセール価格にて! ロースト:22/2/2026 賞味期限:21/8/2026 ティーバッグのようにお湯を注ぐだけでとっても手軽! ぜひお試しください。 チェンマイ発!カレン族の手仕事アイテムが人気の「ちくちくトントン」さんの無農薬プレミアムコーヒーバッグです! 個包装でちょっとしたお土産にも最適です!</description>
+      <link>https://saitofoods.com/en/products/1374.html</link>
+      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/10090913_68e71a5931fa2.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>50.00 THB</g:price>
+      <g:price>35.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>sweets</g:product_type>
+      <g:product_type>Mae Kanom</g:product_type>
     </item>
     <item>
       <g:id>1400</g:id>
@@ -3284,6 +3284,19 @@
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>Frozen Foods</g:product_type>
+    </item>
+    <item>
+      <g:id>1135</g:id>
+      <title>Deco Craft Christmas Mini Cookies</title>
+      <description>デコクラフトさんの手作りクリスマスミニクッキーです! 5種類で5つのテイスト! 1.タイティー 2.ココナツシュガー 3.ココア 4.ビーツ 5.抹茶</description>
+      <link>https://saitofoods.com/en/products/1135.html</link>
+      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1796183525166_slot1.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>50.00 THB</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Saito Foods</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>sweets</g:product_type>
     </item>
   </channel>
 </rss>
