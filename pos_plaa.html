@@ -433,10 +433,15 @@ async function loadData() {
       try {
         var since = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);
         var r = await sb.from("plaa_tapian_sales").select("product_id,quantity").not("product_id", "is", null).gte("sale_date", since).range(0, 9999);
-        if (r.error) return { error: r.error, data: [] };
         var cnt = {};
+        if (r.error) r = { data: [] };
         (r.data || []).forEach(function(x) { cnt[x.product_id] = (cnt[x.product_id] || 0) + Number(x.quantity || 0); });
         salesQty = cnt;
+        try {
+          var sr = await sb.rpc("plaa_pos_saito_sales", { p_days: 90 });
+          saitoQty = {};
+          (sr.data || []).forEach(function(x) { saitoQty[x.product_id] = [Number(x.qty_recent || 0), Number(x.qty_all || 0)]; });
+        } catch (e2) {}
         return { data: [] };
       } catch (e) {
         return { error: e, data: [] };
@@ -507,9 +512,11 @@ function renderCats() {
   add("all", "\u0E41\u0E21\u0E48\u0E02\u0E19\u0E21", "Mae Kanom", "alt");
 }
 var salesQty = {};
+var saitoQty = {};
 function plpSort(ids) {
   return ids.map(function(id, i) { return { id: id, i: i }; }).sort(function(a, b) {
-    return (salesQty[b.id] || 0) - (salesQty[a.id] || 0) || a.i - b.i;
+    var sa = saitoQty[a.id] || [0, 0], sb2 = saitoQty[b.id] || [0, 0];
+    return (salesQty[b.id] || 0) - (salesQty[a.id] || 0) || sb2[0] - sa[0] || sb2[1] - sa[1] || a.i - b.i;
   }).map(function(x) { return x.id; });
 }
 function visibleIds() {
