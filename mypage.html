@@ -584,6 +584,35 @@
             <div class="loading" data-i18n="my.loading">読み込み中...</div>
           </div>
         </div>
+        <div class="card" id="withdraw-card">
+          <div class="card-title"><svg class="ttl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> <span data-i18n="my.withdrawTitle">退会 / Delete Account</span></div>
+          <div class="form-hint" style="margin-top:0;" data-i18n="my.withdrawIntro">会員登録を削除(退会)できます。退会すると、同じメールアドレスではログインできなくなります。</div>
+          <ul style="font-size:12px;line-height:1.8;color:var(--muted);margin:10px 0 12px 18px;padding:0;">
+            <li data-i18n="my.withdrawPoints">お持ちのポイントはすべて失効します。</li>
+            <li data-i18n="my.withdrawData">お名前・住所・電話番号・メールアドレスなどの個人情報は削除されます。お気に入りも削除されます。</li>
+            <li data-i18n="my.withdrawOrders">過去のご注文の記録は、経理上の必要から個人が特定できない形で当店に残ります。</li>
+            <li data-i18n="my.withdrawBlocked">配送前のご注文や、お支払いが済んでいないご注文がある間は退会できません。</li>
+            <li data-i18n="my.withdrawUndo">退会は取り消せません。再度ご利用の際は、新規登録をお願いします。</li>
+          </ul>
+          <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;font-weight:700;cursor:pointer;">
+            <input type="checkbox" id="withdraw-check" onchange="document.getElementById('withdraw-btn').disabled = !this.checked" style="margin-top:3px;width:18px;height:18px;flex:0 0 auto;">
+            <span data-i18n="my.withdrawCheck">上記を理解したうえで退会します</span>
+          </label>
+          <button class="submit-btn" id="withdraw-btn" onclick="withdrawAccount()" disabled style="margin-top:12px;background:#fff;color:#c0392b;border:2px solid #c0392b;box-shadow:none;" data-i18n="my.withdrawBtn">退会する / Delete my account</button>
+          <div class="profile-msg" id="withdraw-msg"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 退会完了モーダル(外側クリックでは閉じない。OKでトップへ) -->
+    <div id="withdraw-done-overlay" class="time-modal-overlay" style="z-index:100;">
+      <div class="time-modal-box" style="max-width:340px;text-align:center;">
+        <div style="font-size:40px;line-height:1;margin-bottom:10px;">✅</div>
+        <h3 data-i18n="my.withdrawDoneTitle">退会処理が完了しました</h3>
+        <div class="time-modal-note" style="font-size:13px;line-height:1.7;margin-bottom:16px;" data-i18n="my.withdrawDone">退会が完了しました。ご利用ありがとうございました。</div>
+        <div class="time-modal-actions">
+          <button class="time-modal-confirm" onclick="closeWithdrawDone()" data-i18n="my.withdrawDoneBtn">トップページへ / Back to top</button>
+        </div>
       </div>
     </div>
 
@@ -1607,6 +1636,34 @@ async function confirmScheduleChange() {
   }
 }
 
+function closeWithdrawDone() { location.href = 'index.html'; }
+async function withdrawAccount() {
+  const btn = document.getElementById('withdraw-btn');
+  const msg = document.getElementById('withdraw-msg');
+  const show = (t, isError) => { msg.textContent = t; msg.className = 'profile-msg ' + (isError ? 'error' : 'success'); };
+  if (!document.getElementById('withdraw-check').checked) return;
+  if (!confirm(i18nText('my.withdrawConfirm'))) return;
+  btn.disabled = true;
+  try {
+    const { error } = await supabaseClient.rpc('delete_own_account');
+    if (error) {
+      const m = error.message || '';
+      let key = 'my.withdrawFailed';
+      if (m.indexOf('OPEN_ORDER') >= 0) key = 'my.withdrawOpenOrder';
+      else if (m.indexOf('UNPAID_ORDER') >= 0) key = 'my.withdrawUnpaid';
+      else if (m.indexOf('STAFF_ACCOUNT') >= 0) key = 'my.withdrawStaff';
+      show(i18nText(key), true);
+      btn.disabled = false;
+      return;
+    }
+    try { await supabaseClient.auth.signOut({ scope: 'local' }); } catch (e) {}
+    try { localStorage.removeItem('saitofoods_cart'); } catch (e) {}
+    document.getElementById('withdraw-done-overlay').classList.add('open');
+  } catch (e) {
+    show(i18nText('my.withdrawFailed'), true);
+    btn.disabled = false;
+  }
+}
 async function cancelOrder(orderId, btnEl) {
   if (!confirm(i18nText('my.cancelConfirmMsg'))) return;
   if (btnEl) btnEl.disabled = true;

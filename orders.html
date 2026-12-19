@@ -737,6 +737,9 @@
     </div>
   </div>
   <div class="user-right" id="user-info" style="display:none;">
+    <button class="header-icon-btn" id="new-members-btn" style="display:none;" onclick="location.href='customer_control.html'" title="New members today / สมาชิกใหม่วันนี้">
+      🆕<span class="header-icon-badge" id="new-members-badge" style="background:#2e9e5b;">0</span>
+    </button>
     <button class="header-icon-btn" id="inbox-bell-btn" onclick="openSnsModal('inbox')" title="Messages &amp; Comments / ข้อความและคอมเมนต์">
       💬<span class="header-icon-badge" id="inbox-badge">0</span>
     </button>
@@ -1324,6 +1327,7 @@ function showMain() {
   loadShippingSettings();
   loadStaffList().then(() => loadOrders({ resetScroll: true }));
   loadInboxBadge();
+  loadNewMembersToday();
   checkReportsBadge();
   loadReceivablesBadge();
   updateScbStripVisibility();
@@ -1349,6 +1353,7 @@ function showMain() {
     lastAutoRefresh = now;
     loadOrders();
     loadInboxBadge();
+    loadNewMembersToday();
     checkReportsBadge();
     loadReceivablesBadge();
     loadScbSms(false);
@@ -1356,7 +1361,7 @@ function showMain() {
   });
 
   // 未読バッジ・レポート新着バッジは5分おきに自動更新(GAS側は30分おきチェックだが、他スタッフの操作も反映したいため)
-  setInterval(() => { loadInboxBadge(); checkReportsBadge(); loadReceivablesBadge(); }, 5 * 60 * 1000);
+  setInterval(() => { loadInboxBadge(); loadNewMembersToday(); checkReportsBadge(); loadReceivablesBadge(); }, 5 * 60 * 1000);
   // SCB deposit strip: refresh every 2 minutes while the page is visible
   setInterval(() => { if (document.visibilityState === 'visible') loadScbSms(false); }, 2 * 60 * 1000);
   // 出発後に未完了の配送の警告帯: 3分おきに更新(LINE等の通知は送らず、画面表示のみ)
@@ -4908,6 +4913,23 @@ function setInboxBadge(badgeId, count, error) {
   if (error || !count) { badge.style.display = 'none'; return; }
   badge.textContent = count > 99 ? '99+' : String(count);
   badge.style.display = 'flex';
+}
+
+// 今日(バンコク時間)に新規会員登録(ログイン用アカウント作成)があったお客様の数。0件のときは非表示(2026-12-19)
+async function loadNewMembersToday() {
+  const btn = document.getElementById('new-members-btn');
+  const badge = document.getElementById('new-members-badge');
+  if (!btn || !badge) return;
+  try {
+    const { data, error } = await supabaseClient.rpc('new_members_today');
+    const n = Number(data) || 0;
+    if (error || !n) { btn.style.display = 'none'; return; }
+    badge.textContent = n > 99 ? '99+' : String(n);
+    badge.style.display = 'flex';
+    btn.style.display = '';
+  } catch (e) {
+    btn.style.display = 'none';
+  }
 }
 
 async function loadInboxBadge() {
