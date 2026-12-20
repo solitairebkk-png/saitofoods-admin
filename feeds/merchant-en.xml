@@ -2244,7 +2244,7 @@
       <description>★★★この商品は量り売りです。★★★ 真ダラの切り落としです。 1パック大体250g-300g入っています。不定形です。 お鍋やフライなどに。 40baht/100g</description>
       <link>https://saitofoods.com/en/products/1086.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785486920200_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>100.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -3247,6 +3247,19 @@
       <g:product_type>local products</g:product_type>
     </item>
     <item>
+      <g:id>1292</g:id>
+      <title>Thai Silk Dental Floss</title>
+      <description>タイ産シルク繊維を、天然の蜜蝋でコーティング! 故シリキット王太后のご支援により創設された財団に由来する製品です。 歯間に入りやすく歯茎を傷めにくいソフトなフィット感。 私自身と息子も長年愛用しており、タイならではのお土産としてもおすすめです。 使用感/詳細 ・スルッと歯間におさまるやわらかなフィット感 ・ミント味なし!!!息子幼少時から仕上げ磨きに欠かせません ・天然由来の糸に食べかすが絡みやすい ・フロスによっては知覚過敏が生じる私の歯も無事です(全ての方に生じることがないとは限りません) ・裏面の日付は製造年月日です。使用期限の設定はございませんが、保管状態により品質が変化する場合があります。変色・異臭等が見られる場合は使用を中止してください ・天然蜜蝋:滅菌済 ・長さ:約30m</description>
+      <link>https://saitofoods.com/en/products/1292.html</link>
+      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784874847512_slot1.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>175.00 THB</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Saito Foods</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Mae Kanom</g:product_type>
+    </item>
+    <item>
       <g:id>1374</g:id>
       <title>Limited SALE 50B to 35B! Chiku Chiku Ton Ton Coffee Bag / (SALE 50</title>
       <description>【数量限定 SALE! 50→35バーツ!】 この美味しさと手軽さを、賞味期限間近につきセール価格にて! ロースト:22/2/2026 賞味期限:21/8/2026 ティーバッグのようにお湯を注ぐだけでとっても手軽! ぜひお試しください。 チェンマイ発!カレン族の手仕事アイテムが人気の「ちくちくトントン」さんの無農薬プレミアムコーヒーバッグです! 個包装でちょっとしたお土産にも最適です!</description>
@@ -3258,6 +3271,19 @@
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>Mae Kanom</g:product_type>
+    </item>
+    <item>
+      <g:id>1135</g:id>
+      <title>Deco Craft Christmas Mini Cookies</title>
+      <description>デコクラフトさんの手作りクリスマスミニクッキーです! 5種類で5つのテイスト! 1.タイティー 2.ココナツシュガー 3.ココア 4.ビーツ 5.抹茶</description>
+      <link>https://saitofoods.com/en/products/1135.html</link>
+      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1796183525166_slot1.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>50.00 THB</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Saito Foods</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>sweets</g:product_type>
     </item>
     <item>
       <g:id>1400</g:id>
@@ -3284,19 +3310,6 @@
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>Frozen Foods</g:product_type>
-    </item>
-    <item>
-      <g:id>1135</g:id>
-      <title>Deco Craft Christmas Mini Cookies</title>
-      <description>デコクラフトさんの手作りクリスマスミニクッキーです! 5種類で5つのテイスト! 1.タイティー 2.ココナツシュガー 3.ココア 4.ビーツ 5.抹茶</description>
-      <link>https://saitofoods.com/en/products/1135.html</link>
-      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1796183525166_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>50.00 THB</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>Saito Foods</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>sweets</g:product_type>
     </item>
   </channel>
 </rss>
