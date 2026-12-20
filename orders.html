@@ -485,6 +485,20 @@
     align-items: center; justify-content: center; padding: 20px;
   }
   #sns-modal.open { display: flex; }
+  #new-members-modal {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 996;
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  #new-members-modal.open { display: flex; }
+  #new-members-modal .sns-modal-box { max-width: 520px; }
+  .nm-item { padding: 10px 8px; border-bottom: 1px solid #f0efec; font-size: 13px; }
+  .nm-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 3px; }
+  .nm-name { font-weight: 700; font-size: 14px; }
+  .nm-time { color: var(--text-muted); font-size: 11px; white-space: nowrap; }
+  .nm-tag { display: inline-block; font-size: 10px; padding: 1px 7px; border-radius: 999px; margin-left: 6px; font-weight: 700; vertical-align: middle; }
+  .nm-tag.new { background: #e1efe3; color: #1f6b34; }
+  .nm-tag.returning { background: #fff1d6; color: #8a5a00; }
+  .nm-line { color: var(--text-muted); font-size: 12px; line-height: 1.6; word-break: break-all; }
   .sns-modal-box { background: var(--panel); border-radius: 8px; max-width: 560px; width: 100%; max-height: 80vh; display: flex; flex-direction: column; }
   .sns-modal-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
   .sns-modal-header h3 { margin: 0; font-size: 15px; color: var(--navy); }
@@ -737,7 +751,7 @@
     </div>
   </div>
   <div class="user-right" id="user-info" style="display:none;">
-    <button class="header-icon-btn" id="new-members-btn" style="display:none;" onclick="location.href='customer_control.html'" title="New members today / สมาชิกใหม่วันนี้">
+    <button class="header-icon-btn" id="new-members-btn" style="display:none;" onclick="openNewMembersModal()" title="New members today / สมาชิกใหม่วันนี้">
       🆕<span class="header-icon-badge" id="new-members-badge" style="background:#2e9e5b;">0</span>
     </button>
     <button class="header-icon-btn" id="inbox-bell-btn" onclick="openSnsModal('inbox')" title="Messages &amp; Comments / ข้อความและคอมเมนต์">
@@ -1098,6 +1112,18 @@
 </div>
 
 <!-- SNS受信通知(未読メッセージ・コメント) / FB自動投稿履歴 共通モーダル -->
+<!-- 今日の新規会員モーダル(🆕バッジを押すと開く) -->
+<div id="new-members-modal" onclick="if(event.target===this)closeNewMembersModal()">
+  <div class="sns-modal-box">
+    <div class="sns-modal-header">
+      <h3>🆕 New members today / สมาชิกใหม่วันนี้ <span id="new-members-modal-count" style="font-weight:400;color:var(--text-muted);"></span></h3>
+      <button onclick="closeNewMembersModal()">✕</button>
+    </div>
+    <div class="sns-modal-actions"><button onclick="location.href='customer_control.html'">👤 Open Customers / ไปหน้าลูกค้า</button></div>
+    <div class="sns-modal-list" id="new-members-modal-list"></div>
+  </div>
+</div>
+
 <div id="sns-modal">
   <div class="sns-modal-box">
     <div class="sns-modal-header">
@@ -4915,21 +4941,60 @@ function setInboxBadge(badgeId, count, error) {
   badge.style.display = 'flex';
 }
 
-// 今日(バンコク時間)に新規会員登録(ログイン用アカウント作成)があったお客様の数。0件のときは非表示(2026-12-19)
+// 今日(バンコク時間)に新規会員登録(ログイン用アカウント作成)があったお客様の一覧と件数。0件のときバッジは非表示(2026-12-20: 押すと誰かが分かるモーダルに変更)
+let newMembersToday = [];
 async function loadNewMembersToday() {
   const btn = document.getElementById('new-members-btn');
   const badge = document.getElementById('new-members-badge');
   if (!btn || !badge) return;
   try {
-    const { data, error } = await supabaseClient.rpc('new_members_today');
-    const n = Number(data) || 0;
-    if (error || !n) { btn.style.display = 'none'; return; }
-    badge.textContent = n > 99 ? '99+' : String(n);
-    badge.style.display = 'flex';
-    btn.style.display = '';
+    const { data, error } = await supabaseClient.rpc('new_members_today_list');
+    if (error) { btn.style.display = 'none'; return; }
+    newMembersToday = Array.isArray(data) ? data : [];
+    const n = newMembersToday.length;
+    if (!n) { btn.style.display = 'none'; }
+    else {
+      badge.textContent = n > 99 ? '99+' : String(n);
+      badge.style.display = 'flex';
+      btn.style.display = '';
+    }
+    if (document.getElementById('new-members-modal').classList.contains('open')) renderNewMembers();
   } catch (e) {
     btn.style.display = 'none';
   }
+}
+function renderNewMembers() {
+  const listEl = document.getElementById('new-members-modal-list');
+  document.getElementById('new-members-modal-count').textContent = newMembersToday.length ? '(' + newMembersToday.length + ')' : '';
+  if (!newMembersToday.length) {
+    listEl.innerHTML = '<div class="loading">No new members today / วันนี้ไม่มีสมาชิกใหม่</div>';
+    return;
+  }
+  listEl.innerHTML = newMembersToday.map(m => {
+    const name = ((m.family_name || '') + ' ' + (m.first_name || '')).trim() || '(no name / ไม่มีชื่อ)';
+    const time = m.registered_at
+      ? new Date(m.registered_at).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' })
+      : '';
+    const tag = m.is_returning
+      ? '<span class="nm-tag returning">Returning (old site) / สมาชิกเก่า</span>'
+      : '<span class="nm-tag new">New / ใหม่</span>';
+    const place = [m.area_name, m.condo_name].filter(Boolean).join(' / ');
+    const lines = [];
+    if (m.email) lines.push('✉️ ' + escapeHtml(m.email));
+    if (m.tel1) lines.push('📞 ' + escapeHtml(m.tel1));
+    if (place) lines.push('📍 ' + escapeHtml(place));
+    if (Number(m.order_count) > 0) lines.push('🧾 Orders: ' + Number(m.order_count));
+    return '<div class="nm-item"><div class="nm-top"><div><span class="nm-name">' + escapeHtml(name) + '</span>' + tag + '</div><span class="nm-time">' + escapeHtml(time) + '</span></div>' +
+      (lines.length ? '<div class="nm-line">' + lines.join('<br>') + '</div>' : '') + '</div>';
+  }).join('');
+}
+async function openNewMembersModal() {
+  document.getElementById('new-members-modal').classList.add('open');
+  renderNewMembers();
+  loadNewMembersToday(); // 開いた時点で最新に更新
+}
+function closeNewMembersModal() {
+  document.getElementById('new-members-modal').classList.remove('open');
 }
 
 async function loadInboxBadge() {
