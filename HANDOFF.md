@@ -5,7 +5,7 @@
 
 > **このファイルの使い方**
 > 新しく入る人(またはAI)が、最初にこれ1枚を読めば全体像がつかめることを目指しています。
-> 【要確認】と付いた項目は、記録だけでは現状を断定できないので、社長(Makoto)に確認してください。
+> 【要確認】【要実施】などの印は、記録だけでは現状を断定できない、または未完了の項目です。社長(Makoto)に確認してください。
 >
 > **このファイルに書かないもの(公開リポジトリのため)**
 > 合言葉(STAFF_TOKEN / SLIP_STAFF_TOKEN)、各種APIキー、パスワード、ドメインの移管コード、
@@ -70,7 +70,7 @@ orders.html / local_order.html はタイ人スタッフが使うため、日本�
 - products/ と en/products/: 商品ごとの静的ページ(SEO用)。feeds/ は Google Merchant Center 用の商品フィード(merchant-ja.xml / merchant-en.xml)。
 - sitemap.xml / robots.txt: 検索エンジン向け。robots.txt は公開状態(Allow)です。
 - scripts/, slip/, rice/ フォルダと rice.html: 補助スクリプト、スリップ関連、お米入力。
-- 一部のファイル(商品ページ、フィード、サイトマップなど)は、GitHub Actionsのボット(saitofoods-bot)が自動で更新しているようです。手で直さず、元になる仕組みを確認してください。【要確認】
+- **自動更新(GitHub Actions)**: `.github/workflows/build-product-pages.yml` が、毎朝6時(タイ時間)にSupabaseの公開中の商品から、商品ページ(`products/`、`en/products/`)、Google Merchant Center用フィード(`feeds/`)、`sitemap.xml` を作り直し、変更があるときだけsaitofoods-bot名義で自動コミットします。GitHubの「Actions」タブの「Run workflow」で手動実行もできます。これらのファイルは手で直さず、元になる商品データ(Supabase)か `scripts/build-product-pages.mjs` を直してください。
 
 ## 4. データベース(Supabase)の要点
 
