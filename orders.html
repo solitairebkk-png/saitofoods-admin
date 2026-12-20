@@ -3537,14 +3537,30 @@ function renderOrderRow(order, idx, showDate, countForDate, displayDate) {
   if (order.slip_image_url && !slipList.some(x => x.url === order.slip_image_url)) {
     slipList.unshift({ url: order.slip_image_url, amount: slipList.length ? null : order.slip_amount_detected });
   }
-  const slipThumbHtml = slipList.length
-    ? `<div class="slip-multi">` + slipList.map((x, i) => {
+  // 同じ金額のスリップを2回送ってくるお客様がいて、注文の縦幅が増えてしまうため、同じ金額(0より大きい)のスリップは最初の1枚だけ表示し、
+  // 隠した枚数はキャプションに「×2」と出す(2026-12-20)。金額が読み取れていないスリップは常にすべて表示。
+  const shownSlips = [];
+  const slipByAmount = {};
+  slipList.forEach(x => {
+    const a = Number(x.amount);
+    if (a > 0) {
+      const key = String(a);
+      if (slipByAmount[key]) { slipByAmount[key].count++; return; }
+      const e = { url: x.url, amount: x.amount, count: 1 };
+      slipByAmount[key] = e;
+      shownSlips.push(e);
+    } else {
+      shownSlips.push({ url: x.url, amount: x.amount, count: 1 });
+    }
+  });
+  const slipThumbHtml = shownSlips.length
+    ? `<div class="slip-multi">` + shownSlips.map((x, i) => {
         const img = isStorageSlip(x.url)
           // 非公開の保存先(walkin-slips)の画像: srcは後でhydrateStorageSlipが一時URLを入れる
           ? `<img class="slip-thumb slip-storage" alt="slip" data-slip-ref="${escapeHtml(x.url)}">`
           : `<img src="${driveImageUrl(x.url)}" class="slip-thumb" onclick="openSlipModal('${driveImageUrl(x.url, true)}')">`;
-        const cap = (slipList.length > 1 || Number(x.amount) > 0)
-          ? `<div class="slip-cap">${slipList.length > 1 ? '#' + (i + 1) + ' ' : ''}${Number(x.amount) > 0 ? '฿' + Number(x.amount) : ''}</div>` : '';
+        const cap = (shownSlips.length > 1 || Number(x.amount) > 0)
+          ? `<div class="slip-cap"${x.count > 1 ? ' title="Same slip sent ' + x.count + ' times / ส่งสลิปซ้ำ ' + x.count + ' ครั้ง"' : ''}>${shownSlips.length > 1 ? '#' + (i + 1) + ' ' : ''}${Number(x.amount) > 0 ? '฿' + Number(x.amount) : ''}${x.count > 1 ? ' ×' + x.count : ''}</div>` : '';
         return `<div>${img}${cap}</div>`;
       }).join('') + `</div>`
     : '<span style="color:var(--text-muted);font-size:11px;">-</span>';
