@@ -137,6 +137,34 @@ function bahtText(amount) {
   return (baht ? read(baht) + 'บาท' : '') + (satang ? read(satang) + 'สตางค์' : 'ถ้วน');
 }
 
+// Unsaved input is kept on this device, so it survives the app being closed or reloaded
+const DRAFT_KEY = 'expense-cert-draft';
+function saveDraft() {
+  const d = { editing, date:$('pay-date').value, seller:$('seller').value, info:$('seller-info').value,
+    method:$('method').value, note:$('note').value, lines:readLines() };
+  const typed = d.editing || d.seller || d.info || d.note || d.lines.some(l => l.name || l.qty || l.price || l.unit);
+  try {
+    if (typed) localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+    else localStorage.removeItem(DRAFT_KEY);
+  } catch (e) {}
+}
+function readDraft() {
+  try { return JSON.parse(localStorage.getItem(DRAFT_KEY)); } catch (e) { return null; }
+}
+function restoreDraft(d) {
+  editing = d.editing;
+  if (editing) $('form-title').textContent = '編集';
+  $('pay-date').value = d.date;
+  $('seller').value = d.seller;
+  $('seller-info').value = d.info;
+  $('method').value = d.method;
+  $('note').value = d.note;
+  $('lines').innerHTML = '';
+  d.lines.forEach(l => addLine({ ...l, qty:l.qty || '', price:l.price || '' }));
+  saveDraft();
+  say('入力途中の内容を戻しました。写真は選び直してください', true);
+}
+
 function addLine(l = {}) {
   const el = document.createElement('div');
   el.className = 'line';
@@ -182,8 +210,9 @@ async function translateInput(input, noteEl) {
   input.value = out;
   const row = document.createElement('div');
   row.innerHTML = `${esc(text)} → ${esc(out)} <a href="#">↺ 戻す</a>`;
-  row.querySelector('a').onclick = e => { e.preventDefault(); input.value = text; row.remove(); };
+  row.querySelector('a').onclick = e => { e.preventDefault(); input.value = text; row.remove(); saveDraft(); };
   noteEl.appendChild(row);
+  saveDraft();
 }
 
 async function translateAll() {
@@ -221,6 +250,7 @@ function recalc() {
   document.querySelectorAll('.line .amt').forEach((e,i) => e.textContent = fmt(lines[i].amount));
   $('total').textContent = fmt(sum(lines));
   $('words').textContent = bahtText(sum(lines));
+  saveDraft();
 }
 
 // Same shop as before: copy its contact, unit and last prices into an empty form
@@ -245,6 +275,7 @@ function resetForm() {
   $('photo-now').innerHTML = $('msg').textContent = '';
   $('lines').innerHTML = '';
   addLine();
+  try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
 }
 
 function say(text, ok) { $('msg').textContent = text; $('msg').style.color = ok ? 'var(--green)' : 'var(--red)'; }
@@ -337,6 +368,7 @@ async function loadHistory() {
 
 function edit(i) {
   const r = records[i];
+  if (readDraft() && !confirm('入力途中の内容は消えます。よろしいですか?')) return;
   resetForm();
   editing = r;
   $('form-title').textContent = '編集';
@@ -346,7 +378,8 @@ function edit(i) {
   $('method').value = r.method;
   $('note').value = r.note || '';
   $('lines').innerHTML = '';
-  r.items.forEach(addLine);
+  r.items.forEach(l => addLine(l));
+  saveDraft();
   if (r.photo_path) $('photo-now').innerHTML = '<button class="ghost" type="button" onclick="viewPhoto()">📎 添付を見る</button>';
   window.scrollTo(0, 0);
 }
@@ -365,7 +398,10 @@ async function start(userId) {
   $('login').style.display = 'none';
   $('main').style.display = 'block';
   $('month').value = todayBkk().slice(0,7);
+  const draft = readDraft();
   resetForm();
+  if (draft) restoreDraft(draft);
+  ['input','change'].forEach(t => document.querySelector('#main .card').addEventListener(t, saveDraft));
   loadHistory(); loadSuggestions();
   return true;
 }
