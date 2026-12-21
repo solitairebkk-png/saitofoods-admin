@@ -873,6 +873,14 @@
         <div class="label">Total / รวม</div>
         <div class="value" id="today-count-total">0</div>
       </div>
+      <div class="today-count-box">
+        <div class="label">฿1,000+ / ซื้อ 1,000 บาทขึ้นไป</div>
+        <div class="value" id="today-count-1000">0</div>
+      </div>
+      <div class="today-count-box">
+        <div class="label">Paid shipping / เสียค่าส่ง</div>
+        <div class="value" id="today-count-shipping">0</div>
+      </div>
     </div>
   </div>
 
@@ -2316,6 +2324,9 @@ function renderTodayOrderCount(rows) {
   document.getElementById('today-count-pm').textContent = pmCount;
   document.getElementById('today-count-any').textContent = anyCount;
   document.getElementById('today-count-total').textContent = todayOrders.length;
+  // 1,000バーツ以上のお買い上げ(商品代金=subtotal、送料・ポイント使用前)の件数と、送料を支払っている注文の件数(2026-12-21)
+  document.getElementById('today-count-1000').textContent = todayOrders.filter(o => Number(o.subtotal) >= 1000).length;
+  document.getElementById('today-count-shipping').textContent = todayOrders.filter(o => Number(o.shipping_cost) > 0).length;
   panel.style.display = 'block';
 }
 
