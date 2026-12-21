@@ -469,6 +469,7 @@
   .header-icon-btn:hover { color: white; }
   .hdr-stat { font-size: 12px; color: #e8eef7; background: rgba(255,255,255,0.12); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
   .hdr-stat b { color: #fff; font-size: 13px; margin-left: 2px; }
+  .hdr-stat.warn { background: #b8741a; color: #fff; }
   .header-icon-badge {
     position: absolute; top: -7px; right: -9px; min-width: 24px; height: 24px; padding: 0 5px; box-sizing: border-box;
     border-radius: 999px; background: var(--red-accent); color: #fff; font-size: 15px; font-weight: 800;
@@ -753,8 +754,10 @@
     </div>
   </div>
   <div class="user-right" id="user-info" style="display:none;">
-    <span class="hdr-stat" title="Today's delivery orders with purchases of ฿1,000 or more / ออเดอร์ส่งวันนี้ที่ซื้อ 1,000 บาทขึ้นไป">฿1,000+ <b id="hdr-stat-1000">-</b></span>
-    <span class="hdr-stat" title="Today's delivery orders paying a shipping fee / ออเดอร์ส่งวันนี้ที่เสียค่าส่ง">🚚 Shipping <b id="hdr-stat-shipping">-</b></span>
+    <span class="hdr-stat" id="hdr-stat-unprinted-wrap" title="ออเดอร์ส่งวันนี้ที่ยังไม่ได้พิมพ์สลิป (ใบส่งของ)">🧾 ยังไม่พิมพ์สลิป <b id="hdr-stat-unprinted">-</b></span>
+    <span class="hdr-stat" title="ออกเดินทางแล้ว / ออเดอร์ส่งวันนี้ทั้งหมด">🚚 ออกเดินทางแล้ว <b id="hdr-stat-departed">-</b></span>
+    <span class="hdr-stat" title="ออเดอร์ส่งวันนี้ที่ลูกค้าซื้อสินค้า 1,000 บาทขึ้นไป">💰 ซื้อ 1,000 บาทขึ้นไป <b id="hdr-stat-1000">-</b></span>
+    <span class="hdr-stat" title="ออเดอร์ส่งวันนี้ที่ลูกค้าเสียค่าส่ง">📦 ลูกค้าที่เสียค่าส่ง <b id="hdr-stat-shipping">-</b></span>
     <button class="header-icon-btn" id="new-members-btn" style="display:none;" onclick="openNewMembersModal()" title="New members today / สมาชิกใหม่วันนี้">
       🆕<span class="header-icon-badge" id="new-members-badge" style="background:#2e9e5b;">0</span>
     </button>
@@ -4965,22 +4968,30 @@ function setInboxBadge(badgeId, count, error) {
 }
 
 // 今日(バンコク時間)に新規会員登録(ログイン用アカウント作成)があったお客様の一覧と件数。0件のときバッジは非表示(2026-12-20: 押すと誰かが分かるモーダルに変更)
-// 今日(バンコク時間)が配送日の注文のうち、商品代金(subtotal)が1,000バーツ以上の件数と、送料を支払っている件数。
-// 表示中のタブ・検索条件に関係なく、いつもヘッダーに出す。キャンセルと店頭(Walk-in)は除く(2026-12-21)
+// ヘッダー(Logoutの行)に出す、今日(バンコク時間)が配送日の「お客様への配送注文」の集計(2026-12-21)。
+// 表示中のタブ・検索条件に関係なく、いつも出す。キャンセル・店頭(Walk-in)・ホールセール(業者)は除く。
+//  - 伝票未印刷: まだ印刷しておらず、完了もしていない注文の数
+//  - 出発済み/合計: departed_at が入っている注文の数 / 注文の合計
+//  - 1,000バーツ以上: 商品代金(subtotal、送料・ポイント使用前)が1,000以上
+//  - 送料あり: 送料(shipping_cost)を支払っている注文
 async function loadTodayOrderStats() {
-  const a = document.getElementById('hdr-stat-1000');
-  const b = document.getElementById('hdr-stat-shipping');
-  if (!a || !b) return;
+  const ids = ['hdr-stat-unprinted', 'hdr-stat-departed', 'hdr-stat-1000', 'hdr-stat-shipping'];
+  const el = {};
+  for (const id of ids) { el[id] = document.getElementById(id); if (!el[id]) return; }
   try {
     const { data, error } = await supabaseClient.from('orders')
-      .select('subtotal, shipping_cost')
+      .select('subtotal, shipping_cost, is_slip_printed, is_completed, departed_at')
       .eq('delivery_date', todayStr())
       .eq('is_cancelled', false)
-      .neq('order_type', 'walk_in')
+      .eq('order_type', 'delivery')
       .range(0, 4999);
     if (error || !Array.isArray(data)) return;
-    a.textContent = data.filter(o => Number(o.subtotal) >= 1000).length;
-    b.textContent = data.filter(o => Number(o.shipping_cost) > 0).length;
+    const unprinted = data.filter(o => !o.is_slip_printed && !o.is_completed).length;
+    el['hdr-stat-unprinted'].textContent = unprinted;
+    document.getElementById('hdr-stat-unprinted-wrap').classList.toggle('warn', unprinted > 0);
+    el['hdr-stat-departed'].textContent = data.filter(o => o.departed_at).length + '/' + data.length;
+    el['hdr-stat-1000'].textContent = data.filter(o => Number(o.subtotal) >= 1000).length;
+    el['hdr-stat-shipping'].textContent = data.filter(o => Number(o.shipping_cost) > 0).length;
   } catch (e) {}
 }
 
