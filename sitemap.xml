@@ -36,12 +36,12 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://saitofoods.com/products/1031.html</loc>
+    <loc>https://saitofoods.com/products/302.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://saitofoods.com/products/302.html</loc>
+    <loc>https://saitofoods.com/products/1031.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1321,12 +1321,12 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://saitofoods.com/en/products/1031.html</loc>
+    <loc>https://saitofoods.com/en/products/302.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://saitofoods.com/en/products/302.html</loc>
+    <loc>https://saitofoods.com/en/products/1031.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

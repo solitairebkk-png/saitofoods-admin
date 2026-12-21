@@ -57,19 +57,6 @@
       <g:product_type>New Year Menu</g:product_type>
     </item>
     <item>
-      <g:id>1031</g:id>
-      <title>Ajikan Frozen Atsuyaki Tamago (Sweet Omelet) 500g</title>
-      <description>日本からの輸入品。 冷凍の厚焼き玉子です。 1製品あたりの卵は約6個 カロリーは 185kgcal/100g</description>
-      <link>https://saitofoods.com/en/products/1031.html</link>
-      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785483897497_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>128.00 THB</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>Saito Foods</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>Imported from Japan</g:product_type>
-    </item>
-    <item>
       <g:id>302</g:id>
       <title>Rice Bran 1kg</title>
       <description>毎日の精米作業で出てくる生ぬかを販売開始。 新鮮なぬかをお届けいたします。 今話題の健康食品のぬか付けをご自宅で作りませんか? 1kg入</description>
@@ -82,6 +69,19 @@
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>Rice,Agricultual Products</g:product_type>
+    </item>
+    <item>
+      <g:id>1031</g:id>
+      <title>Ajikan Frozen Atsuyaki Tamago (Sweet Omelet) 500g</title>
+      <description>日本からの輸入品。 冷凍の厚焼き玉子です。 1製品あたりの卵は約6個 カロリーは 185kgcal/100g</description>
+      <link>https://saitofoods.com/en/products/1031.html</link>
+      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785483897497_slot1.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>128.00 THB</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Saito Foods</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Imported from Japan</g:product_type>
     </item>
     <item>
       <g:id>744</g:id>
@@ -1016,7 +1016,7 @@
       <description>ラム肉を使用した冷凍の味付けジンギスカンです。 解凍して焼くだけでラム肉をお召し上がりいただけます。175g入り 味付けラム肉と玉ねぎです。</description>
       <link>https://saitofoods.com/en/products/1023.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785488362417_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>198.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1693,7 +1693,7 @@
       <description>カネフク明太子が使いやすいチューブタイプに。 思わず吸ってしまいたくなりそうな。。。 300g入り</description>
       <link>https://saitofoods.com/en/products/975.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785485495060_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>339.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1784,7 +1784,7 @@
       <description>水洗いでそのまま使える黒こんにゃく250gです。 食べてみるとタイ産の物とは違って柔らかく弾力があります。 コチラの商品はチルド品です。</description>
       <link>https://saitofoods.com/en/products/1188.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784882696924_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>38.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
