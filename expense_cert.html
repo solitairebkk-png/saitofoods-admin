@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -54,43 +54,47 @@
 </head>
 <body>
 <header>
-  <h1>Certificate in lieu of receipt / ใบรับรองแทนใบเสร็จรับเงิน</h1>
-  <a href="orders.html">← Order List / รายการคำสั่งซื้อ</a>
+  <h1>領収書が出ないお店の伝票 / ใบรับรองแทนใบเสร็จ</h1>
+  <a href="orders.html">← 注文一覧に戻る</a>
 </header>
 
 <div id="login"><div class="card">
-  <h2>Staff Login</h2>
-  <label>Email<input type="email" id="email"></label>
-  <label>Password<input type="password" id="password"></label>
-  <button onclick="login()">Login</button>
+  <h2>ログイン</h2>
+  <label>メール<input type="email" id="email"></label>
+  <label>パスワード<input type="password" id="password"></label>
+  <button onclick="login()">ログイン</button>
   <div id="login-error" style="color:var(--red)"></div>
 </div></div>
 
 <main id="main">
   <div class="card">
-    <h2 id="form-title">New / สร้างใหม่</h2>
-    <label>Date paid / วันที่จ่าย<input type="date" id="pay-date"></label>
-    <label>Shop or seller / ชื่อร้านหรือผู้ขาย<input id="seller" list="sellers" onchange="fillFromLast()"></label>
-    <label>Address or phone / ที่อยู่หรือเบอร์โทร<input id="seller-info"></label>
-    <label>Paid by / วิธีจ่าย
-      <select id="method"><option value="cash">Cash / เงินสด</option><option value="transfer">Bank transfer / โอนเงิน</option></select></label>
+    <h2 id="form-title">新規作成</h2>
+    <label>支払日<input type="date" id="pay-date"></label>
+    <label>お店・売った人の名前<input id="seller" list="sellers" onchange="fillFromLast()"></label>
+    <label>電話番号・住所<input id="seller-info"></label>
+    <label>支払方法
+      <select id="method"><option value="cash">現金</option><option value="transfer">銀行振込</option></select></label>
     <div id="lines"></div>
-    <button class="ghost" onclick="addLine()">+ Add item / เพิ่มรายการ</button>
-    <div class="total">Total / รวม <span id="total">0.00</span></div>
+    <button class="ghost" onclick="addLine()">+ 品目を追加</button>
+    <button class="ghost" type="button" id="tr-all" onclick="translateAll()">🌐 日本語をまとめてタイ語に翻訳</button>
+    <div id="tr-note" style="font-size:12px;color:var(--muted)"></div>
+    <div class="total">合計 <span id="total">0.00</span></div>
     <div class="words" id="words"></div>
-    <label style="margin-top:10px">Note / หมายเหตุ<input id="note"></label>
-    <label>Slip or photo / สลิปหรือรูปถ่าย<input type="file" id="photo" accept="image/*,application/pdf"></label>
+    <label style="margin-top:10px">備考<input id="note"></label>
+    <label>サイン済みの伝票・振込スリップの写真<input type="file" id="photo" accept="image/*,application/pdf"></label>
     <div id="photo-now"></div>
     <div class="actions">
-      <button id="save-btn" onclick="save(true)">💾🖨️ Save & Print / บันทึกและพิมพ์</button>
-      <button class="ghost" onclick="save(false)">Save / บันทึก</button>
-      <button class="ghost" onclick="resetForm()">Clear / ล้าง</button>
+      <button class="ghost" onclick="printSlip()">① 🖨️ お店にサインしてもらう伝票を印刷</button>
+      <button onclick="save('voucher', false)">② 💾 サインをもらった:保存</button>
+      <button class="ghost" onclick="save('certificate', true)">サインがもらえない:保存して証明書を印刷</button>
+      <button class="ghost" onclick="resetForm()">クリア</button>
     </div>
+    <div style="font-size:12.5px;color:var(--muted);margin-top:8px">① 買うときに伝票を持って行き、お店の人に名前・電話番号・住所・日付を書いてもらい、現金受領のサインをもらう。② 写真を添付して保存。サインがもらえない時だけ証明書を使う。</div>
     <div id="msg"></div>
   </div>
   <div class="card">
-    <h2>History / ประวัติ</h2>
-    <label>Month / เดือน<input type="month" id="month" onchange="loadHistory()"></label>
+    <h2>履歴</h2>
+    <label>月<input type="month" id="month" onchange="loadHistory()"></label>
     <div id="history"></div>
   </div>
   <datalist id="sellers"></datalist><datalist id="items"></datalist>
@@ -111,7 +115,7 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const fmt = n => Number(n).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
 const todayBkk = () => new Date(Date.now() + 7*3600000).toISOString().slice(0,10);
 const thaiDate = d => { const [y,m,day] = d.split('-'); return `${day}/${m}/${+y+543}`; };
-let editing = null, records = [], recent = [], me = null;
+let saving = false, editing = null, records = [], recent = [], me = null;
 
 function bahtText(amount) {
   const satangTotal = Math.round(amount * 100);
@@ -138,14 +142,17 @@ function bahtText(amount) {
 function addLine(l = {}) {
   const el = document.createElement('div');
   el.className = 'line';
-  el.innerHTML = `<input class="name" list="items" placeholder="Item / สินค้า" value="${esc(l.name)}">
+  el.innerHTML = `<div style="display:flex;gap:6px"><input class="name" list="items" placeholder="品名(日本語でOK)" value="${esc(l.name)}">
+      <button class="ghost tr" type="button" style="white-space:nowrap;padding:0 10px">タイ語に</button></div>
+    <div class="orig" style="font-size:12px;color:var(--muted);margin-top:3px"></div>
     <div class="nums">
-      <input class="qty" type="number" inputmode="decimal" step="any" min="0" placeholder="Qty / จำนวน" value="${esc(l.qty)}">
-      <input class="unit" placeholder="Unit / หน่วย" value="${esc(l.unit)}">
-      <input class="price" type="number" inputmode="decimal" step="any" min="0" placeholder="Price / ราคา" value="${esc(l.price)}">
-      <button class="danger" type="button" style="padding:0">✕</button>
+      <input class="qty" type="number" inputmode="decimal" step="any" min="0" placeholder="数量" value="${esc(l.qty)}">
+      <input class="unit" placeholder="単位" value="${esc(l.unit)}">
+      <input class="price" type="number" inputmode="decimal" step="any" min="0" placeholder="単価" value="${esc(l.price)}">
+      <button class="danger del" type="button" style="padding:0">✕</button>
     </div><div class="amt"></div>`;
-  el.querySelector('button').onclick = () => { el.remove(); if (!$('lines').children.length) addLine(); recalc(); };
+  el.querySelector('.tr').onclick = () => translateName(el);
+  el.querySelector('.del').onclick = () => { el.remove(); if (!$('lines').children.length) addLine(); recalc(); };
   el.oninput = recalc;
   $('lines').appendChild(el);
   recalc();
@@ -159,6 +166,56 @@ function readLines() {
     return l;
   });
 }
+// Japanese -> Thai (same free endpoint as cart.html). Printed documents must be Thai only.
+const JAPANESE = /[\u3005\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]/;
+async function toThai(text) {
+  const res = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=ja&tl=th&dt=t&q=${encodeURIComponent(text)}`);
+  if (!res.ok) throw new Error(res.status);
+  const out = ((await res.json())[0] || []).map(x => x[0]).join('');
+  if (!out) throw new Error('empty');
+  return out;
+}
+const japaneseInputs = () => [$('seller'), $('seller-info'), $('note'), ...document.querySelectorAll('.line .name, .line .unit')]
+  .filter(i => JAPANESE.test(i.value));
+
+async function translateInput(input, noteEl) {
+  const text = input.value.trim();
+  const out = await toThai(text);
+  input.value = out;
+  const row = document.createElement('div');
+  row.innerHTML = `${esc(text)} → ${esc(out)} <a href="#">↺ 戻す</a>`;
+  row.querySelector('a').onclick = e => { e.preventDefault(); input.value = text; row.remove(); };
+  noteEl.appendChild(row);
+}
+
+async function translateAll() {
+  $('tr-all').disabled = true;
+  try {
+    for (const input of japaneseInputs())
+      await translateInput(input, input.closest('.line')?.querySelector('.orig') || $('tr-note'));
+    return true;
+  } catch (e) {
+    say('翻訳できませんでした。タイ語で直接入力してください');
+    return false;
+  } finally {
+    $('tr-all').disabled = false;
+  }
+}
+
+async function translateName(el) {
+  const input = el.querySelector('.name');
+  if (!input.value.trim()) return;
+  try { await translateInput(input, el.querySelector('.orig')); }
+  catch (e) { say('翻訳できませんでした'); }
+}
+
+// Returns true when something was still Japanese: translate, then let the user check before going on
+async function needsCheck() {
+  if (!japaneseInputs().length) return false;
+  if (await translateAll()) say('タイ語に翻訳しました。内容を確認して、もう一度押してください', true);
+  return true;
+}
+
 const sum = lines => Math.round(lines.reduce((a,l) => a + l.amount, 0) * 100) / 100;
 
 function recalc() {
@@ -182,9 +239,10 @@ function fillFromLast() {
 
 function resetForm() {
   editing = null;
-  $('form-title').textContent = 'New / สร้างใหม่';
+  $('form-title').textContent = '新規作成';
   $('pay-date').value = todayBkk();
   ['seller','seller-info','note','photo'].forEach(id => $(id).value = '');
+  $('tr-note').innerHTML = '';
   $('method').value = 'cash';
   $('photo-now').innerHTML = $('msg').textContent = '';
   $('lines').innerHTML = '';
@@ -193,13 +251,17 @@ function resetForm() {
 
 function say(text, ok) { $('msg').textContent = text; $('msg').style.color = ok ? 'var(--green)' : 'var(--red)'; }
 
-async function save(andPrint) {
+async function save(docType, andPrint) {
+  if (await needsCheck()) return;
   const items = readLines().filter(l => l.name || l.qty || l.price);
   const seller = $('seller').value.trim();
-  if (!$('pay-date').value || !seller) return say('Enter date and shop / กรุณาใส่วันที่และชื่อร้าน');
+  if (!$('pay-date').value || !seller) return say('日付とお店の名前を入れてください');
   if (!items.length || items.some(l => !l.name || l.qty <= 0 || l.price <= 0))
-    return say('Each item needs name, qty, price / กรุณาใส่สินค้า จำนวน ราคา ให้ครบ');
-  $('save-btn').disabled = true;
+    return say('品名・数量・単価をすべて入れてください');
+  if (docType === 'voucher' && !$('photo').files[0] && !editing?.photo_path &&
+      !confirm('サイン済み伝票の写真がありません。このまま保存しますか?')) return;
+  if (saving) return;
+  saving = true;
   try {
     let photo_path = editing?.photo_path || null;
     const file = $('photo').files[0];
@@ -209,7 +271,7 @@ async function save(andPrint) {
       const up = await db.storage.from(BUCKET).upload(photo_path, file);
       if (up.error) throw up.error;
     }
-    const row = { pay_date:$('pay-date').value, seller, seller_info:$('seller-info').value.trim(),
+    const row = { doc_type:docType, pay_date:$('pay-date').value, seller, seller_info:$('seller-info').value.trim(),
       method:$('method').value, note:$('note').value.trim(), items, total:sum(items), photo_path,
       created_by_name: editing?.created_by_name || me };
     const q = editing ? db.from('expense_certificates').update(row).eq('id', editing.id)
@@ -218,14 +280,45 @@ async function save(andPrint) {
     if (error) throw error;
     if (andPrint) printForm(data);
     resetForm();
-    say('Saved / บันทึกแล้ว', true);
+    say('保存しました', true);
     $('month').value = data.pay_date.slice(0,7);
     await Promise.all([loadHistory(), loadSuggestions()]);
   } catch (e) {
-    say('Error / ผิดพลาด: ' + e.message);
+    say('エラー: ' + e.message);
   } finally {
-    $('save-btn').disabled = false;
+    saving = false;
   }
+}
+
+// Blank-friendly receipt slip (ใบสำคัญรับเงิน): anything not typed in is left for handwriting
+async function printSlip(r) {
+  if (!r && await needsCheck()) return;
+  r = r || { pay_date:$('pay-date').value, seller:$('seller').value.trim(), seller_info:$('seller-info').value.trim(),
+    method:$('method').value, items:readLines().filter(l => l.name) };
+  const dots = '...........................................';
+  const rows = r.items.map(l => ({ name:l.name, qty:l.qty ? `${l.qty} ${l.unit || ''}` : '', price:l.price ? fmt(l.price) : '', amount:l.amount ? fmt(l.amount) : '' }));
+  while (rows.length < 10 || rows.length % 10) rows.push({});
+  const complete = r.items.length && r.items.every(l => l.amount);
+  const total = complete ? sum(r.items) : 0;
+  let html = '';
+  for (let p = 0; p < rows.length; p += 10) {
+    const last = p + 10 >= rows.length;
+    html += `<div class="sheet"><h3>ใบสำคัญรับเงิน</h3><div class="co">${COMPANY}</div>
+      <p>วันที่ ........./........./.................<br>
+      ข้าพเจ้า (ชื่อ-นามสกุล / ชื่อร้าน) ${dots}${dots}<br>
+      ${r.seller ? '(' + esc(r.seller) + ')<br>' : ''}เบอร์โทร ${dots}<br>
+      ที่อยู่ ${dots}${dots}<br>${dots}${dots}${dots}<br>
+      ได้รับเงินจาก ${COMPANY} ตามรายการดังนี้</p>
+      <table style="margin-top:8px"><colgroup><col style="width:46%"><col style="width:18%"><col style="width:17%"><col style="width:19%"></colgroup>
+      <tr><th>รายการ</th><th>จำนวน</th><th>ราคา/หน่วย</th><th>จำนวนเงิน</th></tr>
+      ${rows.slice(p, p + 10).map(x => `<tr><td>${esc(x.name)}</td><td>${esc(x.qty)}</td><td class="r">${x.price || ''}</td><td class="r">${x.amount || ''}</td></tr>`).join('')}
+      <tr><th colspan="3">${last ? 'รวมทั้งสิ้น' : 'มีต่อ'}</th><th class="r">${last && total ? fmt(total) : ''}</th></tr></table>
+      <p>จำนวนเงิน (ตัวอักษร) ${last && total ? bahtText(total) : dots + dots}<br>
+      ${r.method === 'transfer' ? '☐ เงินสด &emsp; ☑ โอนเงิน' : '☑ เงินสด &emsp; ☐ โอนเงิน'}</p>
+      <div class="sign">ลงชื่อ ${dots} ผู้รับเงิน<br>( ${dots} )<br>ลงชื่อ ${dots} ผู้จ่ายเงิน<br>( ${dots} )</div></div>`;
+  }
+  $('print-area').innerHTML = html;
+  setTimeout(() => window.print(), 300);
 }
 
 function printForm(r) {
@@ -270,18 +363,18 @@ async function loadHistory() {
   if (error) { $('history').textContent = 'Error: ' + error.message; return; }
   records = data;
   $('history').innerHTML = data.length ? data.map((r,i) => `<div class="hist">
-      <button class="ghost" onclick="edit(${i})">Edit / แก้ไข</button>
-      <div class="grow">${thaiDate(r.pay_date)} ${esc(r.seller)}<br><b>${fmt(r.total)}</b> ${r.photo_path ? '📎' : ''}</div>
-      <button class="ghost" onclick="printForm(records[${i}])">🖨️</button>
+      <button class="ghost" onclick="edit(${i})">編集</button>
+      <div class="grow">${thaiDate(r.pay_date)} ${esc(r.seller)}<br><b>${fmt(r.total)}</b> ${r.photo_path ? '📎' : ''} <small>${r.doc_type === 'voucher' ? 'サイン済み伝票' : '証明書'}</small></div>
+      <button class="ghost" onclick="${r.doc_type === 'voucher' ? 'printSlip' : 'printForm'}(records[${i}])">🖨️</button>
     </div>`).join('') + `<div class="total">${fmt(data.reduce((a,r) => a + Number(r.total), 0))}</div>`
-    : 'No records / ไม่มีรายการ';
+    : '記録はありません';
 }
 
 function edit(i) {
   const r = records[i];
   resetForm();
   editing = r;
-  $('form-title').textContent = 'Edit / แก้ไข';
+  $('form-title').textContent = '編集';
   $('pay-date').value = r.pay_date;
   $('seller').value = r.seller;
   $('seller-info').value = r.seller_info || '';
@@ -289,7 +382,7 @@ function edit(i) {
   $('note').value = r.note || '';
   $('lines').innerHTML = '';
   r.items.forEach(addLine);
-  if (r.photo_path) $('photo-now').innerHTML = '<button class="ghost" type="button" onclick="viewPhoto()">📎 View slip / ดูสลิป</button>';
+  if (r.photo_path) $('photo-now').innerHTML = '<button class="ghost" type="button" onclick="viewPhoto()">📎 添付を見る</button>';
   window.scrollTo(0, 0);
 }
 
@@ -315,7 +408,7 @@ async function start(userId) {
 async function login() {
   const { data, error } = await db.auth.signInWithPassword({ email:$('email').value.trim(), password:$('password').value });
   if (error) return $('login-error').textContent = error.message;
-  if (!await start(data.user.id)) { await db.auth.signOut(); $('login-error').textContent = 'No access / ไม่มีสิทธิ์'; }
+  if (!await start(data.user.id)) { await db.auth.signOut(); $('login-error').textContent = '権限がありません'; }
 }
 
 (async () => {
