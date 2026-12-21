@@ -811,6 +811,11 @@
     <button data-area="__EXPRESS__" onclick="setAreaTab(this,'__EXPRESS__')">Express Input / คีย์ Express</button>
   </div>
 
+  <!-- Plaa-Ta-Pianタブの中だけに出すリンク -->
+  <div id="plaa-toolbar" style="display:none; margin-bottom:12px;">
+    <a class="btn" href="expense_cert.html" style="background:var(--navy);color:#fff;text-decoration:none;display:inline-block;">🧾 No-Receipt Form / ใบรับรองแทนใบเสร็จ</a>
+  </div>
+
   <div class="filter-bar">
     <label><span class="th">เบอร์โทร</span>Tel.
       <div class="search-clear-wrap">
@@ -2335,6 +2340,7 @@ function setAreaTab(btn, area) {
   currentAreaFilter = area;
   updateScbStripVisibility();
   document.getElementById('express-toolbar').style.display = (area === '__EXPRESS__') ? 'flex' : 'none';
+  document.getElementById('plaa-toolbar').style.display = (area === '__PLAATAPIAN__') ? 'block' : 'none';
   document.getElementById('rice-summary-panel').style.display = 'none';
   document.getElementById('tuna-tofu-summary-panel').style.display = 'none';
   document.getElementById('condo-summary-panel').style.display = 'none';

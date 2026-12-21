@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>No-Receipt Form | Saito Foods</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  :root { --navy:#1c3557; --red:#d94f3d; --bg:#f6f5f2; --border:#dcdad4; --muted:#6b7280; --green:#2c6b45; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Sarabun",sans-serif; background:var(--bg); color:#23272f; font-size:15px; }
+  header { background:var(--navy); color:#fff; padding:12px 16px; display:flex; gap:16px; flex-wrap:wrap; align-items:center; }
+  header h1 { font-size:16px; margin:0; flex:1; min-width:200px; }
+  header a { color:#cdd8e6; font-size:13px; text-decoration:none; }
+  main, #login { max-width:720px; margin:0 auto; padding:14px; display:none; }
+  .card { background:#fff; border:1px solid var(--border); border-radius:8px; padding:14px; margin-bottom:14px; }
+  h2 { font-size:15px; color:var(--navy); margin:0 0 10px; }
+  label { display:block; font-size:12.5px; color:var(--muted); margin-bottom:8px; }
+  input, select { width:100%; padding:10px; font:inherit; font-size:16px; border:1px solid var(--border); border-radius:6px; background:#fff; color:#23272f; }
+  .line { border:1px solid var(--border); border-radius:8px; padding:8px; margin-bottom:8px; background:#fafaf8; }
+  .line .nums { display:grid; grid-template-columns:1fr 1fr 1.3fr 44px; gap:6px; margin-top:6px; }
+  .line .amt { text-align:right; font-weight:700; margin-top:4px; }
+  button { font:inherit; font-weight:600; border:1px solid var(--navy); background:var(--navy); color:#fff; padding:10px 16px; border-radius:6px; cursor:pointer; }
+  button.ghost { background:#fff; color:var(--navy); }
+  button.danger { background:#fff; color:var(--red); border-color:var(--red); }
+  button:disabled { opacity:.5; }
+  .total { font-size:20px; font-weight:700; text-align:right; margin:8px 0 0; }
+  .words { text-align:right; color:var(--muted); font-size:13px; }
+  .actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  #msg { min-height:20px; margin-top:8px; font-size:13.5px; }
+  .hist { display:flex; gap:8px; align-items:center; border-top:1px solid var(--border); padding:8px 0; font-size:13.5px; }
+  .hist button { padding:6px 10px; font-size:12.5px; }
+  .hist .grow { flex:1; min-width:0; }
+  #print-area { display:none; }
+  @media print {
+    @page { size:A4 portrait; margin:14mm; }
+    body { background:#fff; color:#000; }
+    header, main, #login { display:none !important; }
+    #print-area { display:block; }
+    .sheet { page-break-after:always; font-size:13.5px; }
+    .sheet:last-child { page-break-after:auto; }
+    .sheet h3 { text-align:center; font-size:18px; margin:0 0 2px; }
+    .sheet .co { text-align:center; font-size:16px; font-weight:700; margin-bottom:12px; }
+    .sheet table { width:100%; border-collapse:collapse; table-layout:fixed; }
+    .sheet th, .sheet td { border:1px solid #000; padding:3px 6px; height:26px; vertical-align:top; overflow-wrap:anywhere; }
+    .sheet th { text-align:center; }
+    .sheet .r { text-align:right; }
+    .sheet p { margin:16px 0 0; line-height:1.9; }
+    .sign { width:60%; margin:28px 0 0 auto; text-align:center; line-height:2.1; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Certificate in lieu of receipt / ใบรับรองแทนใบเสร็จรับเงิน</h1>
+  <a href="orders.html">← Order List / รายการคำสั่งซื้อ</a>
+</header>
+
+<div id="login"><div class="card">
+  <h2>Staff Login</h2>
+  <label>Email<input type="email" id="email"></label>
+  <label>Password<input type="password" id="password"></label>
+  <button onclick="login()">Login</button>
+  <div id="login-error" style="color:var(--red)"></div>
+</div></div>
+
+<main id="main">
+  <div class="card">
+    <h2 id="form-title">New / สร้างใหม่</h2>
+    <label>Date paid / วันที่จ่าย<input type="date" id="pay-date"></label>
+    <label>Shop or seller / ชื่อร้านหรือผู้ขาย<input id="seller" list="sellers" onchange="fillFromLast()"></label>
+    <label>Address or phone / ที่อยู่หรือเบอร์โทร<input id="seller-info"></label>
+    <label>Paid by / วิธีจ่าย
+      <select id="method"><option value="cash">Cash / เงินสด</option><option value="transfer">Bank transfer / โอนเงิน</option></select></label>
+    <div id="lines"></div>
+    <button class="ghost" onclick="addLine()">+ Add item / เพิ่มรายการ</button>
+    <div class="total">Total / รวม <span id="total">0.00</span></div>
+    <div class="words" id="words"></div>
+    <label style="margin-top:10px">Note / หมายเหตุ<input id="note"></label>
+    <label>Slip or photo / สลิปหรือรูปถ่าย<input type="file" id="photo" accept="image/*,application/pdf"></label>
+    <div id="photo-now"></div>
+    <div class="actions">
+      <button id="save-btn" onclick="save(true)">💾🖨️ Save & Print / บันทึกและพิมพ์</button>
+      <button class="ghost" onclick="save(false)">Save / บันทึก</button>
+      <button class="ghost" onclick="resetForm()">Clear / ล้าง</button>
+    </div>
+    <div id="msg"></div>
+  </div>
+  <div class="card">
+    <h2>History / ประวัติ</h2>
+    <label>Month / เดือน<input type="month" id="month" onchange="loadHistory()"></label>
+    <div id="history"></div>
+  </div>
+  <datalist id="sellers"></datalist><datalist id="items"></datalist>
+</main>
+<div id="print-area"></div>
+
+<script>
+const SUPABASE_URL = 'https://sdjgmgyghnlpqydrnllj.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_GzbK9P2cp7FPFxrnyBjVug_IMCbjOpk';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth:{ storageKey:'sb-saitofoods-staff-auth' } });
+const COMPANY = 'บริษัท ไซ โตะ ฟู้ดส์ จำกัด';
+const SIGNER = 'นายมาโกโตะ ไซโตะ';
+const POSITION = 'กรรมการ';
+const BUCKET = 'expense-evidence';
+const ROWS_PER_SHEET = 16;
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Number(n).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+const todayBkk = () => new Date(Date.now() + 7*3600000).toISOString().slice(0,10);
+const thaiDate = d => { const [y,m,day] = d.split('-'); return `${day}/${m}/${+y+543}`; };
+let editing = null, records = [], recent = [], me = null;
+
+function bahtText(amount) {
+  const satangTotal = Math.round(amount * 100);
+  const baht = Math.floor(satangTotal / 100), satang = satangTotal % 100;
+  const digit = ['','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'];
+  const place = ['','สิบ','ร้อย','พัน','หมื่น','แสน'];
+  function read(n) {
+    if (n >= 1000000) return read(Math.floor(n / 1000000)) + 'ล้าน' + (n % 1000000 ? read(n % 1000000) : '');
+    const s = String(n); let out = '';
+    for (let i = 0; i < s.length; i++) {
+      const d = +s[i], p = s.length - i - 1;
+      if (!d) continue;
+      if (p === 0 && d === 1 && s.length > 1) out += 'เอ็ด';
+      else if (p === 1 && d === 1) out += 'สิบ';
+      else if (p === 1 && d === 2) out += 'ยี่สิบ';
+      else out += digit[d] + place[p];
+    }
+    return out;
+  }
+  if (!satangTotal) return 'ศูนย์บาทถ้วน';
+  return (baht ? read(baht) + 'บาท' : '') + (satang ? read(satang) + 'สตางค์' : 'ถ้วน');
+}
+
+function addLine(l = {}) {
+  const el = document.createElement('div');
+  el.className = 'line';
+  el.innerHTML = `<input class="name" list="items" placeholder="Item / สินค้า" value="${esc(l.name)}">
+    <div class="nums">
+      <input class="qty" type="number" inputmode="decimal" step="any" min="0" placeholder="Qty / จำนวน" value="${esc(l.qty)}">
+      <input class="unit" placeholder="Unit / หน่วย" value="${esc(l.unit)}">
+      <input class="price" type="number" inputmode="decimal" step="any" min="0" placeholder="Price / ราคา" value="${esc(l.price)}">
+      <button class="danger" type="button" style="padding:0">✕</button>
+    </div><div class="amt"></div>`;
+  el.querySelector('button').onclick = () => { el.remove(); if (!$('lines').children.length) addLine(); recalc(); };
+  el.oninput = recalc;
+  $('lines').appendChild(el);
+  recalc();
+}
+
+function readLines() {
+  return [...document.querySelectorAll('.line')].map(el => {
+    const q = s => el.querySelector(s).value.trim();
+    const l = { name:q('.name'), qty:+q('.qty') || 0, unit:q('.unit'), price:+q('.price') || 0 };
+    l.amount = Math.round(l.qty * l.price * 100) / 100;
+    return l;
+  });
+}
+const sum = lines => Math.round(lines.reduce((a,l) => a + l.amount, 0) * 100) / 100;
+
+function recalc() {
+  const lines = readLines();
+  document.querySelectorAll('.line .amt').forEach((e,i) => e.textContent = fmt(lines[i].amount));
+  $('total').textContent = fmt(sum(lines));
+  $('words').textContent = bahtText(sum(lines));
+}
+
+// Same shop as before: copy its contact, unit and last prices into an empty form
+function fillFromLast() {
+  const last = recent.find(r => r.seller === $('seller').value.trim());
+  if (!last) return;
+  if (!$('seller-info').value) $('seller-info').value = last.seller_info || '';
+  if (readLines().every(l => !l.name && !l.qty)) {
+    $('method').value = last.method;
+    $('lines').innerHTML = '';
+    last.items.forEach(l => addLine({ name:l.name, unit:l.unit, price:l.price }));
+  }
+}
+
+function resetForm() {
+  editing = null;
+  $('form-title').textContent = 'New / สร้างใหม่';
+  $('pay-date').value = todayBkk();
+  ['seller','seller-info','note','photo'].forEach(id => $(id).value = '');
+  $('method').value = 'cash';
+  $('photo-now').innerHTML = $('msg').textContent = '';
+  $('lines').innerHTML = '';
+  addLine();
+}
+
+function say(text, ok) { $('msg').textContent = text; $('msg').style.color = ok ? 'var(--green)' : 'var(--red)'; }
+
+async function save(andPrint) {
+  const items = readLines().filter(l => l.name || l.qty || l.price);
+  const seller = $('seller').value.trim();
+  if (!$('pay-date').value || !seller) return say('Enter date and shop / กรุณาใส่วันที่และชื่อร้าน');
+  if (!items.length || items.some(l => !l.name || l.qty <= 0 || l.price <= 0))
+    return say('Each item needs name, qty, price / กรุณาใส่สินค้า จำนวน ราคา ให้ครบ');
+  $('save-btn').disabled = true;
+  try {
+    let photo_path = editing?.photo_path || null;
+    const file = $('photo').files[0];
+    if (file) {
+      const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');
+      photo_path = `${$('pay-date').value.slice(0,7)}/${crypto.randomUUID()}.${ext}`;
+      const up = await db.storage.from(BUCKET).upload(photo_path, file);
+      if (up.error) throw up.error;
+    }
+    const row = { pay_date:$('pay-date').value, seller, seller_info:$('seller-info').value.trim(),
+      method:$('method').value, note:$('note').value.trim(), items, total:sum(items), photo_path,
+      created_by_name: editing?.created_by_name || me };
+    const q = editing ? db.from('expense_certificates').update(row).eq('id', editing.id)
+                      : db.from('expense_certificates').insert(row);
+    const { data, error } = await q.select().single();
+    if (error) throw error;
+    if (andPrint) printForm(data);
+    resetForm();
+    say('Saved / บันทึกแล้ว', true);
+    $('month').value = data.pay_date.slice(0,7);
+    await Promise.all([loadHistory(), loadSuggestions()]);
+  } catch (e) {
+    say('Error / ผิดพลาด: ' + e.message);
+  } finally {
+    $('save-btn').disabled = false;
+  }
+}
+
+function printForm(r) {
+  const date = thaiDate(r.pay_date);
+  const rows = r.items.map((l,i) => ({
+    date, detail:`${r.seller} - ${l.name} ${l.qty} ${l.unit || ''} x ${fmt(l.price)}`, amount:fmt(l.amount),
+    remark: i ? '' : [r.method === 'transfer' ? 'โอนเงิน' : 'เงินสด', r.seller_info, r.note].filter(Boolean).join(' / ')
+  }));
+  let html = '';
+  const pages = Math.ceil(rows.length / ROWS_PER_SHEET);
+  for (let p = 0; p < pages; p++) {
+    const part = rows.slice(p * ROWS_PER_SHEET, (p+1) * ROWS_PER_SHEET);
+    while (part.length < ROWS_PER_SHEET) part.push({});
+    const last = p === pages - 1;
+    html += `<div class="sheet"><h3>ใบรับรองแทนใบเสร็จรับเงิน</h3><div class="co">${COMPANY}</div>
+      <table><colgroup><col style="width:15%"><col style="width:50%"><col style="width:15%"><col style="width:20%"></colgroup>
+      <tr><th>วัน เดือน ปี</th><th>รายละเอียดรายจ่าย</th><th>จำนวนเงิน</th><th>หมายเหตุ</th></tr>
+      ${part.map(x => `<tr><td>${x.date || ''}</td><td>${esc(x.detail)}</td><td class="r">${x.amount || ''}</td><td>${esc(x.remark)}</td></tr>`).join('')}
+      <tr><th>${last ? 'รวมทั้งสิ้น' : 'มีต่อ'}</th><th>${last ? bahtText(r.total) : ''}</th><th class="r">${last ? fmt(r.total) : ''}</th><th></th></tr></table>
+      <p>&emsp;&emsp;ข้าพเจ้า ${SIGNER} &emsp; ตำแหน่ง กรรมการบริษัท<br>ขอรับรองว่า รายจ่ายข้างต้นนี้ ไม่อาจเรียกใบเสร็จรับเงินจากผู้รับได้ และข้าพเจ้าได้จ่ายไปในงานของกิจการโดยแท้</p>
+      <div class="sign">ลงชื่อ .......................................................<br>( ${SIGNER} )<br>ตำแหน่ง ${POSITION}<br>วันที่ .............................................</div></div>`;
+  }
+  $('print-area').innerHTML = html;
+  setTimeout(() => window.print(), 300);
+}
+
+async function loadSuggestions() {
+  const { data } = await db.from('expense_certificates').select('seller, seller_info, method, items')
+    .order('created_at', { ascending:false }).limit(300);
+  recent = data || [];
+  const options = list => [...new Set(list)].map(v => `<option value="${esc(v)}">`).join('');
+  $('sellers').innerHTML = options(recent.map(r => r.seller));
+  $('items').innerHTML = options(recent.flatMap(r => r.items.map(l => l.name)));
+}
+
+async function loadHistory() {
+  const m = $('month').value || todayBkk().slice(0,7);
+  const [y, mo] = m.split('-').map(Number);
+  const next = new Date(Date.UTC(y, mo, 1)).toISOString().slice(0,10);
+  const { data, error } = await db.from('expense_certificates').select('*')
+    .gte('pay_date', m + '-01').lt('pay_date', next).order('pay_date', { ascending:false }).order('created_at', { ascending:false });
+  if (error) { $('history').textContent = 'Error: ' + error.message; return; }
+  records = data;
+  $('history').innerHTML = data.length ? data.map((r,i) => `<div class="hist">
+      <button class="ghost" onclick="edit(${i})">Edit / แก้ไข</button>
+      <div class="grow">${thaiDate(r.pay_date)} ${esc(r.seller)}<br><b>${fmt(r.total)}</b> ${r.photo_path ? '📎' : ''}</div>
+      <button class="ghost" onclick="printForm(records[${i}])">🖨️</button>
+    </div>`).join('') + `<div class="total">${fmt(data.reduce((a,r) => a + Number(r.total), 0))}</div>`
+    : 'No records / ไม่มีรายการ';
+}
+
+function edit(i) {
+  const r = records[i];
+  resetForm();
+  editing = r;
+  $('form-title').textContent = 'Edit / แก้ไข';
+  $('pay-date').value = r.pay_date;
+  $('seller').value = r.seller;
+  $('seller-info').value = r.seller_info || '';
+  $('method').value = r.method;
+  $('note').value = r.note || '';
+  $('lines').innerHTML = '';
+  r.items.forEach(addLine);
+  if (r.photo_path) $('photo-now').innerHTML = '<button class="ghost" type="button" onclick="viewPhoto()">📎 View slip / ดูสลิป</button>';
+  window.scrollTo(0, 0);
+}
+
+async function viewPhoto() {
+  const w = window.open('', '_blank');
+  const { data, error } = await db.storage.from(BUCKET).createSignedUrl(editing.photo_path, 300);
+  if (error) { w.close(); return say(error.message); }
+  w.location = data.signedUrl;
+}
+
+async function start(userId) {
+  const { data } = await db.from('customers').select('family_name, first_name, role').eq('auth_user_id', userId).single();
+  if (!data || !['staff','admin'].includes(data.role)) return false;
+  me = [data.first_name, data.family_name].filter(Boolean).join(' ');
+  $('login').style.display = 'none';
+  $('main').style.display = 'block';
+  $('month').value = todayBkk().slice(0,7);
+  resetForm();
+  loadHistory(); loadSuggestions();
+  return true;
+}
+
+async function login() {
+  const { data, error } = await db.auth.signInWithPassword({ email:$('email').value.trim(), password:$('password').value });
+  if (error) return $('login-error').textContent = error.message;
+  if (!await start(data.user.id)) { await db.auth.signOut(); $('login-error').textContent = 'No access / ไม่มีสิทธิ์'; }
+}
+
+(async () => {
+  const { data:{ session } } = await db.auth.getSession();
+  if (!session || !await start(session.user.id)) $('login').style.display = 'block';
+})();
+</script>
+</body>
+</html>
