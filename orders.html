@@ -4999,7 +4999,6 @@ function renderNewMembers() {
     if (m.email) lines.push('✉️ ' + escapeHtml(m.email));
     if (m.tel1) lines.push('📞 ' + escapeHtml(m.tel1));
     if (place) lines.push('📍 ' + escapeHtml(place));
-    if (Number(m.order_count) > 0) lines.push('🧾 Orders: ' + Number(m.order_count));
     return '<div class="nm-item"><div class="nm-top"><div><span class="nm-name">' + escapeHtml(name) + '</span>' + tag + '</div><span class="nm-time">' + escapeHtml(time) + '</span></div>' +
       (lines.length ? '<div class="nm-line">' + lines.join('<br>') + '</div>' : '') + '</div>';
   }).join('');
