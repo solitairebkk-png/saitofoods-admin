@@ -54,7 +54,7 @@
 </head>
 <body>
 <header>
-  <h1>領収書が出ないお店の伝票 / ใบรับรองแทนใบเสร็จ</h1>
+  <h1>領収書が出ないお店の証明書 / ใบรับรองแทนใบเสร็จ</h1>
   <a href="orders.html">← 注文一覧に戻る</a>
 </header>
 
@@ -81,15 +81,13 @@
     <div class="total">合計 <span id="total">0.00</span></div>
     <div class="words" id="words"></div>
     <label style="margin-top:10px">備考<input id="note"></label>
-    <label>サイン済みの伝票・振込スリップの写真<input type="file" id="photo" accept="image/*,application/pdf"></label>
+    <label>レシート代わりの写真・振込スリップ(任意)<input type="file" id="photo" accept="image/*,application/pdf"></label>
     <div id="photo-now"></div>
     <div class="actions">
-      <button class="ghost" onclick="printSlip()">① 🖨️ お店にサインしてもらう伝票を印刷</button>
-      <button onclick="save('voucher', false)">② 💾 サインをもらった:保存</button>
-      <button class="ghost" onclick="save('certificate', true)">サインがもらえない:保存して証明書を印刷</button>
+      <button onclick="save(true)">💾🖨️ 保存して証明書を印刷</button>
+      <button class="ghost" onclick="save(false)">保存</button>
       <button class="ghost" onclick="resetForm()">クリア</button>
     </div>
-    <div style="font-size:12.5px;color:var(--muted);margin-top:8px">① 買うときに伝票を持って行き、お店の人に名前・電話番号・住所・日付を書いてもらい、現金受領のサインをもらう。② 写真を添付して保存。サインがもらえない時だけ証明書を使う。</div>
     <div id="msg"></div>
   </div>
   <div class="card">
@@ -251,15 +249,13 @@ function resetForm() {
 
 function say(text, ok) { $('msg').textContent = text; $('msg').style.color = ok ? 'var(--green)' : 'var(--red)'; }
 
-async function save(docType, andPrint) {
+async function save(andPrint) {
   if (await needsCheck()) return;
   const items = readLines().filter(l => l.name || l.qty || l.price);
   const seller = $('seller').value.trim();
   if (!$('pay-date').value || !seller) return say('日付とお店の名前を入れてください');
   if (!items.length || items.some(l => !l.name || l.qty <= 0 || l.price <= 0))
     return say('品名・数量・単価をすべて入れてください');
-  if (docType === 'voucher' && !$('photo').files[0] && !editing?.photo_path &&
-      !confirm('サイン済み伝票の写真がありません。このまま保存しますか?')) return;
   if (saving) return;
   saving = true;
   try {
@@ -271,7 +267,7 @@ async function save(docType, andPrint) {
       const up = await db.storage.from(BUCKET).upload(photo_path, file);
       if (up.error) throw up.error;
     }
-    const row = { doc_type:docType, pay_date:$('pay-date').value, seller, seller_info:$('seller-info').value.trim(),
+    const row = { pay_date:$('pay-date').value, seller, seller_info:$('seller-info').value.trim(),
       method:$('method').value, note:$('note').value.trim(), items, total:sum(items), photo_path,
       created_by_name: editing?.created_by_name || me };
     const q = editing ? db.from('expense_certificates').update(row).eq('id', editing.id)
@@ -288,37 +284,6 @@ async function save(docType, andPrint) {
   } finally {
     saving = false;
   }
-}
-
-// Blank-friendly receipt slip (ใบสำคัญรับเงิน): anything not typed in is left for handwriting
-async function printSlip(r) {
-  if (!r && await needsCheck()) return;
-  r = r || { pay_date:$('pay-date').value, seller:$('seller').value.trim(), seller_info:$('seller-info').value.trim(),
-    method:$('method').value, items:readLines().filter(l => l.name) };
-  const dots = '...........................................';
-  const rows = r.items.map(l => ({ name:l.name, qty:l.qty ? `${l.qty} ${l.unit || ''}` : '', price:l.price ? fmt(l.price) : '', amount:l.amount ? fmt(l.amount) : '' }));
-  while (rows.length < 10 || rows.length % 10) rows.push({});
-  const complete = r.items.length && r.items.every(l => l.amount);
-  const total = complete ? sum(r.items) : 0;
-  let html = '';
-  for (let p = 0; p < rows.length; p += 10) {
-    const last = p + 10 >= rows.length;
-    html += `<div class="sheet"><h3>ใบสำคัญรับเงิน</h3><div class="co">${COMPANY}</div>
-      <p>วันที่ ........./........./.................<br>
-      ข้าพเจ้า (ชื่อ-นามสกุล / ชื่อร้าน) ${dots}${dots}<br>
-      ${r.seller ? '(' + esc(r.seller) + ')<br>' : ''}เบอร์โทร ${dots}<br>
-      ที่อยู่ ${dots}${dots}<br>${dots}${dots}${dots}<br>
-      ได้รับเงินจาก ${COMPANY} ตามรายการดังนี้</p>
-      <table style="margin-top:8px"><colgroup><col style="width:46%"><col style="width:18%"><col style="width:17%"><col style="width:19%"></colgroup>
-      <tr><th>รายการ</th><th>จำนวน</th><th>ราคา/หน่วย</th><th>จำนวนเงิน</th></tr>
-      ${rows.slice(p, p + 10).map(x => `<tr><td>${esc(x.name)}</td><td>${esc(x.qty)}</td><td class="r">${x.price || ''}</td><td class="r">${x.amount || ''}</td></tr>`).join('')}
-      <tr><th colspan="3">${last ? 'รวมทั้งสิ้น' : 'มีต่อ'}</th><th class="r">${last && total ? fmt(total) : ''}</th></tr></table>
-      <p>จำนวนเงิน (ตัวอักษร) ${last && total ? bahtText(total) : dots + dots}<br>
-      ${r.method === 'transfer' ? '☐ เงินสด &emsp; ☑ โอนเงิน' : '☑ เงินสด &emsp; ☐ โอนเงิน'}</p>
-      <div class="sign">ลงชื่อ ${dots} ผู้รับเงิน<br>( ${dots} )<br>ลงชื่อ ${dots} ผู้จ่ายเงิน<br>( ${dots} )</div></div>`;
-  }
-  $('print-area').innerHTML = html;
-  setTimeout(() => window.print(), 300);
 }
 
 function printForm(r) {
@@ -364,8 +329,8 @@ async function loadHistory() {
   records = data;
   $('history').innerHTML = data.length ? data.map((r,i) => `<div class="hist">
       <button class="ghost" onclick="edit(${i})">編集</button>
-      <div class="grow">${thaiDate(r.pay_date)} ${esc(r.seller)}<br><b>${fmt(r.total)}</b> ${r.photo_path ? '📎' : ''} <small>${r.doc_type === 'voucher' ? 'サイン済み伝票' : '証明書'}</small></div>
-      <button class="ghost" onclick="${r.doc_type === 'voucher' ? 'printSlip' : 'printForm'}(records[${i}])">🖨️</button>
+      <div class="grow">${thaiDate(r.pay_date)} ${esc(r.seller)}<br><b>${fmt(r.total)}</b> ${r.photo_path ? '📎' : ''}</div>
+      <button class="ghost" onclick="printForm(records[${i}])">🖨️</button>
     </div>`).join('') + `<div class="total">${fmt(data.reduce((a,r) => a + Number(r.total), 0))}</div>`
     : '記録はありません';
 }
