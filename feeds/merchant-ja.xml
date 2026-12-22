@@ -547,7 +547,7 @@
       <description>海老を乗せた80gのボリュームたっぷりのかき揚げが入荷しました。 調理積みですので、温めるだけでご利用いただけます。 6枚入りです。</description>
       <link>https://saitofoods.com/products/711.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785489378039_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>145.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -697,6 +697,19 @@
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>セール中!!</g:product_type>
+    </item>
+    <item>
+      <g:id>1273</g:id>
+      <title>無添加 サバ塩焼き 20g *10pcs</title>
+      <description>優しい塩味のサバ塩焼き20g*10切れパック。 既に焼いてありますので、解凍するだけでお召し上がりいただけます。 骨取りでお子様でも安心。</description>
+      <link>https://saitofoods.com/products/1273.html</link>
+      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784884156393_slot1.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>150.00 THB</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Saito Foods</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>売れ筋商品</g:product_type>
     </item>
     <item>
       <g:id>1272</g:id>
@@ -1290,7 +1303,7 @@
       <description>お味噌に新ラインナップです。 大阪に本社を置く一久味噌の赤味噌です。 味噌自体はタイで製造されております。 400g入り。</description>
       <link>https://saitofoods.com/products/252.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784883338107_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>46.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1394,7 +1407,7 @@
       <description>北海道大豆を使用した納豆です。3パックセット タレ、からし付き</description>
       <link>https://saitofoods.com/products/1176.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784868855340_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>60.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1797,7 +1810,7 @@
       <description>日本から輸入の冷凍油揚げです。</description>
       <link>https://saitofoods.com/products/953.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784889702116_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>75.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2244,7 +2257,7 @@
       <description>★★★この商品は量り売りです。★★★ 真ダラの切り落としです。 1パック大体250g-300g入っています。不定形です。 お鍋やフライなどに。 40baht/100g</description>
       <link>https://saitofoods.com/products/1086.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785486920200_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>100.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2442,7 +2455,7 @@
       <description>鹿児島県産のブリを110g程度の切り身にしました。 照り焼きに如何ですか? プロモーション価格 100baht/100g この商品は量り売りです。 お届の際の合計金額は自動返信メールの金額と異なりますので予めご了承くださいませ。</description>
       <link>https://saitofoods.com/products/1177.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785486402902_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>120.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2614,7 +2627,7 @@
       <description>レンジで簡単に出来上がるお手軽パスタです。</description>
       <link>https://saitofoods.com/products/1321.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/11111435_6912e756b84fa.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>89.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -3286,19 +3299,6 @@
       <g:product_type>スイーツ</g:product_type>
     </item>
     <item>
-      <g:id>1400</g:id>
-      <title>冷凍 ゴボウからあげ 250g</title>
-      <description>やっぱり美味しい！止まらない！ ごぼうの唐揚げです。 解凍してお召し上がりください。</description>
-      <link>https://saitofoods.com/products/1400.html</link>
-      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1797211481445_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>193.00 THB</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>Saito Foods</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>売れ筋商品</g:product_type>
-    </item>
-    <item>
       <g:id>1293</g:id>
       <title>冷凍 大き目たこやき 30g 12個入り=T-33G</title>
       <description>従来の冷凍たこ焼きよりも少し大きい冷凍たこ焼きです。 食べ応え十分のタコ焼きをお楽しみくださいませ。 従来品は20g、こちらは30gです。12個入り 画像クリックで従来品との比較画像が表示されます。 左側20g と 右側30g</description>
@@ -3310,6 +3310,19 @@
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>冷凍食品</g:product_type>
+    </item>
+    <item>
+      <g:id>1400</g:id>
+      <title>冷凍 ゴボウからあげ 250g</title>
+      <description>やっぱり美味しい！止まらない！ ごぼうの唐揚げです。 解凍してお召し上がりください。</description>
+      <link>https://saitofoods.com/products/1400.html</link>
+      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1797211481445_slot1.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>193.00 THB</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Saito Foods</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>売れ筋商品</g:product_type>
     </item>
   </channel>
 </rss>
