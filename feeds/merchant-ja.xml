@@ -547,7 +547,7 @@
       <description>海老を乗せた80gのボリュームたっぷりのかき揚げが入荷しました。 調理積みですので、温めるだけでご利用いただけます。 6枚入りです。</description>
       <link>https://saitofoods.com/products/711.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785489378039_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>145.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1303,7 +1303,7 @@
       <description>お味噌に新ラインナップです。 大阪に本社を置く一久味噌の赤味噌です。 味噌自体はタイで製造されております。 400g入り。</description>
       <link>https://saitofoods.com/products/252.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784883338107_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>46.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1446,7 +1446,7 @@
       <description>ミツカン金の粒シリーズのたまご醤油たれ納豆 3パックセットです。付属のたれを使用すると生卵を混ぜたような出来上がりになります。タレに卵黄が入っております。</description>
       <link>https://saitofoods.com/products/1175.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785489026721_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>60.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1706,7 +1706,7 @@
       <description>カネフク明太子が使いやすいチューブタイプに。 思わず吸ってしまいたくなりそうな。。。 300g入り</description>
       <link>https://saitofoods.com/products/975.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785485495060_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>339.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1797,7 +1797,7 @@
       <description>水洗いでそのまま使える黒こんにゃく250gです。 食べてみるとタイ産の物とは違って柔らかく弾力があります。 コチラの商品はチルド品です。</description>
       <link>https://saitofoods.com/products/1188.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784882696924_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>38.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1810,7 +1810,7 @@
       <description>日本から輸入の冷凍油揚げです。</description>
       <link>https://saitofoods.com/products/953.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784889702116_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>75.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2477,12 +2477,12 @@
     </item>
     <item>
       <g:id>1303</g:id>
-      <title>豊洲マグロ仲卸直送 本マグロ 赤身 約300g-350g</title>
-      <description>豊洲から直送の本マグロ赤身サクです。 超低温で保管しておりますので、配送後は再冷凍せず冷蔵庫にて解凍後にスライスしてお召し上がりください。マグロの王様 本マグロの独特の食感と濃い味をお楽しみいただけます。カットは大体300gとなっておりまして重さは多少前後します。 245baht/100g -&gt; 195baht/100g 届いたロットにより赤身でも中トロ寄りの部位になる場合がございます。恐れ入りますが予めご了承くださいませ。よろしくお願い致します。 **ご注文の翌日配送となります! 解凍する際は、袋に入ったままのマグロを氷水を入れたボウルに入れ、そのまま冷蔵庫で半日ほどかけて解凍します。解凍後はドリップをキッチンペーパーで拭き取り、冷蔵庫でしばらく休ませると、より美味しく仕上がります。</description>
+      <title>豊洲マグロ仲卸直送 本マグロ 赤身 約250g</title>
+      <description>豊洲から直送の本マグロ赤身サクです。 超低温で保管しておりますので、配送後は再冷凍せず冷蔵庫にて解凍後にスライスしてお召し上がりください。マグロの王様 本マグロの独特の食感と濃い味をお楽しみいただけます。カットは大体250gとなっておりまして重さは多少前後します。 245baht/100g -&gt; 195baht/100g 届いたロットにより赤身でも中トロ寄りの部位になる場合がございます。恐れ入りますが予めご了承くださいませ。よろしくお願い致します。 **ご注文の翌日配送となります! 解凍する際は、袋に入ったままのマグロを氷水を入れたボウルに入れ、そのまま冷蔵庫で半日ほどかけて解凍します。解凍後はドリップをキッチンペーパーで拭き取り、冷蔵庫でしばらく休ませると、より美味しく仕上がります。</description>
       <link>https://saitofoods.com/products/1303.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/10011158_68dcb4efb3c7c.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>585.00 THB</g:price>
+      <g:price>488.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
@@ -3286,19 +3286,6 @@
       <g:product_type>メー・カノム /🇹🇭の美味</g:product_type>
     </item>
     <item>
-      <g:id>1135</g:id>
-      <title>Deco クラフト クリスマス　ミニクッキー</title>
-      <description>デコクラフトさんの手作りクリスマスミニクッキーです! 5種類で5つのテイスト! 1.タイティー 2.ココナツシュガー 3.ココア 4.ビーツ 5.抹茶</description>
-      <link>https://saitofoods.com/products/1135.html</link>
-      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1796183525166_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>50.00 THB</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>Saito Foods</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>スイーツ</g:product_type>
-    </item>
-    <item>
       <g:id>1293</g:id>
       <title>冷凍 大き目たこやき 30g 12個入り=T-33G</title>
       <description>従来の冷凍たこ焼きよりも少し大きい冷凍たこ焼きです。 食べ応え十分のタコ焼きをお楽しみくださいませ。 従来品は20g、こちらは30gです。12個入り 画像クリックで従来品との比較画像が表示されます。 左側20g と 右側30g</description>
@@ -3310,6 +3297,19 @@
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>冷凍食品</g:product_type>
+    </item>
+    <item>
+      <g:id>1135</g:id>
+      <title>Deco クラフト クリスマス　ミニクッキー</title>
+      <description>デコクラフトさんの手作りクリスマスミニクッキーです! 5種類で5つのテイスト! 1.タイティー 2.ココナツシュガー 3.ココア 4.ビーツ 5.抹茶</description>
+      <link>https://saitofoods.com/products/1135.html</link>
+      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1796183525166_slot1.jpg</g:image_link>
+      <g:availability>out_of_stock</g:availability>
+      <g:price>50.00 THB</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Saito Foods</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>スイーツ</g:product_type>
     </item>
     <item>
       <g:id>1400</g:id>
