@@ -5084,9 +5084,12 @@ function openSnsModal(mode) {
   };
   document.getElementById('sns-modal-title').textContent = titles[mode] || titles.inbox;
   const actionsEl = document.getElementById('sns-modal-actions');
-  // メールは「誰が対応したか」を残すため、一括の既読ボタンは出さない
+  // メールの一括「対応済み」はオーナー本人のアカウントだけ(押した人の名前は記録する)
+  const canCloseAll = !!currentCustomer && INBOX_CLOSE_ALL_EMAILS.includes(currentCustomer.email);
   actionsEl.innerHTML = (mode === 'inbox')
     ? '<button onclick="markAllInboxRead()">Mark all as read / ทำเครื่องหมายว่าอ่านทั้งหมด</button>'
+    : (mode === 'email' && canCloseAll)
+    ? '<button onclick="markAllInboxHandled()">✔ Mark all as done / จัดการครบทั้งหมด</button>'
     : '';
   document.getElementById('sns-modal').classList.add('open');
   if (mode === 'inbox' || mode === 'email') { loadInboxList(); } else { loadAutoPostList(); }
@@ -5113,7 +5116,9 @@ async function loadInboxList() {
     else {
       const seen = new Set((data || []).map(i => i.id));
       data = (data || []).concat((openRes.data || []).filter(i => !seen.has(i.id)))
-        .sort((a, b) => new Date(b.received_at) - new Date(a.received_at));
+        // 未対応を一番上に(同じ状態の中では新しい順)
+        .sort((a, b) => (!!(a.replied_at || a.handled_at) - !!(b.replied_at || b.handled_at))
+          || (new Date(b.received_at) - new Date(a.received_at)));
     }
   }
 
@@ -5475,6 +5480,24 @@ async function markInboxHandled(id) {
     .update({ handled_at: new Date().toISOString(), handled_by: name, is_read: true })
     .eq('id', id).is('handled_at', null).is('replied_at', null);
   if (error) alert('Failed / ไม่สำเร็จ: ' + error.message);
+  loadInboxList();
+  loadInboxBadge();
+}
+
+const INBOX_CLOSE_ALL_EMAILS = ['makokunn@live.jp', 'makoto@saitofoods.com'];
+
+// 未対応メールをまとめて「対応済み(返信なし)」にする。確認画面に出した分だけを閉じる(その後に届いたメールは残す)
+async function markAllInboxHandled() {
+  const { data, error } = await supabaseClient.from('sns_inbox').select('id')
+    .eq('platform', 'email').is('replied_at', null).is('handled_at', null).limit(1000);
+  if (error) { alert('Failed / ไม่สำเร็จ: ' + error.message); return; }
+  if (!data || !data.length) { alert('No emails to close / ไม่มีอีเมลค้าง'); return; }
+  const name = inboxStaffName();
+  if (!confirm(`Close ALL ${data.length} unhandled email(s) without replying?\nYour name will be recorded: ${name}\n\nปิดอีเมลค้างทั้งหมด ${data.length} รายการโดยไม่ตอบกลับ?\nระบบจะบันทึกชื่อ: ${name}`)) return;
+  const { error: uErr } = await supabaseClient.from('sns_inbox')
+    .update({ handled_at: new Date().toISOString(), handled_by: name, is_read: true })
+    .in('id', data.map(r => r.id)).is('handled_at', null).is('replied_at', null);
+  if (uErr) alert('Failed / ไม่สำเร็จ: ' + uErr.message);
   loadInboxList();
   loadInboxBadge();
 }
