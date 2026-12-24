@@ -216,14 +216,14 @@ async function login() {
 
   if (custErr || !customerRow || !['staff', 'admin'].includes(customerRow.role)) {
     errEl.textContent = 'Account not found or not authorized.';
-    await supabaseClient.auth.signOut();
+    await supabaseClient.auth.signOut({ scope: 'local' });
     return;
   }
   currentCustomer = customerRow;
   showMain();
 }
 
-async function logout() { await supabaseClient.auth.signOut(); location.reload(); }
+async function logout() { await supabaseClient.auth.signOut({ scope: 'local' }); location.reload(); }
 
 function showMain() {
   document.getElementById('login-panel').style.display = 'none';

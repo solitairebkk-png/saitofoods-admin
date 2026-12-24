@@ -382,12 +382,12 @@ async function login() {
   const { data: customerRow, error: custErr } = await supabaseClient
     .from('customers').select('id, family_name, first_name, role').eq('auth_user_id', data.user.id).single();
 
-  if (custErr || !customerRow) { errEl.textContent = 'Account not found.'; await supabaseClient.auth.signOut(); return; }
+  if (custErr || !customerRow) { errEl.textContent = 'Account not found.'; await supabaseClient.auth.signOut({ scope: 'local' }); return; }
   currentCustomer = customerRow;
   afterLogin();
 }
 
-async function logout() { await supabaseClient.auth.signOut(); location.reload(); }
+async function logout() { await supabaseClient.auth.signOut({ scope: 'local' }); location.reload(); }
 
 function afterLogin() {
   document.getElementById('login-panel').style.display = 'none';

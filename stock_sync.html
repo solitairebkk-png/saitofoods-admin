@@ -170,14 +170,14 @@ async function login() {
 
   if (staffErr || !staffRow || !['staff', 'admin'].includes(staffRow.role)) {
     errEl.textContent = 'Account not found or not authorized.';
-    await supabaseClient.auth.signOut();
+    await supabaseClient.auth.signOut({ scope: 'local' });
     return;
   }
   currentStaff = staffRow;
   showMain();
 }
 
-async function logout() { await supabaseClient.auth.signOut(); location.reload(); }
+async function logout() { await supabaseClient.auth.signOut({ scope: 'local' }); location.reload(); }
 
 function showMain() {
   document.getElementById('login-panel').style.display = 'none';

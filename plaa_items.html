@@ -218,7 +218,7 @@ async function login() {
   }
   if (!await afterAuth()) {
     err.textContent = "\u3053\u306E\u30A2\u30AB\u30A6\u30F3\u30C8\u306B\u306F\u6A29\u9650\u304C\u3042\u308A\u307E\u305B\u3093";
-    await sb.auth.signOut();
+    await sb.auth.signOut({ scope: 'local' });
   }
 }
 async function afterAuth() {
@@ -231,7 +231,7 @@ async function afterAuth() {
   return true;
 }
 async function logout() {
-  await sb.auth.signOut();
+  await sb.auth.signOut({ scope: 'local' });
   location.reload();
 }
 async function loadData() {
@@ -678,7 +678,7 @@ $("modal").addEventListener("click", function(e) {
 (async function init() {
   var s = await sb.auth.getSession();
   if (s.data && s.data.session) {
-    if (!await afterAuth()) await sb.auth.signOut();
+    if (!await afterAuth()) await sb.auth.signOut({ scope: 'local' });
   }
 })();
 

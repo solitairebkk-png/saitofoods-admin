@@ -1326,7 +1326,7 @@ async function login() {
 
   if (custErr || !customerRow || !['staff', 'admin'].includes(customerRow.role)) {
     errEl.textContent = 'บัญชีนี้ไม่มีสิทธิ์เข้าถึงระบบ / This account has no access.';
-    await supabaseClient.auth.signOut();
+    await supabaseClient.auth.signOut({ scope: 'local' });
     return;
   }
   currentCustomer = customerRow;
@@ -1334,7 +1334,7 @@ async function login() {
   showMain();
 }
 
-async function logout() { await supabaseClient.auth.signOut(); location.reload(); }
+async function logout() { await supabaseClient.auth.signOut({ scope: 'local' }); location.reload(); }
 
 // GASアプリへのリンク(トークン付きURL)はリポジトリに書かず、スタッフログイン後にSupabaseから取得する
 let staffLinkMap = {};

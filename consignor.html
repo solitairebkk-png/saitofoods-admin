@@ -122,7 +122,7 @@ document.getElementById('langBtn').onclick = () => {
   document.documentElement.lang = lang;
   render();
 };
-document.getElementById('logoutBtn').onclick = async () => { await sb.auth.signOut(); state.session = null; state.info = null; render(); };
+document.getElementById('logoutBtn').onclick = async () => { await sb.auth.signOut({ scope: 'local' }); state.session = null; state.info = null; render(); };
 
 function renderLogin(msg, isErr) {
   setHeader();

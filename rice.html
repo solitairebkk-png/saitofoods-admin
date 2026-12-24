@@ -167,14 +167,14 @@ async function login() {
 
   if (custErr || !customerRow || !['staff', 'admin'].includes(customerRow.role)) {
     errEl.textContent = 'บัญชีนี้ไม่มีสิทธิ์เข้าถึงระบบ / This account has no access.';
-    await supabaseClient.auth.signOut();
+    await supabaseClient.auth.signOut({ scope: 'local' });
     return;
   }
   currentCustomer = customerRow;
   afterLogin();
 }
 
-async function logout() { await supabaseClient.auth.signOut(); location.reload(); }
+async function logout() { await supabaseClient.auth.signOut({ scope: 'local' }); location.reload(); }
 
 function afterLogin() {
   document.getElementById('login-panel').style.display = 'none';

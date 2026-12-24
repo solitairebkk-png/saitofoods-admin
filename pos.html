@@ -356,7 +356,7 @@ async function login() {
   var ok = await afterAuth(r.data.user);
   if (!ok) {
     err.textContent = "\u0E1A\u0E31\u0E0D\u0E0A\u0E35\u0E19\u0E35\u0E49\u0E44\u0E21\u0E48\u0E21\u0E35\u0E2A\u0E34\u0E17\u0E18\u0E34\u0E4C\u0E43\u0E0A\u0E49\u0E07\u0E32\u0E19";
-    await sb.auth.signOut();
+    await sb.auth.signOut({ scope: 'local' });
   }
 }
 async function afterAuth(user) {
@@ -374,7 +374,7 @@ async function afterAuth(user) {
 }
 async function logout() {
   stopSnd();
-  await sb.auth.signOut();
+  await sb.auth.signOut({ scope: 'local' });
   location.reload();
 }
 async function loadData() {
@@ -1748,7 +1748,7 @@ $("modal").addEventListener("click", function(e) {
   var s = await sb.auth.getSession();
   if (s.data && s.data.session) {
     var ok = await afterAuth(s.data.session.user);
-    if (!ok) await sb.auth.signOut();
+    if (!ok) await sb.auth.signOut({ scope: 'local' });
   }
 })();
 

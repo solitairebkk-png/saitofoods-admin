@@ -69,7 +69,7 @@ function consignorSelect() {
 }
 function bindCid() { const s = document.getElementById('cidSel'); if (s) s.onchange = () => { st.cid = s.value; st.msg = st.err = ''; render(); }; }
 
-document.getElementById('logoutBtn').onclick = async () => { await sb.auth.signOut(); st.session = null; render(); };
+document.getElementById('logoutBtn').onclick = async () => { await sb.auth.signOut({ scope: 'local' }); st.session = null; render(); };
 
 function renderLogin(msg) {
   app.innerHTML = `<div class="card center"><h2>ログイン(スタッフ用)</h2>

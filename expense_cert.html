@@ -409,7 +409,7 @@ async function start(userId) {
 async function login() {
   const { data, error } = await db.auth.signInWithPassword({ email:$('email').value.trim(), password:$('password').value });
   if (error) return $('login-error').textContent = error.message;
-  if (!await start(data.user.id)) { await db.auth.signOut(); $('login-error').textContent = '権限がありません'; }
+  if (!await start(data.user.id)) { await db.auth.signOut({ scope: 'local' }); $('login-error').textContent = '権限がありません'; }
 }
 
 (async () => {
