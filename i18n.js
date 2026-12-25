@@ -399,7 +399,7 @@
     if (!entry) return null;
     var lang = getLang();
     var txt = entry[lang] || entry.ja || '';
-    return txt.replace(/\{FREE\}/g, shipVal('free', 500)).replace(/\{FEE\}/g, shipVal('fee', 100));
+    return txt.replace(/\{FREE\}/g, shipVal('free', 600)).replace(/\{FEE\}/g, shipVal('fee', 100));
   }
 
   // Settingsの無料配送金額/配送料(index.htmlがSupabaseから読み込んで window.saitoShip に入れる)。
