@@ -1407,7 +1407,7 @@
       <description>北海道大豆を使用した納豆です。3パックセット タレ、からし付き</description>
       <link>https://saitofoods.com/products/1176.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784868855340_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>60.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1446,7 +1446,7 @@
       <description>ミツカン金の粒シリーズのたまご醤油たれ納豆 3パックセットです。付属のたれを使用すると生卵を混ぜたような出来上がりになります。タレに卵黄が入っております。</description>
       <link>https://saitofoods.com/products/1175.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785489026721_slot1.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>60.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1996,7 +1996,7 @@
       <link>https://saitofoods.com/products/1198.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785486836393_slot1.jpg</g:image_link>
       <g:additional_image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/10031448_66fe4c378a547.jpg</g:additional_image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>200.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2107,19 +2107,6 @@
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>無添加の商品</g:product_type>
-    </item>
-    <item>
-      <g:id>995</g:id>
-      <title>メダイ 20g カット西京味噌漬け 200g</title>
-      <description>骨なしのメダイを20g程度にダイスカットした物を西京みそに漬け込んだ商品です。 焼くだけ簡単。お弁当にも。骨なしなので安心。</description>
-      <link>https://saitofoods.com/products/995.html</link>
-      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785555963929_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>90.00 THB</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>Saito Foods</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>サイトウフーズオリジナル商品</g:product_type>
     </item>
     <item>
       <g:id>994</g:id>
@@ -2627,7 +2614,7 @@
       <description>レンジで簡単に出来上がるお手軽パスタです。</description>
       <link>https://saitofoods.com/products/1321.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/11111435_6912e756b84fa.jpg</g:image_link>
-      <g:availability>out_of_stock</g:availability>
+      <g:availability>in_stock</g:availability>
       <g:price>89.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2859,7 +2846,7 @@
     <item>
       <g:id>1329</g:id>
       <title>〈チェンライ PAPA PINEAPPLE〉プーレー種 パイナップルジャム200g</title>
-      <description>〈PAPA PINEAPPLE〉 プーレー種 パイナップルジャム200g チェンライ名産のミニパイナップル「プーレー種」を贅沢に使った 果肉たっぷりのトロトロ ジャム! 防腐剤を使っていないため【賞味期限は約3ヶ月】と短めです。(本ロット賞味期限30/12/2026)、 小さな果実に凝縮された濃厚な甘みと香りは格別! 日本へのお土産にもご好評いただいています。 個人的には食パンよりも、少々塩気のあるクロワッサンなどといただくのがお気に入りです。 ※防腐剤・香料・着色料 不使用 ※タイの一村一品運動〈OTOP〉認定・5つ星中4つ星獲得商品★★★★ チェンライに惚れ込んだアーノンPAPAさんが、リタイヤ後に始めたパイナップル栽培から生まれた 家族経営ブランド〈PAPA PINEAPPLE〉では、 化学農薬を使わず大切に育てられたプーレー種を使用しています。 タイ各地美味しいものや「OTOP」認定製品の中から選りすぐりの品々をお届けする 【メー・カノム(ตรา แม่ขนม)】からのセレクト品。 賞味期限 2026年10月1日</description>
+      <description>〈PAPA PINEAPPLE〉 プーレー種 パイナップルジャム200g チェンライ名産のミニパイナップル「プーレー種」を贅沢に使った 果肉たっぷりのトロトロ ジャム! 防腐剤を使っていないため【賞味期限は約3ヶ月】と短めです。 小さな果実に凝縮された濃厚な甘みと香りは格別! 日本へのお土産にもご好評いただいています。 個人的には食パンよりも、少々塩気のあるクロワッサンなどといただくのがお気に入りです。 ※防腐剤・香料・着色料 不使用 ※タイの一村一品運動〈OTOP〉認定・5つ星中4つ星獲得商品★★★★ チェンライに惚れ込んだアーノンPAPAさんが、リタイヤ後に始めたパイナップル栽培から生まれた 家族経営ブランド〈PAPA PINEAPPLE〉では、 化学農薬を使わず大切に育てられたプーレー種を使用しています。 タイ各地美味しいものや「OTOP」認定製品の中から選りすぐりの品々をお届けする 【メー・カノム(ตรา แม่ขนม)】からのセレクト品。</description>
       <link>https://saitofoods.com/products/1329.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/01141611_69675dd882c3a.jpg</g:image_link>
       <g:availability>out_of_stock</g:availability>
@@ -3273,17 +3260,17 @@
       <g:product_type>メー・カノム /🇹🇭の美味</g:product_type>
     </item>
     <item>
-      <g:id>1374</g:id>
-      <title>数量限定【SALE 50B -&gt; 35B!】ちくちくトントン コーヒーbag</title>
-      <description>【数量限定 SALE! 50→35バーツ!】 この美味しさと手軽さを、賞味期限間近につきセール価格にて! ロースト:22/2/2026 賞味期限:21/8/2026 ティーバッグのようにお湯を注ぐだけでとっても手軽! ぜひお試しください。 チェンマイ発!カレン族の手仕事アイテムが人気の「ちくちくトントン」さんの無農薬プレミアムコーヒーバッグです! 個包装でちょっとしたお土産にも最適です!</description>
-      <link>https://saitofoods.com/products/1374.html</link>
-      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/10090913_68e71a5931fa2.jpg</g:image_link>
+      <g:id>1400</g:id>
+      <title>冷凍 ゴボウからあげ 250g</title>
+      <description>やっぱり美味しい！止まらない！ ごぼうの唐揚げです。 解凍してお召し上がりください。</description>
+      <link>https://saitofoods.com/products/1400.html</link>
+      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1797211481445_slot1.jpg</g:image_link>
       <g:availability>in_stock</g:availability>
-      <g:price>35.00 THB</g:price>
+      <g:price>193.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>メー・カノム /🇹🇭の美味</g:product_type>
+      <g:product_type>売れ筋商品</g:product_type>
     </item>
     <item>
       <g:id>1293</g:id>
@@ -3297,19 +3284,6 @@
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>冷凍食品</g:product_type>
-    </item>
-    <item>
-      <g:id>1400</g:id>
-      <title>冷凍 ゴボウからあげ 250g</title>
-      <description>やっぱり美味しい！止まらない！ ごぼうの唐揚げです。 解凍してお召し上がりください。</description>
-      <link>https://saitofoods.com/products/1400.html</link>
-      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1797211481445_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>193.00 THB</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>Saito Foods</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>売れ筋商品</g:product_type>
     </item>
   </channel>
 </rss>
