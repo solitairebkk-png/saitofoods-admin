@@ -1178,6 +1178,8 @@ function renderAnnouncementRow(a) {
       </label>
       <label style="flex:1;min-width:140px;">リンクの文言 / Link Text<input type="text" class="ann-link-text" value="${a.link_text ? a.link_text.replace(/"/g, '&quot;') : ''}" placeholder="例: ヤフージャパンへ"></label>
       <label>有効 / Active<input type="checkbox" class="ann-active" ${a.is_active !== false ? 'checked' : ''} style="width:18px;height:18px;margin-top:6px;"></label>
+      <label>英語ページに表示 / Show EN<input type="checkbox" class="ann-show-en" ${a.show_en !== false ? 'checked' : ''} style="width:18px;height:18px;margin-top:6px;"></label>
+      <label>タイ語ページに表示 / Show TH<input type="checkbox" class="ann-show-th" ${a.show_th !== false ? 'checked' : ''} style="width:18px;height:18px;margin-top:6px;"></label>
       <div class="ann-images">
         <span style="font-size:11px;font-weight:600;color:var(--text-muted);">画像 / Images(最大6枚。トップページではサムネイルで表示され、タップすると大きく表示されます)</span>
         <div class="ann-img-list" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
@@ -1382,6 +1384,8 @@ async function saveAnnouncementRow(btn) {
   const linkUrl = card.querySelector('.ann-link').value.trim();
   const linkText = card.querySelector('.ann-link-text').value.trim();
   const isActive = card.querySelector('.ann-active').checked;
+  const showEn = card.querySelector('.ann-show-en').checked;
+  const showTh = card.querySelector('.ann-show-th').checked;
   const titleEn = card.querySelector('.ann-title-en').value.trim();
   const bodyEn = card.querySelector('.ann-body-en').value.trim();
   const linkTextEn = card.querySelector('.ann-link-text-en').value.trim();
@@ -1397,7 +1401,7 @@ async function saveAnnouncementRow(btn) {
   const wrap = document.getElementById('announce-tbody');
   const sortOrder = Array.from(wrap.children).indexOf(card) + 1;
 
-  const payload = { published_at: publishedAt, title, body: body || null, link_url: linkUrl || null, link_text: linkText || null, title_en: titleEn || null, body_en: bodyEn || null, link_text_en: linkTextEn || null, title_th: titleTh || null, body_th: bodyTh || null, link_text_th: linkTextTh || null, image_urls: annGetImages(card), is_active: isActive, sort_order: sortOrder };
+  const payload = { published_at: publishedAt, title, body: body || null, link_url: linkUrl || null, link_text: linkText || null, title_en: titleEn || null, body_en: bodyEn || null, link_text_en: linkTextEn || null, title_th: titleTh || null, body_th: bodyTh || null, link_text_th: linkTextTh || null, show_en: showEn, show_th: showTh, image_urls: annGetImages(card), is_active: isActive, sort_order: sortOrder };
 
   let error;
   if (id) {

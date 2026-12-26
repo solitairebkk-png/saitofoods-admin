@@ -1071,7 +1071,10 @@ function closeAnnImage() {
 async function loadAnnouncements() {
   const listEl = document.getElementById('announce-list');
   try {
-    const rows = await supabase('GET', 'announcements?is_active=eq.true&order=sort_order.asc.nullslast,published_at.desc&limit=10');
+    const allRows = await supabase('GET', 'announcements?is_active=eq.true&order=sort_order.asc.nullslast,published_at.desc&limit=50');
+    // Settingsで「英語ページ/タイ語ページに表示」を外したお知らせは、その言語では出さない
+    const lang = typeof window.i18nGetLang === 'function' ? window.i18nGetLang() : 'ja';
+    const rows = allRows.filter(a => !(lang === 'en' && a.show_en === false) && !(lang === 'th' && a.show_th === false)).slice(0, 10);
     if (!rows.length) { listEl.innerHTML = i18nTh('<div class="empty-note">ขณะนี้ไม่มีประกาศ</div>', '<div class="empty-note">現在お知らせはありません / No announcements right now</div>'); return; }
 
     // English表示のときは英語の内容を出す。英語が未入力の項目は日本語のまま(お知らせごとに、項目ごとに切り替わる)。
