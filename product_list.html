@@ -306,7 +306,7 @@
   .footer-copyright { text-align: center; color: #999; font-size: 11px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line-soft); }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;800&display=swap" rel="stylesheet">
-<script src="i18n.js?v=20261226c"></script>
+<script src="i18n.js?v=20261226d"></script>
 </head>
 <body>
 <div class="app-shell">
@@ -314,7 +314,7 @@
 <header class="site-header">
   <div class="site-header-inner">
     <div class="site-brand">
-      <div class="site-anniversary"><div class="site-anniversary-text"><span class="site-anniversary-main"><span id="anniversary-years"></span>周年！</span><span class="site-anniversary-since" data-i18n="anniversary.since">since 1997</span></div></div>
+      <div class="site-anniversary"><div class="site-anniversary-text"><span class="site-anniversary-main"><span data-i18n="anniversary.pre"></span><span id="anniversary-years"></span><span data-i18n="anniversary.post">周年！</span></span><span class="site-anniversary-since" data-i18n="anniversary.since">since 1997</span></div></div>
       <a href="index.html" class="site-logo-mark">
         <img src="https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/logo4.png" alt="サイトウフーズ SAITO FOODS CO.,LTD.">
       </a>
@@ -652,7 +652,7 @@ async function init() {
     updateCartBar();
     handleQuickViewFromQuery();
   } catch (e) {
-    document.getElementById('product-sections').innerHTML = `<div class="loading">読み込みに失敗しました / Failed to load<br><span style="font-size:11px;">${e.message}</span></div>`;
+    document.getElementById('product-sections').innerHTML = i18nTh(`<div class="loading">โหลดข้อมูลไม่สำเร็จ</div>`, `<div class="loading">読み込みに失敗しました / Failed to load<br><span style="font-size:11px;">${e.message}</span></div>`);
   }
 }
 
@@ -784,7 +784,7 @@ function setFavoritesFilter() {
 
 function renderSidebarCategories() {
   const wrap = document.getElementById('sidebar-category-list');
-  wrap.innerHTML = `<button class="sidebar-category-item active" data-cat-id="" onclick="setCategoryFilter(null, this)">すべて / All</button>` +
+  wrap.innerHTML = `<button class="sidebar-category-item active" data-cat-id="" onclick="setCategoryFilter(null, this)">${i18nPick('すべて / All', 'すべて / All', 'สินค้าทั้งหมด')}</button>` +
     allCategories.map(c => `<button class="sidebar-category-item" data-cat-id="${c.id}" onclick="setCategoryFilter('${c.id}', this)">${i18nName(c)}</button>`).join('');
 }
 
@@ -884,10 +884,10 @@ async function loadFavoritesExtraPromotions() {
       .eq('is_monthly_promotion', true).eq('is_published', true)
       .order('promotion_sort_order', { ascending: true, nullsFirst: false }).order('name_ja', { ascending: true }).limit(3);
     if (error) throw error;
-    if (!data || !data.length) { scrollEl.innerHTML = '<div class="fav-extra-empty">現在プロモーション中の商品はありません / No promotions right now</div>'; return; }
+    if (!data || !data.length) { scrollEl.innerHTML = i18nTh('<div class="fav-extra-empty">ขณะนี้ไม่มีสินค้าโปรโมชัน</div>', '<div class="fav-extra-empty">現在プロモーション中の商品はありません / No promotions right now</div>'); return; }
     scrollEl.innerHTML = data.map(p => promoCardHtml(p, { withPromotionPrice: true })).join('');
   } catch (e) {
-    scrollEl.innerHTML = '<div class="fav-extra-empty">読み込みに失敗しました / Failed to load</div>';
+    scrollEl.innerHTML = i18nTh('<div class="fav-extra-empty">โหลดข้อมูลไม่สำเร็จ</div>', '<div class="fav-extra-empty">読み込みに失敗しました / Failed to load</div>');
   }
 }
 
@@ -899,27 +899,27 @@ async function loadFavoritesExtraBargains() {
       ({ data: categories } = await supabaseClient.from('categories').select('id').ilike('name_en', '%sale%'));
     }
     const categoryId = categories && categories[0] && categories[0].id;
-    if (!categoryId) { scrollEl.innerHTML = '<div class="fav-extra-empty">「セール中」カテゴリが見つかりませんでした / Sale category not found</div>'; return; }
+    if (!categoryId) { scrollEl.innerHTML = i18nTh('<div class="fav-extra-empty">ไม่พบหมวดสินค้าลดราคา</div>', '<div class="fav-extra-empty">「セール中」カテゴリが見つかりませんでした / Sale category not found</div>'); return; }
 
     const { data: pcRows } = await supabaseClient.from('product_categories').select('product_id').eq('category_id', categoryId);
     const ids = (pcRows || []).map(r => r.product_id);
-    if (!ids.length) { scrollEl.innerHTML = '<div class="fav-extra-empty">現在お買い得商品はありません / No sale items right now</div>'; return; }
+    if (!ids.length) { scrollEl.innerHTML = i18nTh('<div class="fav-extra-empty">ขณะนี้ไม่มีสินค้าลดราคา</div>', '<div class="fav-extra-empty">現在お買い得商品はありません / No sale items right now</div>'); return; }
 
     const { data: products, error } = await supabaseClient
       .from('products').select('id, name_ja, name_en, name_th, price, image_url')
       .in('id', ids).eq('is_published', true).limit(12);
     if (error) throw error;
-    if (!products || !products.length) { scrollEl.innerHTML = '<div class="fav-extra-empty">現在お買い得商品はありません / No sale items right now</div>'; return; }
+    if (!products || !products.length) { scrollEl.innerHTML = i18nTh('<div class="fav-extra-empty">ขณะนี้ไม่มีสินค้าลดราคา</div>', '<div class="fav-extra-empty">現在お買い得商品はありません / No sale items right now</div>'); return; }
     scrollEl.innerHTML = products.map(p => promoCardHtml(p)).join('');
   } catch (e) {
-    scrollEl.innerHTML = '<div class="fav-extra-empty">読み込みに失敗しました / Failed to load</div>';
+    scrollEl.innerHTML = i18nTh('<div class="fav-extra-empty">โหลดข้อมูลไม่สำเร็จ</div>', '<div class="fav-extra-empty">読み込みに失敗しました / Failed to load</div>');
   }
 }
 
 function renderProducts() {
   const wrap = document.getElementById('product-sections');
   const extraWrap = document.getElementById('favorites-extra-sections');
-  if (!allProducts.length) { wrap.innerHTML = `<div class="loading">商品がまだありません / No products yet</div>`; if (extraWrap) extraWrap.style.display = 'none'; return; }
+  if (!allProducts.length) { wrap.innerHTML = i18nTh('<div class="loading">ยังไม่มีสินค้า</div>', `<div class="loading">商品がまだありません / No products yet</div>`); if (extraWrap) extraWrap.style.display = 'none'; return; }
   const matches = getFilteredProducts();
 
   if (extraWrap) {
@@ -934,16 +934,16 @@ function renderProducts() {
   if (!matches.length) {
     wrap.innerHTML = showFavoritesOnly
       ? (!currentCustomerId
-          ? `<div class="loading">お気に入りの閲覧にはログインが必要です / Please log in to view favorites<br><span style="font-size:11px;"><a href="mypage.html">マイページからログイン / Log in via My Page</a></span></div>`
-          : `<div class="loading">まだお気に入り登録した商品がありません / No favorites yet<br><span style="font-size:11px;">商品カードの♡マークをタップして登録できます / Tap the ♡ on a product card to add it</span></div>`)
-      : `<div class="loading">該当する商品がありません / No products found</div>`;
+          ? i18nTh('<div class="loading">กรุณาเข้าสู่ระบบเพื่อดูสินค้าโปรด<br><span style="font-size:11px;"><a href="mypage.html">เข้าสู่ระบบที่หน้าบัญชีของฉัน</a></span></div>', `<div class="loading">お気に入りの閲覧にはログインが必要です / Please log in to view favorites<br><span style="font-size:11px;"><a href="mypage.html">マイページからログイン / Log in via My Page</a></span></div>`)
+          : i18nTh('<div class="loading">ยังไม่มีสินค้าโปรด<br><span style="font-size:11px;">แตะ ♡ บนการ์ดสินค้าเพื่อเพิ่ม</span></div>', `<div class="loading">まだお気に入り登録した商品がありません / No favorites yet<br><span style="font-size:11px;">商品カードの♡マークをタップして登録できます / Tap the ♡ on a product card to add it</span></div>`))
+      : i18nTh('<div class="loading">ไม่พบสินค้า</div>', `<div class="loading">該当する商品がありません / No products found</div>`);
     return;
   }
   const title = showFavoritesOnly
-    ? `❤️ お気に入り / My Favorites (${matches.length})`
+    ? i18nTh(`❤️ สินค้าโปรด (${matches.length})`, `❤️ お気に入り / My Favorites (${matches.length})`)
     : (currentSearchQuery
-        ? `検索結果 (${matches.length})`
-        : (currentCategoryFilter === null ? `商品一覧 / All products (${matches.length})` : `${matches.length}件`));
+        ? i18nTh(`ผลการค้นหา (${matches.length})`, `検索結果 (${matches.length})`)
+        : (currentCategoryFilter === null ? i18nTh(`สินค้าทั้งหมด (${matches.length})`, `商品一覧 / All products (${matches.length})`) : i18nTh(`${matches.length} รายการ`, `${matches.length}件`)));
   wrap.innerHTML = `<div class="section-title">${title}</div><div class="product-grid">${matches.map(productCardHtml).join('')}</div>`;
 }
 
@@ -1384,6 +1384,6 @@ function initFooterMap() {
 </script>
 <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDNH0d4VA9S0ocLKb5TiGghubIL8MigOTA&callback=initFooterMap" async defer></script>
 </div>
-<script src="contact.js?v=20261005a"></script>
+<script src="contact.js?v=20261226"></script>
 </body>
 </html>

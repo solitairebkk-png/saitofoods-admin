@@ -42,10 +42,27 @@
       errCooldown: 'Please wait a moment before sending again.',
       errSend: 'We could not send your message. Please try again later.',
       errNet: 'Network error. Please check your connection and try again.'
+    },
+    th: {
+      link: 'ติดต่อเรา', title: 'ติดต่อเรา',
+      lead: 'ส่งคำถามหรือความต้องการของคุณได้ที่นี่ เจ้าหน้าที่จะตอบกลับทางอีเมล',
+      name: 'ชื่อ', phone: 'เบอร์โทรศัพท์', subject: 'หัวข้อ', email: 'อีเมล', emailNote: 'เราจะตอบกลับไปที่อีเมลนี้',
+      message: 'ข้อความ', messagePh: 'พิมพ์ข้อความที่นี่',
+      send: 'ส่งข้อความ', sending: 'กำลังส่ง…', close: 'ปิด',
+      done: 'ส่งเรียบร้อยแล้ว ขอบคุณค่ะ กรุณารอการตอบกลับทางอีเมล',
+      errName: 'กรุณากรอกชื่อ',
+      errPhone: 'กรุณากรอกเบอร์โทรศัพท์ให้ถูกต้อง',
+      errSubject: 'กรุณากรอกหัวข้อ',
+      errEmail: 'กรุณากรอกอีเมลให้ถูกต้อง',
+      errMessage: 'กรุณากรอกข้อความ',
+      errCooldown: 'กรุณารอสักครู่ก่อนส่งอีกครั้ง',
+      errSend: 'ส่งไม่สำเร็จ กรุณาลองใหม่ภายหลัง',
+      errNet: 'การเชื่อมต่อมีปัญหา กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่'
     }
   };
 
   function lang() {
+    if (window.i18nGetLang) return i18nGetLang();
     try { return localStorage.getItem('saitofoods_lang') === 'en' ? 'en' : 'ja'; } catch (e) { return 'ja'; }
   }
   function t(key) { return TEXT[lang()][key]; }
@@ -223,7 +240,7 @@
       phone: phone,
       subject: subject,
       message: message,
-      lang: lang(),
+      lang: lang() === 'ja' ? 'ja' : 'en', // 受付側は日本語/英語のみ
       page: location.pathname,
       hp: document.getElementById('ct-hp').value
     };
@@ -296,6 +313,8 @@
       linkEl.textContent = t('link');
     }
   }
+
+  document.addEventListener('saitofoods-langchange', applyLinkText);
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

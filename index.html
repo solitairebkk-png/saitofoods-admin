@@ -460,7 +460,7 @@
   .mg-modal-checkbox { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12.5px; color: var(--ink); cursor: pointer; }
   .mg-modal-checkbox input { width: 15px; height: 15px; cursor: pointer; }
 </style>
-<script src="i18n.js?v=20261226c"></script>
+<script src="i18n.js?v=20261226d"></script>
 </head>
 <body>
 <div id="migration-guide-modal" class="mg-modal-overlay">
@@ -794,7 +794,7 @@ async function loadCategoryNav() {
   const listEl = document.getElementById('sidebar-category-list');
   // 「すべて / All」はどのカテゴリにも属さない固定リンク(商品一覧ページの「すべて/All」と同じ、
   // カテゴリ絞り込みなしの全商品ビューへのリンク)。カテゴリの追加・削除に関わらず常に表示する。
-  const allLink = `<a class="sidebar-category-item" href="product_list.html">すべて / All</a>`;
+  const allLink = `<a class="sidebar-category-item" href="product_list.html">${i18nPick('すべて / All', 'すべて / All', 'สินค้าทั้งหมด')}</a>`;
   try {
     const categories = await supabase('GET', 'categories?select=id,name_ja,name_en,name_th,sort_order&order=sort_order.asc');
     listEl.innerHTML = allLink + (categories.length ? categories.map(c =>
@@ -810,7 +810,7 @@ async function loadTop3() {
   const listEl = document.getElementById('top3-list');
   try {
     const popData = await supabase('GET', 'popular_products?select=product_id,order_count&order=order_count.desc&limit=10');
-    if (!popData.length) { listEl.innerHTML = '<div class="empty-note">まだ十分な注文実績がありません / Not enough order history yet</div>'; return; }
+    if (!popData.length) { listEl.innerHTML = i18nTh('<div class="empty-note">ยังมีข้อมูลการสั่งซื้อไม่เพียงพอ</div>', '<div class="empty-note">まだ十分な注文実績がありません / Not enough order history yet</div>'); return; }
 
     const ids = popData.map(p => p.product_id);
     const idsParam = ids.map(id => `"${id}"`).join(',');
@@ -832,7 +832,7 @@ async function loadTop3() {
     const score = id => hasSold ? (soldMap[id] || 0) : (orderMap[id] || 0);
     const sorted = products.slice().sort((a, b) => score(b.id) - score(a.id)).slice(0, 3);
 
-    if (!sorted.length) { listEl.innerHTML = '<div class="empty-note">まだ十分な注文実績がありません / Not enough order history yet</div>'; return; }
+    if (!sorted.length) { listEl.innerHTML = i18nTh('<div class="empty-note">ยังมีข้อมูลการสั่งซื้อไม่เพียงพอ</div>', '<div class="empty-note">まだ十分な注文実績がありません / Not enough order history yet</div>'); return; }
 
     const rankIcons = ['🥇', '🥈', '🥉'];
     const rankClass = ['r1', 'r2', 'r3'];
@@ -845,13 +845,13 @@ async function loadTop3() {
           <div class="top3-info">
             <div class="top3-name">${i18nName(p)}</div>
             <div class="top3-price">฿${p.price}</div>
-            <div class="top3-count">⭐ ${hasSold ? (i18nGetLang() !== 'ja' ? i18nPick('', 'Sold: ' + (soldMap[p.id] || 0).toLocaleString() + ' pcs so far', 'ขายแล้ว ' + (soldMap[p.id] || 0).toLocaleString() + ' ชิ้น') : '累計 ' + (soldMap[p.id] || 0).toLocaleString() + '個 販売') : (orderMap[p.id] || 0) + '回注文されています'}</div>
+            <div class="top3-count">⭐ ${hasSold ? (i18nGetLang() !== 'ja' ? i18nPick('', 'Sold: ' + (soldMap[p.id] || 0).toLocaleString() + ' pcs so far', 'ขายแล้ว ' + (soldMap[p.id] || 0).toLocaleString() + ' ชิ้น') : '累計 ' + (soldMap[p.id] || 0).toLocaleString() + '個 販売') : i18nTh('ถูกสั่งแล้ว ' + (orderMap[p.id] || 0) + ' ครั้ง', (orderMap[p.id] || 0) + '回注文されています')}</div>
           </div>
         </a>
       `;
     }).join('');
   } catch (e) {
-    listEl.innerHTML = `<div class="empty-note">読み込みに失敗しました / Failed to load</div>`;
+    listEl.innerHTML = i18nTh('<div class="empty-note">โหลดข้อมูลไม่สำเร็จ</div>', `<div class="empty-note">読み込みに失敗しました / Failed to load</div>`);
   }
 }
 
@@ -863,7 +863,7 @@ async function loadPromotions() {
     // 商品管理画面(product_control.html)またはsettings.htmlで最大2件までON/OFFできる
     const products = await supabase('GET', `products?is_monthly_promotion=eq.true&is_published=eq.true&select=id,name_ja,name_en,name_th,price,promotion_price,promotion_comment,image_url&order=promotion_sort_order.asc.nullslast,name_ja.asc&limit=3`);
 
-    if (!products.length) { scrollEl.innerHTML = '<div class="empty-note">現在プロモーション中の商品はありません / No promotions right now</div>'; return; }
+    if (!products.length) { scrollEl.innerHTML = i18nTh('<div class="empty-note">ขณะนี้ไม่มีสินค้าโปรโมชัน</div>', '<div class="empty-note">現在プロモーション中の商品はありません / No promotions right now</div>'); return; }
 
     // 累計販売個数(キャンセル除く)。取得できなければ個数なしで表示
     const sold = {};
@@ -899,7 +899,7 @@ async function loadPromotions() {
       `;
     }).join('');
   } catch (e) {
-    scrollEl.innerHTML = `<div class="empty-note">読み込みに失敗しました / Failed to load</div>`;
+    scrollEl.innerHTML = i18nTh('<div class="empty-note">โหลดข้อมูลไม่สำเร็จ</div>', `<div class="empty-note">読み込みに失敗しました / Failed to load</div>`);
   }
 }
 
@@ -951,16 +951,16 @@ async function loadBargainProducts() {
     let categories = await supabase('GET', `categories?name_ja=ilike.*セール*&select=id`);
     if (!categories.length) categories = await supabase('GET', `categories?name_en=ilike.*sale*&select=id`);
     const categoryId = categories[0]?.id;
-    if (!categoryId) { scrollEl.innerHTML = '<div class="empty-note">「セール中」カテゴリが見つかりませんでした / Sale category not found</div>'; return; }
+    if (!categoryId) { scrollEl.innerHTML = i18nTh('<div class="empty-note">ไม่พบหมวดสินค้าลดราคา</div>', '<div class="empty-note">「セール中」カテゴリが見つかりませんでした / Sale category not found</div>'); return; }
 
     const pcRows = await supabase('GET', `product_categories?category_id=eq.${categoryId}&select=product_id`);
     const ids = pcRows.map(r => r.product_id);
-    if (!ids.length) { scrollEl.innerHTML = '<div class="empty-note">現在お買い得商品はありません / No sale items right now</div>'; return; }
+    if (!ids.length) { scrollEl.innerHTML = i18nTh('<div class="empty-note">ขณะนี้ไม่มีสินค้าลดราคา</div>', '<div class="empty-note">現在お買い得商品はありません / No sale items right now</div>'); return; }
 
     const idsParam = ids.map(id => `"${id}"`).join(',');
     let products = await supabase('GET', `products?id=in.(${idsParam})&is_published=eq.true&select=id,name_ja,name_en,name_th,price,image_url&limit=50`);
 
-    if (!products.length) { scrollEl.innerHTML = '<div class="empty-note">現在お買い得商品はありません / No sale items right now</div>'; return; }
+    if (!products.length) { scrollEl.innerHTML = i18nTh('<div class="empty-note">ขณะนี้ไม่มีสินค้าลดราคา</div>', '<div class="empty-note">現在お買い得商品はありません / No sale items right now</div>'); return; }
 
     // 累計販売個数(キャンセル除く)を取得し、多い順に並べる。取得できなくても商品表示は続ける
     const sold = {};
@@ -995,7 +995,7 @@ async function loadBargainProducts() {
       `;
     }).join('');
   } catch (e) {
-    scrollEl.innerHTML = `<div class="empty-note">読み込みに失敗しました / Failed to load</div>`;
+    scrollEl.innerHTML = i18nTh('<div class="empty-note">โหลดข้อมูลไม่สำเร็จ</div>', `<div class="empty-note">読み込みに失敗しました / Failed to load</div>`);
   }
 }
 
@@ -1072,7 +1072,7 @@ async function loadAnnouncements() {
   const listEl = document.getElementById('announce-list');
   try {
     const rows = await supabase('GET', 'announcements?is_active=eq.true&order=sort_order.asc.nullslast,published_at.desc&limit=10');
-    if (!rows.length) { listEl.innerHTML = '<div class="empty-note">現在お知らせはありません / No announcements right now</div>'; return; }
+    if (!rows.length) { listEl.innerHTML = i18nTh('<div class="empty-note">ขณะนี้ไม่มีประกาศ</div>', '<div class="empty-note">現在お知らせはありません / No announcements right now</div>'); return; }
 
     // English表示のときは英語の内容を出す。英語が未入力の項目は日本語のまま(お知らせごとに、項目ごとに切り替わる)。
     const isEn = typeof window.i18nGetLang === 'function' && window.i18nGetLang() !== 'ja';
@@ -1099,7 +1099,7 @@ async function loadAnnouncements() {
       `;
     }).join('');
   } catch (e) {
-    listEl.innerHTML = `<div class="empty-note">読み込みに失敗しました / Failed to load</div>`;
+    listEl.innerHTML = i18nTh('<div class="empty-note">โหลดข้อมูลไม่สำเร็จ</div>', `<div class="empty-note">読み込みに失敗しました / Failed to load</div>`);
   }
 }
 
@@ -1256,6 +1256,6 @@ function initFooterMap() {
   <button type="button" id="floatTop" aria-label="ページの先頭へ / Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#9650;</button>
   <button type="button" id="floatBottom" aria-label="ページの末尾へ / Go to bottom" onclick="window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'})">&#9660;</button>
 </div>
-<script src="contact.js?v=20261005a"></script>
+<script src="contact.js?v=20261226"></script>
 </body>
 </html>

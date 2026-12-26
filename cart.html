@@ -276,7 +276,7 @@
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="i18n.js?v=20261226c"></script>
+<script src="i18n.js?v=20261226d"></script>
 </head>
 <body>
 <div class="app-shell">
@@ -376,7 +376,7 @@
       <div class="field">
         <label data-i18n="cart.couponLabel">クーポンコード / Coupon code</label>
         <div style="display:flex;gap:8px;">
-          <input type="text" id="coupon-input" placeholder="例: SUMMER50" style="flex:1;text-transform:uppercase;" oninput="onCouponInputChange()">
+          <input type="text" id="coupon-input" placeholder="例: SUMMER50" data-th-ph="เช่น SUMMER50" style="flex:1;text-transform:uppercase;" oninput="onCouponInputChange()">
           <button type="button" class="btn-secondary" onclick="applyCoupon()" data-i18n="cart.applyBtn">適用 / Apply</button>
         </div>
         <div id="coupon-status" style="font-size:12px;margin-top:6px;"></div>

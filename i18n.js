@@ -801,6 +801,10 @@
 
   function apply() {
     var isTh = getLang() === 'th';
+    document.querySelectorAll('[data-th-ph]').forEach(function (el) {
+      if (el.__ph === undefined) el.__ph = el.placeholder;
+      el.placeholder = isTh ? el.getAttribute('data-th-ph') : el.__ph;
+    });
     document.querySelectorAll('[data-th]').forEach(function (el) {
       if (el.__orig === undefined) el.__orig = el.innerHTML;
       el.innerHTML = isTh ? el.getAttribute('data-th') : el.__orig;
@@ -843,6 +847,7 @@
   window.i18nGetLang = getLang;
   window.i18nText = textFor;
   window.i18nPick = pick;
+  window.i18nTh = function (th, other) { return getLang() === 'th' ? th : other; };
   window.i18nName = nameOf;
 
   // {FREE}/{FEE} を使う表記があるページだけ、Settingsの値をSupabaseから読み込んで反映する
