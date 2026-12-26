@@ -1083,9 +1083,10 @@ async function loadAnnouncements() {
       const thumbsHtml = imgs.length ? `<div class="announce-thumbs">${imgs.map((u, i) =>
         `<button type="button" class="announce-thumb" onclick="openAnnImage(${ai}, ${i})" aria-label="画像を拡大 / Enlarge image"><img src="${annAttr(annThumbUrl(u))}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${annAttr(u)}'" alt=""></button>`
       ).join('')}</div>` : '';
-      const title = (isEn && a.title_en) ? a.title_en : a.title;
-      const body = (isEn && a.body_en) ? a.body_en : a.body;
-      const linkLabel = isEn ? (a.link_text_en && window.i18nGetLang() === 'en' ? a.link_text_en : i18nPick('', 'See details', 'ดูรายละเอียด')) : (a.link_text || '詳しく見る');
+      const isTh = isEn && window.i18nGetLang() === 'th'; // タイ語欄が空なら英語→日本語
+      const title = (isTh && a.title_th) || ((isEn && a.title_en) ? a.title_en : a.title);
+      const body = (isTh && a.body_th) || ((isEn && a.body_en) ? a.body_en : a.body);
+      const linkLabel = (isTh && a.link_text_th) ? a.link_text_th : isEn ? (a.link_text_en && window.i18nGetLang() === 'en' ? a.link_text_en : i18nPick('', 'See details', 'ดูรายละเอียด')) : (a.link_text || '詳しく見る');
       const isExternal = hasLink && /^https?:\/\//i.test(a.link_url);
       const linkAttrs = isExternal ? 'target="_blank" rel="noopener noreferrer"' : '';
       return `
