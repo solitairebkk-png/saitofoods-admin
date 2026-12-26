@@ -57,6 +57,19 @@
       <g:product_type>New Year Menu</g:product_type>
     </item>
     <item>
+      <g:id>1031</g:id>
+      <title>Ajikan Frozen Atsuyaki Tamago (Sweet Omelet) 500g</title>
+      <description>A thick, rolled Japanese omelet, imported from Japan. About 6 eggs per 500g pack. 185 kcal per 100g.</description>
+      <link>https://saitofoods.com/en/products/1031.html</link>
+      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785483897497_slot1.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>128.00 THB</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Saito Foods</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Imported from Japan</g:product_type>
+    </item>
+    <item>
       <g:id>302</g:id>
       <title>Rice Bran 1kg</title>
       <description>Fresh rice bran from our daily rice milling. Use it to make nukazuke, traditional Japanese fermented pickles, at home. 1kg.</description>
@@ -69,19 +82,6 @@
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>Rice,Agricultual Products</g:product_type>
-    </item>
-    <item>
-      <g:id>1031</g:id>
-      <title>Ajikan Frozen Atsuyaki Tamago (Sweet Omelet) 500g</title>
-      <description>A thick, rolled Japanese omelet, imported from Japan. About 6 eggs per 500g pack. 185 kcal per 100g.</description>
-      <link>https://saitofoods.com/en/products/1031.html</link>
-      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785483897497_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>128.00 THB</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>Saito Foods</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>Imported from Japan</g:product_type>
     </item>
     <item>
       <g:id>744</g:id>
@@ -202,7 +202,7 @@
     </item>
     <item>
       <g:id>1408</g:id>
-      <title>Revival Sweet Sauce Fried Chicken 1kg</title>
+      <title>Back Again! Sweet Sauce Fried Chicken 1kg</title>
       <description>Karaage chicken topped with a sweet glaze. Simply heat in a microwave before serving. The tender chicken paired with a light, sweet sauce that keeps you coming back for more. 1 kg package.</description>
       <link>https://saitofoods.com/en/products/1408.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1790421487610_slot1.jpg</g:image_link>
@@ -534,7 +534,7 @@
       <description>Extra-large frozen fried shrimp specially made by umios, 10 pieces per pack. Just deep-fry for an easy meal.</description>
       <link>https://saitofoods.com/en/products/1210.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1793947706241_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>129.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -847,7 +847,7 @@
       <description>Raw octopus seasoned with wasabi, made in Japan. It has a sharp kick and goes well with drinks. 100g.</description>
       <link>https://saitofoods.com/en/products/989.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784868965002_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>125.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -938,7 +938,7 @@
       <description>Sliced US Black Angus short plate, a good thickness for sukiyaki or nikujaga (meat and potato stew). Juicy and on the fatty side. 200g.</description>
       <link>https://saitofoods.com/en/products/1110.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784878810594_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>182.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1978,7 +1978,7 @@
     </item>
     <item>
       <g:id>1361</g:id>
-      <title>Three-Michelin-Star Chef's Tender Demi Meatballs with Wagyu Beef - Pack of 6</title>
+      <title>3-Star Chef's Tender Demi-Glace Meatballs with Wagyu Beef - Pack of 6</title>
       <description>This product comes fully cooked. You can heat it to your preferred temperature either by placing the bag in hot water or by transferring the contents to a dish and microwaving.</description>
       <link>https://saitofoods.com/en/products/1361.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/06051804_6a22ad5450f58.jpg</g:image_link>
@@ -2468,7 +2468,7 @@
       <description>Bluefin tuna lean cut (akami) block, direct from Toyosu market in Japan. Thaw in the fridge (sealed, in ice water) and slice. Do not refreeze. About 250g. Delivered the day after ordering.</description>
       <link>https://saitofoods.com/en/products/1303.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/10011158_68dcb4efb3c7c.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>488.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2481,7 +2481,7 @@
       <description>Bluefin tuna medium-fatty cut (chutoro) block, direct from Toyosu market in Japan. Thaw in the fridge (sealed, in ice water) and slice. Do not refreeze. About 200g. Delivered the day after ordering.</description>
       <link>https://saitofoods.com/en/products/1304.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/10011157_68dcb4ceafabd.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>600.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>

@@ -57,6 +57,19 @@
       <g:product_type>お正月 おせち等</g:product_type>
     </item>
     <item>
+      <g:id>1031</g:id>
+      <title>あじかん 冷凍 厚焼き玉子 500g</title>
+      <description>日本からの輸入品。 冷凍の厚焼き玉子です。 1製品あたりの卵は約6個 カロリーは 185kgcal/100g</description>
+      <link>https://saitofoods.com/products/1031.html</link>
+      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785483897497_slot1.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>128.00 THB</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Saito Foods</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>日本からの輸入品</g:product_type>
+    </item>
+    <item>
       <g:id>302</g:id>
       <title>生ぬか 1kg</title>
       <description>毎日の精米作業で出てくる生ぬかを販売開始。 新鮮なぬかをお届けいたします。 今話題の健康食品のぬか付けをご自宅で作りませんか? 1kg入</description>
@@ -69,19 +82,6 @@
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>お米、農産品</g:product_type>
-    </item>
-    <item>
-      <g:id>1031</g:id>
-      <title>あじかん 冷凍 厚焼き玉子 500g</title>
-      <description>日本からの輸入品。 冷凍の厚焼き玉子です。 1製品あたりの卵は約6個 カロリーは 185kgcal/100g</description>
-      <link>https://saitofoods.com/products/1031.html</link>
-      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785483897497_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>128.00 THB</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>Saito Foods</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>日本からの輸入品</g:product_type>
     </item>
     <item>
       <g:id>744</g:id>
@@ -534,7 +534,7 @@
       <description>umios特製の大きいサイズの冷凍エビフライ１０尾入り。簡単揚げるだけ。</description>
       <link>https://saitofoods.com/products/1210.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1793947706241_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>129.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -847,7 +847,7 @@
       <description>日本の東フーズさんの特製タコわさび 100gです。 鼻にツーンとくるワサビが堪りません! お酒のお供に、箸休めに。</description>
       <link>https://saitofoods.com/products/989.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784868965002_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>125.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -938,7 +938,7 @@
       <description>工場からの入荷がストップしたため別工場からの新製品です。 アメリカ産の牛肉スライスです。 USビーフスライス 200g入り(ショートプレート) すき焼きや、肉じゃがなどに、使いやすい厚さにスライスしました!! 和食に良くあう厚さです。BLACK ANGUSは赤身と脂身のバランスが絶妙でジューシーな、 欧米を代表する牛肉種。 *トレーにより多少の個体差はありますが、脂は多めです。 お肉屋さん曰く、「この脂がおいしいんです。」との事。</description>
       <link>https://saitofoods.com/products/1110.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1784878810594_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>182.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -1416,7 +1416,7 @@
     </item>
     <item>
       <g:id>1359</g:id>
-      <title>黒豆 小粒納豆　40g*2 ワサビだれ=JC-Nวาซาบิ</title>
+      <title>黒豆 小粒納豆　40g*2 ワサビだれ=JC-NA</title>
       <description>納豆にワサビという意外な組み合わせの商品。たまには変わり種も。</description>
       <link>https://saitofoods.com/products/1359.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/05201407_6a0d5db534a8c.jpg</g:image_link>
@@ -1455,7 +1455,7 @@
     </item>
     <item>
       <g:id>1358</g:id>
-      <title>有機そだち 小粒納豆 3段=JC-Nออร์แกนิก</title>
+      <title>有機そだち 小粒納豆 3段=JC-NA</title>
       <description>使用大豆:アメリカ産 有機小粒大豆、契約栽培大豆を100%使用。 有機栽培大豆とは… ①畑は、2年以上有機肥料で土作りをします ②農薬や化学肥料に頼らないことを基本としています ③遺伝子組換え技術を使用しません 大豆の栽培から納豆の製造まで有機認証を受けた納豆です。 有機しょうゆ使用たれとからし付。 40g * 3パック</description>
       <link>https://saitofoods.com/products/1358.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/05201401_6a0d5c592fe48.jpg</g:image_link>
@@ -2468,7 +2468,7 @@
       <description>豊洲から直送の本マグロ赤身サクです。 超低温で保管しておりますので、配送後は再冷凍せず冷蔵庫にて解凍後にスライスしてお召し上がりください。マグロの王様 本マグロの独特の食感と濃い味をお楽しみいただけます。カットは大体250gとなっておりまして重さは多少前後します。 245baht/100g -&gt; 195baht/100g 届いたロットにより赤身でも中トロ寄りの部位になる場合がございます。恐れ入りますが予めご了承くださいませ。よろしくお願い致します。 **ご注文の翌日配送となります! 解凍する際は、袋に入ったままのマグロを氷水を入れたボウルに入れ、そのまま冷蔵庫で半日ほどかけて解凍します。解凍後はドリップをキッチンペーパーで拭き取り、冷蔵庫でしばらく休ませると、より美味しく仕上がります。</description>
       <link>https://saitofoods.com/products/1303.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/10011158_68dcb4efb3c7c.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>488.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
@@ -2481,7 +2481,7 @@
       <description>豊洲から直送の本マグロ中とろサクです。 超低温で保管しておりますので、配送後は冷凍保管せず冷蔵庫にて解凍後スライスしてお召し上がりください。マグロの王様 本マグロの独特の食感ととろける中トロをお楽しみいただけます。カットは大体200gとなっておりまして重さは多少前後します。 300baht/100g **ご注文の翌日配送となります! 解凍する際は、袋に入ったままのマグロを氷水を入れたボウルに入れ、そのまま冷蔵庫で半日ほどかけて解凍します。解凍後はドリップをキッチンペーパーで拭き取り、冷蔵庫でしばらく休ませると、より美味しく仕上がります。</description>
       <link>https://saitofoods.com/products/1304.html</link>
       <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/10011157_68dcb4ceafabd.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
+      <g:availability>out_of_stock</g:availability>
       <g:price>600.00 THB</g:price>
       <g:condition>new</g:condition>
       <g:brand>Saito Foods</g:brand>
