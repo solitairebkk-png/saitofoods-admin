@@ -306,7 +306,7 @@
   .footer-copyright { text-align: center; color: #999; font-size: 11px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line-soft); }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700;800&display=swap" rel="stylesheet">
-<script src="i18n.js?v=20261204"></script>
+<script src="i18n.js?v=20261226c"></script>
 </head>
 <body>
 <div class="app-shell">
@@ -785,7 +785,7 @@ function setFavoritesFilter() {
 function renderSidebarCategories() {
   const wrap = document.getElementById('sidebar-category-list');
   wrap.innerHTML = `<button class="sidebar-category-item active" data-cat-id="" onclick="setCategoryFilter(null, this)">すべて / All</button>` +
-    allCategories.map(c => `<button class="sidebar-category-item" data-cat-id="${c.id}" onclick="setCategoryFilter('${c.id}', this)">${i18nGetLang() === 'en' && c.name_en ? c.name_en : c.name_ja}</button>`).join('');
+    allCategories.map(c => `<button class="sidebar-category-item" data-cat-id="${c.id}" onclick="setCategoryFilter('${c.id}', this)">${i18nName(c)}</button>`).join('');
 }
 
 function setCategoryFilter(catId, btn) {
@@ -853,7 +853,7 @@ function getFilteredProducts() {
 function promoCardHtml(p, opts) {
   const img = p.image_url ? `<img src="${p.image_url}" onerror="this.parentElement.innerHTML='🍱'">` : '🍱';
   const lang = i18nGetLang();
-  const name = lang === 'en' && p.name_en ? p.name_en : p.name_ja;
+  const name = i18nName(p);
   let priceHtml = `<div class="promo-price">฿${p.price}</div>`;
   let commentHtml = '';
   if (opts && opts.withPromotionPrice) {
@@ -880,7 +880,7 @@ async function loadFavoritesExtraPromotions() {
   try {
     const { data, error } = await supabaseClient
       .from('products')
-      .select('id, name_ja, name_en, price, promotion_price, promotion_comment, image_url')
+      .select('id, name_ja, name_en, name_th, price, promotion_price, promotion_comment, image_url')
       .eq('is_monthly_promotion', true).eq('is_published', true)
       .order('promotion_sort_order', { ascending: true, nullsFirst: false }).order('name_ja', { ascending: true }).limit(3);
     if (error) throw error;
@@ -906,7 +906,7 @@ async function loadFavoritesExtraBargains() {
     if (!ids.length) { scrollEl.innerHTML = '<div class="fav-extra-empty">現在お買い得商品はありません / No sale items right now</div>'; return; }
 
     const { data: products, error } = await supabaseClient
-      .from('products').select('id, name_ja, name_en, price, image_url')
+      .from('products').select('id, name_ja, name_en, name_th, price, image_url')
       .in('id', ids).eq('is_published', true).limit(12);
     if (error) throw error;
     if (!products || !products.length) { scrollEl.innerHTML = '<div class="fav-extra-empty">現在お買い得商品はありません / No sale items right now</div>'; return; }
@@ -970,7 +970,7 @@ function productCardHtml(p) {
          <button class="qty-sel-btn" onclick="event.stopPropagation(); changeQty('${p.id}', 1)">+</button>
        </div>`
     : `<button class="add-cart-btn" onclick="event.stopPropagation(); changeQty('${p.id}', 1)">${i18nText('plist.addBtn')}</button>`;
-  const primaryName = lang === 'en' && p.name_en ? p.name_en : p.name_ja;
+  const primaryName = i18nName(p);
   return `<div class="product-card" onclick="openPModal('${p.id}')"><div class="product-img-wrap">${img}<button class="fav-btn ${isFav ? 'active' : ''}" data-pid="${p.id}" onclick="event.stopPropagation(); toggleFavorite('${p.id}', this)"><svg class="heart-icon" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-10.2-9.1C.2 8.2 1 4.6 4.2 3.2c2.4-1 5.1-.2 6.8 1.8L12 6.2l1-1.2c1.7-2 4.4-2.8 6.8-1.8 3.2 1.4 4 5 2.4 8.2C19.5 15.9 12 20.5 12 20.5z"/></svg></button></div><div class="product-body"><div class="product-name-ja">${primaryName}</div>${p.is_local_special ? `<div class="product-local-tag">${i18nText('plist.localSpecial')}</div>` : ''}${isWeight ? `<div class="product-local-tag" style="color:#1c5279;">${i18nText('plist.weightSale')}</div>` : ''}${orderLimitFor(p) !== null ? `<div class="product-local-tag" style="color:#b45309;">${i18nText('plist.maxPerOrder').replace('{n}', orderLimitFor(p))}</div>` : ''}<div class="product-bottom"><div class="product-price">${priceLabel}</div>${stepper}</div></div></div>`;
 }
 
@@ -1045,13 +1045,11 @@ function updateShippingBubble(count, total) {
   const lang = i18nGetLang();
   if (total >= shippingFreeThreshold) {
     innerEl.classList.remove('notfree');
-    innerEl.textContent = lang === 'en' ? '🎉 Free shipping unlocked!' : '🎉 送料無料になりました！';
+    innerEl.textContent = i18nPick('🎉 送料無料になりました！', '🎉 Free shipping unlocked!', '🎉 ได้ส่งฟรีแล้ว!');
   } else {
     innerEl.classList.add('notfree');
     const diff = shippingFreeThreshold - total;
-    innerEl.textContent = lang === 'en'
-      ? `🚚 ฿${diff} more for free shipping (currently ฿${shippingFeeAmount})`
-      : `🚚 あと ฿${diff} で送料無料！(現在の送料 ฿${shippingFeeAmount})`;
+    innerEl.textContent = i18nPick(`🚚 あと ฿${diff} で送料無料！(現在の送料 ฿${shippingFeeAmount})`, `🚚 ฿${diff} more for free shipping (currently ฿${shippingFeeAmount})`, `🚚 ซื้ออีก ฿${diff} ได้ส่งฟรี! (ค่าส่งตอนนี้ ฿${shippingFeeAmount})`);
   }
   bubbleEl.classList.add('show');
 }
@@ -1169,7 +1167,7 @@ function openPModal(productId, fromBack) {
 
   pmodalProductId = productId;
   pmodalQty = 1;
-  pmodalDescLang = i18nGetLang() === 'en' ? 'en' : 'ja';
+  pmodalDescLang = i18nGetLang() === 'ja' ? 'ja' : 'en';
   document.getElementById('pmodal-qty-num').textContent = '1';
 
   renderGallery(buildGalleryImages(p));
@@ -1180,7 +1178,7 @@ function openPModal(productId, fromBack) {
   favBtn.classList.toggle('active', isFav);
 
   const pModalLang = i18nGetLang();
-  document.getElementById('pmodal-name-ja').textContent = pModalLang === 'en' && p.name_en ? p.name_en : p.name_ja;
+  document.getElementById('pmodal-name-ja').textContent = i18nName(p);
   document.getElementById('pmodal-local-tag').style.display = p.is_local_special ? 'block' : 'none';
   applyPModalDescLang(p);
   const pmodalPriceEl = document.getElementById('pmodal-price');
@@ -1233,7 +1231,7 @@ async function productShareUrl(p, lang) {
   const listUrl = `${base}/product_list.html?view=${encodeURIComponent(p.id)}`;
   const hasPage = Number.isInteger(p.legacy_product_id) && p.description_ja && String(p.description_ja).trim();
   if (!hasPage) return listUrl;
-  const pageUrl = `${base}${lang === 'en' ? '/en' : ''}/products/${p.legacy_product_id}.html`;
+  const pageUrl = `${base}${lang !== 'ja' ? '/en' : ''}/products/${p.legacy_product_id}.html`;
   if (_sharePageExists[pageUrl] === undefined) {
     try {
       const res = await fetch(pageUrl, { method: 'HEAD', cache: 'no-store' });
@@ -1252,7 +1250,7 @@ async function sharePModalTo(kind) {
   if (!p) return;
   const lang = i18nGetLang();
   const url = await productShareUrl(p, lang);
-  const title = lang === 'en' && p.name_en ? p.name_en : p.name_ja;
+  const title = i18nName(p);
   if (kind === 'x') {
     window.open('https://x.com/intent/post?text=' + encodeURIComponent(title) + '&url=' + encodeURIComponent(url), '_blank', 'noopener');
   } else if (kind === 'line') {
@@ -1271,7 +1269,7 @@ async function sharePModalProduct() {
   if (!p) return;
   const lang = i18nGetLang();
   const url = await productShareUrl(p, lang);
-  const title = lang === 'en' && p.name_en ? p.name_en : p.name_ja;
+  const title = i18nName(p);
   if (navigator.share) {
     try { await navigator.share({ title, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
   }

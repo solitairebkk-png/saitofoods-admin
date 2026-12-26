@@ -34,6 +34,7 @@
   @keyframes anniversary-shine { 0% { left: -150%; } 45% { left: 150%; } 100% { left: 150%; } }
   .site-anniversary-main { color: var(--red); font-size: 19px; font-weight: 900; text-align: center; white-space: nowrap; line-height: 1.2; }
   .site-anniversary-since { display: block; font-size: 10.5px; font-weight: 700; color: #3A2410; text-align: center; margin-top: 1px; }
+  html[lang="th"] #translate-comment-btn { display: none !important; }
   .site-lang-btn { background: #fff; color: var(--brand-dark); font-weight: 800; border: none; border-radius: 20px; padding: 7px 14px; font-size: 12px; cursor: pointer; flex-shrink: 0; font-family: inherit; }
   .site-sns { display: flex; gap: 6px; flex-shrink: 0; }
   .site-sns a { width: 30px; height: 30px; border-radius: 50%; background: #fff; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 4px rgba(0,0,0,0.18); }
@@ -275,7 +276,7 @@
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="i18n.js?v=20261204"></script>
+<script src="i18n.js?v=20261226c"></script>
 </head>
 <body>
 <div class="app-shell">
@@ -283,7 +284,7 @@
 <header class="site-header">
   <div class="site-header-inner">
     <div class="site-brand">
-      <div class="site-anniversary"><div class="site-anniversary-text"><span class="site-anniversary-main"><span id="anniversary-years"></span>周年！</span><span class="site-anniversary-since" data-i18n="anniversary.since">since 1997</span></div></div>
+      <div class="site-anniversary"><div class="site-anniversary-text"><span class="site-anniversary-main"><span data-i18n="anniversary.pre"></span><span id="anniversary-years"></span><span data-i18n="anniversary.post">周年！</span></span><span class="site-anniversary-since" data-i18n="anniversary.since">since 1997</span></div></div>
       <a href="index.html" class="site-logo-mark">
         <img src="https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/logo4.png" alt="サイトウフーズ SAITO FOODS CO.,LTD.">
       </a>
@@ -396,11 +397,11 @@
         </div>
       </div>
       <div class="totals-row" id="totals-original-row" style="display:none;color:#7A5C1E;"><span data-i18n="cart.originalSubtotal">元のご注文小計 / Original order subtotal</span><span id="totals-original">฿0</span></div>
-      <div class="totals-row"><span id="totals-subtotal-label">小計 / Subtotal</span><span id="totals-subtotal">฿0</span></div>
+      <div class="totals-row"><span id="totals-subtotal-label" data-th="ยอดรวมสินค้า">小計 / Subtotal</span><span id="totals-subtotal">฿0</span></div>
       <div class="totals-row" id="totals-shipping-row"><span data-i18n="cart.shippingRow">配送料 / Shipping</span><span id="totals-shipping">฿0</span></div>
       <div class="totals-row" id="totals-discount-row" style="display:none;color:var(--brand-dark);"><span data-i18n="cart.discountRow">割引 / Discount</span><span id="totals-discount">-฿0</span></div>
       <div class="totals-row" id="totals-points-row" style="display:none;color:var(--brand-dark);"><span data-i18n="cart.pointsUsedRow">ポイント利用 / Points used</span><span id="totals-points">-฿0</span></div>
-      <div class="totals-row total"><span id="totals-total-label">合計 / Total</span><span id="totals-total">฿0</span></div>
+      <div class="totals-row total"><span id="totals-total-label" data-th="ยอดรวม">合計 / Total</span><span id="totals-total">฿0</span></div>
       <div class="totals-row" id="totals-grand-row" style="display:none;font-weight:800;color:var(--brand-dark);border-top:1.5px dashed var(--line-soft);margin-top:6px;padding-top:8px;"><span data-i18n="cart.grandTotal">総合計(元のご注文+今回追加分) / Grand total (original + additional)</span><span id="totals-grand">฿0</span></div>
       <div style="font-size:11px;color:#999;margin-top:6px;" data-i18n="cart.weightNote">※ 量り売り商品は概算価格×数量の目安金額で合計に含まれます。実際の金額は重量確定後に確定します(送料は注文時点で決まったものが適用され、後から追加請求されることはありません)</div>
     </div>
@@ -522,7 +523,7 @@
       <div class="cod-info-box" id="cod-info-box" style="display:none;">
         <span class="delivery-only" data-i18n="cart.codNote">配達時に配達員へ直接お支払いください。おつりは必ず準備してお伺いします。</span><span class="pickup-only" data-i18n="cart.storeNote">お受け取りの際に、店頭でお支払いください。 / Please pay at the store when you pick up your order.</span>
       </div>
-      <div class="qr-info-box" id="qr-info-box">
+      <div class="qr-info-box" id="qr-info-box" data-th="<b>⚠️ กรุณาชำระเงิน (QR / โอนเงิน) ภายในวันที่สั่งซื้อ</b><br>ชำระได้จากหน้าที่แสดงหลังยืนยันคำสั่งซื้อ<br>หากตรวจสอบการชำระไม่ได้ เราอาจส่งอีเมลแจ้งไปยังอีเมลที่ลงทะเบียน">
         <b>⚠️ ご注文当日中に、お支払い(QR・銀行振込)をお願いいたします。</b><br>
         ご注文確定後に表示される画面から、そのままお支払いいただけます。<br>
         ご確認が取れない場合は、念のためご登録のメールアドレスにお知らせをお送りすることがあります。<br>
@@ -617,30 +618,29 @@
         TEL: 02-258-9878 / 06-5618-9906<br>
         Email: <a href="mailto:orders@saitofoods.com">orders@saitofoods.com</a><br>
         Tax ID: 0-1055-40079-19-1<br>
-        ※ 直売店も同住所で営業しております。<br>
-        店頭でも商品をお買い求めいただけます。<br>
+        <span data-i18n="footer.addressNote">※ 直売店も同住所で営業しております。店頭でも商品をお買い求めいただけます。</span><br>
         <a href="https://maps.app.goo.gl/QKdhHvcsrUkLti857" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.mapLink">📍 地図で見る / View on map</span></a>
       </p>
     </div>
 
     <div class="footer-section">
-      <h3>配送エリアについて / Delivery Area</h3>
+      <h3 data-i18n="footer.deliveryAreaTitle">配送エリアについて / Delivery Area</h3>
       <p>
-        バンコク・シラチャ・パタヤは<br>自社配送でお届けします。<br>
-        それ以外の地域は、外部のクール便<br>(冷蔵・冷凍配送サービス)を利用して<br>全国どこへでもお届け可能です。<br>詳しくはお問い合わせください。
+        <span data-i18n="footer.deliveryAreaText">バンコク・シラチャ・パタヤは<br>自社配送でお届けします。<br>
+        それ以外の地域は、外部のクール便<br>(冷蔵・冷凍配送サービス)を利用して<br>全国どこへでもお届け可能です。<br>詳しくはお問い合わせください。</span>
       </p>
       <div class="footer-area-images">
         <div class="footer-area-image-item">
           <a href="https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/delivery-area-bangkok.jpg" target="_blank" rel="noopener noreferrer">
             <img src="https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/delivery-area-bangkok.jpg" alt="バンコク配送エリア">
           </a>
-          <span>バンコクエリア</span>
+          <span data-i18n="footer.bangkokArea">バンコクエリア</span>
         </div>
         <div class="footer-area-image-item">
           <a href="https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/delivery-area-sriracha.jpg" target="_blank" rel="noopener noreferrer">
             <img src="https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/delivery-area-sriracha.jpg" alt="シラチャエリア">
           </a>
-          <span>シラチャエリア</span>
+          <span data-i18n="footer.srirachaArea">シラチャエリア</span>
         </div>
       </div>
     </div>
@@ -668,6 +668,8 @@ const GAS_URL = 'https://script.google.com/macros/s/AKfycbwhV5IKDbadgS7-nAEo8At2
 
 // PromptPay QR生成用(local_order.html・rakugo.storeと同一ロジック・同一口座)
 const PROMPTPAY_BILLER_ID = '010554007919109';
+// タイ語のときだけタイ語の文言を使う(日本語・英語の表示は従来どおり)
+function L(thai, other) { return window.i18nGetLang && i18nGetLang() === 'th' ? thai : other; }
 const PROMPTPAY_REF1 = 'REF001';
 const PROMPTPAY_REF2 = 'REF002';
 const PROMPTPAY_TERMINAL = 'IFB0639311943';
@@ -713,7 +715,7 @@ async function login() {
   errEl.textContent = '';
 
   const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-  if (error) { errEl.textContent = 'ログインに失敗しました / Login failed: ' + error.message; return; }
+  if (error) { errEl.textContent = L('เข้าสู่ระบบไม่สำเร็จ: ', 'ログインに失敗しました / Login failed: ') + error.message; return; }
 
   await loadCustomerAndInit(data.user.id);
 }
@@ -793,7 +795,7 @@ async function loadCustomerAndInit(userId) {
     .eq('auth_user_id', userId);
 
   if (error || !rows || rows.length === 0) {
-    document.getElementById('login-error').textContent = 'お客様情報が見つかりませんでした / Customer record not found.';
+    document.getElementById('login-error').textContent = L('ไม่พบข้อมูลลูกค้า', 'お客様情報が見つかりませんでした / Customer record not found.');
     return;
   }
   currentCustomer = rows[0];
@@ -845,7 +847,7 @@ async function checkAddToOrderMode() {
     bannerEl.style.display = 'block';
     bannerEl.style.background = '#fbe9e6';
     bannerEl.style.borderColor = 'var(--red)';
-    bannerTextEl.textContent = `ご注文 #${orderId.slice(0, 8).toUpperCase()} はすでに準備が始まっているため、追加注文できません。恐れ入りますが、通常のご注文としてお進みいただくか、直接お問い合わせください。 / This order has already started preparation, so items can no longer be added. Please place a new regular order, or contact us directly.`;
+    bannerTextEl.textContent = L(`คำสั่งซื้อ #${orderId.slice(0, 8).toUpperCase()} เริ่มจัดเตรียมแล้ว ไม่สามารถสั่งเพิ่มได้ กรุณาสั่งเป็นคำสั่งซื้อใหม่ หรือติดต่อเรา`, `ご注文 #${orderId.slice(0, 8).toUpperCase()} はすでに準備が始まっているため、追加注文できません。恐れ入りますが、通常のご注文としてお進みいただくか、直接お問い合わせください。 / This order has already started preparation, so items can no longer be added. Please place a new regular order, or contact us directly.`);
     return;
   }
 
@@ -856,7 +858,7 @@ async function checkAddToOrderMode() {
   document.getElementById('delivery-card').style.display = 'none';
   bannerEl.style.display = 'block';
   actionsEl.style.display = 'block';
-  bannerTextEl.innerHTML = `🎉 ご注文 #${orderId.slice(0, 8).toUpperCase()} はまだ準備開始前なので、追加で商品を選べます!配送日時はその注文と同じになります。<br>` +
+  bannerTextEl.innerHTML = L(`🎉 คำสั่งซื้อ #${orderId.slice(0, 8).toUpperCase()} ยังไม่เริ่มจัดเตรียม สามารถเลือกสินค้าเพิ่มได้ วันและเวลาจัดส่งเหมือนคำสั่งซื้อเดิม<br>`, `🎉 ご注文 #${orderId.slice(0, 8).toUpperCase()} はまだ準備開始前なので、追加で商品を選べます!配送日時はその注文と同じになります。<br>`) +
     `📅 ${order.delivery_date || '-'}　${order.condo_name ? '🏢 ' + order.condo_name : (order.delivery_time_slot || '')}`;
 
   renderAddToOriginalItems(order);
@@ -881,7 +883,7 @@ function renderAddToOriginalItems(order) {
   if (items.length === 0) { wrapEl.style.display = 'none'; return; }
 
   listEl.innerHTML = items.map(it => {
-    const qty = it.sale_type === 'weight' ? `${it.quantity}` : `${it.quantity}点`;
+    const qty = it.sale_type === 'weight' ? `${it.quantity}` : L(`${it.quantity} ชิ้น`, `${it.quantity}点`);
     return `${it.product_name_snapshot} × ${qty} — ฿${it.total_price}`;
   }).join('<br>');
   subtotalEl.textContent = `฿${order.subtotal || 0}`;
@@ -1017,16 +1019,16 @@ function updateDeliveryRestrictionNote() {
     const namesJa = [...new Set(items.map(i => i.name))].join('、');
     const namesEn = [...new Set(items.map(i => i.name_en || i.name))].join(', ');
     parts.push(`<div style="color:#8a5a00;background:#fdf3d0;border-radius:6px;padding:8px 10px;">` +
-      `※ カート内の「${escNote(namesJa)}」は、配送日の前日${hour}:00までのご注文が対象です。そのため、選べる配送日が限られています。<br>` +
-      `Items in your cart (${escNote(namesEn)}) must be ordered by ${hour}:00 the day before delivery, so some delivery dates are not available.</div>`);
+      L(`※ สินค้า "${escNote(namesEn)}" ต้องสั่งก่อนเวลา ${hour}:00 น. ของวันก่อนจัดส่ง จึงเลือกวันจัดส่งได้จำกัด<br>`, `※ カート内の「${escNote(namesJa)}」は、配送日の前日${hour}:00までのご注文が対象です。そのため、選べる配送日が限られています。<br>`) +
+      L('', `Items in your cart (${escNote(namesEn)}) must be ordered by ${hour}:00 the day before delivery, so some delivery dates are not available.</div>`));
   }
 
   const condo = selectedCondoName();
   const blocked = cartItemsBlockedForCondo(condo);
   if (blocked.length) {
     parts.push(`<div style="color:#b3261e;background:#fdecea;border-radius:6px;padding:8px 10px;margin-top:6px;font-weight:600;">` +
-      `申し訳ございません、「${escNote(blocked.map(i => i.name).join('、'))}」は${escNote(condo)}へはお届けできません。カートから外してください。<br>` +
-      `Sorry, ${escNote(blocked.map(i => i.name_en || i.name).join(', '))} cannot be delivered to ${escNote(condo)}. Please remove it from your cart.</div>`);
+      L(`ขออภัย "${escNote(blocked.map(i => i.name_en || i.name).join(', '))}" ไม่สามารถจัดส่งไปยัง ${escNote(condo)} ได้ กรุณานำออกจากตะกร้า<br>`, `申し訳ございません、「${escNote(blocked.map(i => i.name).join('、'))}」は${escNote(condo)}へはお届けできません。カートから外してください。<br>`) +
+      L('', `Sorry, ${escNote(blocked.map(i => i.name_en || i.name).join(', '))} cannot be delivered to ${escNote(condo)}. Please remove it from your cart.</div>`));
   }
   box.innerHTML = parts.join('');
 }
@@ -1060,7 +1062,7 @@ async function initSrirachaFlow() {
     srirachaDateRows = data || [];
     renderSrirachaDateOptions();
   } catch (e) {
-    select.innerHTML = '<option value="">読み込みに失敗しました</option>';
+    select.innerHTML = L('<option value="">โหลดข้อมูลไม่สำเร็จ</option>', '<option value="">読み込みに失敗しました</option>');
   }
 
   // マイページでコンドミニアムを登録済みなら、そのコンドミニアムを配送している曜日の日付を先に選んでおく
@@ -1099,7 +1101,9 @@ function renderSrirachaDateOptions() {
     dates = onlyMine;
     const dayJa = regDow === 2 ? '火曜日' : '木曜日';
     const dayEn = regDow === 2 ? 'Tuesdays' : 'Thursdays';
-    hintEl.textContent = i18nGetLang() === 'en'
+    hintEl.textContent = i18nGetLang() === 'th'
+      ? `📌 คอนโดที่ลงทะเบียนไว้ (${currentCustomer.condo_name}) จัดส่งทุก${regDow === 2 ? 'วันอังคาร' : 'วันพฤหัสบดี'} หากต้องการเปลี่ยน กรุณาแก้ไขในหน้าบัญชีของฉัน`
+      : i18nGetLang() === 'en'
       ? `📌 Your registered condominium (${currentCustomer.condo_name}) is delivered on ${dayEn}. To change it, please update My Page.`
       : `📌 ご登録のコンドミニアム(${currentCustomer.condo_name})は${dayJa}のお届けです。変更する場合はマイページで更新してください。`;
     hintEl.style.display = 'block';
@@ -1111,10 +1115,10 @@ function renderSrirachaDateOptions() {
         // ローカルのタイムゾーンずれで曜日が1日ずれないよう、日付文字列から直接曜日を計算する
         const parts = d.delivery_date.split('-').map(Number);
         const dow = new Date(parts[0], parts[1] - 1, parts[2]).getDay();
-        const label = `${d.delivery_date} (${dow === 2 ? '火' : (dow === 4 ? '木' : '')})`;
+        const label = `${d.delivery_date} (${dow === 2 ? L('อังคาร', '火') : (dow === 4 ? L('พฤหัสบดี', '木') : '')})`;
         return `<option value="${d.delivery_date}" data-dow="${dow}">${label}</option>`;
       }).join('')
-    : '<option value="">配送日が設定されていません / No date set yet</option>';
+    : L('<option value="">ยังไม่ได้กำหนดวันจัดส่ง</option>', '<option value="">配送日が設定されていません / No date set yet</option>');
   if (prev && dates.some(d => d.delivery_date === prev)) select.value = prev;
 }
 
@@ -1131,7 +1135,7 @@ function onSrirachaDateChange() {
     .sort((a, b) => (isOtherCondo(a.name) - isOtherCondo(b.name)) || String(a.name).localeCompare(String(b.name), 'en'));
   condoSelect.innerHTML = list.length
     ? list.map(c => `<option value="${c.name}">${c.name}</option>`).join('')
-    : '<option value="">コンドミニアムがありません</option>';
+    : L('<option value="">ไม่มีคอนโดมิเนียม</option>', '<option value="">コンドミニアムがありません</option>');
   // マイページで登録済みのコンドミニアムが、この曜日の一覧にあれば最初から選んでおく
   const myCondo = currentCustomer && currentCustomer.condo_name;
   if (myCondo && list.some(c => c.name === myCondo)) condoSelect.value = myCondo;
@@ -1154,13 +1158,13 @@ async function initPattayaFlow() {
     pattayaDateRows = data || [];
     renderPattayaDateOptions();
   } catch (e) {
-    dateSelect.innerHTML = '<option value="">読み込みに失敗しました</option>';
+    dateSelect.innerHTML = L('<option value="">โหลดข้อมูลไม่สำเร็จ</option>', '<option value="">読み込みに失敗しました</option>');
   }
 
   const condoSelect = document.getElementById('pattaya-condo-select');
   condoSelect.innerHTML = allCondos.length
     ? allCondos.map(c => `<option value="${c.name}">${c.name}</option>`).join('')
-    : '<option value="">コンドミニアムがありません</option>';
+    : L('<option value="">ไม่มีคอนโดมิเนียม</option>', '<option value="">コンドミニアムがありません</option>');
   onCondoSelectChange('pattaya');
 }
 
@@ -1171,7 +1175,7 @@ function renderPattayaDateOptions() {
   const dates = filterCutoffDates(pattayaDateRows);
   dateSelect.innerHTML = dates.length
     ? dates.map(d => `<option value="${d.delivery_date}">${d.delivery_date}</option>`).join('')
-    : '<option value="">配送日が設定されていません / No date set yet</option>';
+    : L('<option value="">ยังไม่ได้กำหนดวันจัดส่ง</option>', '<option value="">配送日が設定されていません / No date set yet</option>');
   if (prev && dates.some(d => d.delivery_date === prev)) dateSelect.value = prev;
 }
 
@@ -1194,13 +1198,13 @@ function onCondoSelectChange(area) {
 async function loadSidebarCategories() {
   const listEl = document.getElementById('sidebar-category-list');
   if (!listEl) return;
-  const allLabel = i18nGetLang() === 'en' ? 'All Products' : 'すべて / All';
+  const allLabel = L('สินค้าทั้งหมด', i18nGetLang() === 'en' ? 'All Products' : 'すべて / All');
   try {
-    const { data, error } = await supabaseClient.from('categories').select('id,name_ja,name_en,sort_order').order('sort_order');
+    const { data, error } = await supabaseClient.from('categories').select('id,name_ja,name_en,name_th,sort_order').order('sort_order');
     if (error) throw error;
     const links = [`<a class="sidebar-category-item" href="product_list.html">${allLabel}</a>`]
       .concat((data || []).map(c =>
-        `<a class="sidebar-category-item" href="product_list.html?category_id=${c.id}">${i18nGetLang() === 'en' && c.name_en ? c.name_en : c.name_ja}</a>`
+        `<a class="sidebar-category-item" href="product_list.html?category_id=${c.id}">${i18nName(c)}</a>`
       ));
     listEl.innerHTML = links.join('');
   } catch (e) {
@@ -1253,7 +1257,9 @@ function renderShippingBanner(judgeSubtotal) {
   bannerEl.classList.remove('free', 'notfree');
 
   if (amount <= 0) {
-    bannerEl.innerHTML = lang === 'en'
+    bannerEl.innerHTML = lang === 'th'
+      ? `🚚 สั่งซื้อครบ <b>฿${shippingFreeThreshold}</b> ขึ้นไป ส่งฟรี<br>หากไม่ถึง ฿${shippingFreeThreshold} คิดค่าจัดส่ง <b>฿${shippingFeeAmount}</b>`
+      : lang === 'en'
       ? `🚚 Orders of <b>฿${shippingFreeThreshold}</b> or more get free shipping.<br>` +
         `Below ฿${shippingFreeThreshold}, a shipping fee of <b>฿${shippingFeeAmount}</b> applies.`
       : `🚚 合計金額 <b>฿${shippingFreeThreshold}</b> 以上のご注文で配送料無料です。<br>` +
@@ -1263,11 +1269,13 @@ function renderShippingBanner(judgeSubtotal) {
 
   if (amount >= shippingFreeThreshold) {
     bannerEl.classList.add('free');
-    bannerEl.innerHTML = lang === 'en' ? `🎉 <b>Free shipping unlocked!</b>` : `🎉 <b>配送料無料になりました！</b>`;
+    bannerEl.innerHTML = L(`🎉 <b>ได้รับสิทธิ์ส่งฟรีแล้ว!</b>`, lang === 'en' ? `🎉 <b>Free shipping unlocked!</b>` : `🎉 <b>配送料無料になりました！</b>`);
   } else {
     bannerEl.classList.add('notfree');
     const diff = shippingFreeThreshold - amount;
-    bannerEl.innerHTML = lang === 'en'
+    bannerEl.innerHTML = lang === 'th'
+      ? `🚚 สั่งเพิ่มอีก <b>฿${diff}</b> ส่งฟรี!<br>หากยอดไม่ถึง ฿${shippingFreeThreshold} คิดค่าจัดส่ง <b>฿${shippingFeeAmount}</b>`
+      : lang === 'en'
       ? `🚚 <b>฿${diff} more</b> for free shipping!<br>If the total is under ฿${shippingFreeThreshold}, a shipping fee of <b>฿${shippingFeeAmount}</b> applies.`
       : `🚚 あと <b>฿${diff}</b> で配送料無料！<br>合計金額 ฿${shippingFreeThreshold} に満たない場合は配送料 <b>฿${shippingFeeAmount}</b> がかかります。`;
   }
@@ -1296,11 +1304,11 @@ async function loadCartItems() {
 
   const { data: fetchedProducts, error } = await supabaseClient
     .from('products')
-    .select('id, name_ja, name_en, price, promotion_price, is_monthly_promotion, unit_price, unit_label, sale_type, image_url, is_unlimited_stock, stock_qty, excluded_areas, excluded_condos, order_cutoff_prev_day_hour, max_per_order')
+    .select('id, name_ja, name_en, price, promotion_price, is_monthly_promotion, unit_price, unit_label, sale_type, image_url, is_unlimited_stock, stock_qty, name_th, excluded_areas, excluded_condos, order_cutoff_prev_day_hour, max_per_order')
     .in('id', ids);
 
   if (error || !fetchedProducts) {
-    listEl.innerHTML = '<div class="empty-cart-note">読み込みに失敗しました / Failed to load cart</div>';
+    listEl.innerHTML = L('<div class="empty-cart-note">โหลดตะกร้าไม่สำเร็จ</div>', '<div class="empty-cart-note">読み込みに失敗しました / Failed to load cart</div>');
     return;
   }
 
@@ -1314,11 +1322,11 @@ async function loadCartItems() {
     products = fetchedProducts.filter(p => !blockedIds.has(p.id));
     blockedIds.forEach(id => delete map[id]);
     localStorage.setItem('saitofoods_cart', JSON.stringify(map));
-    alert(
+    alert(L(`ขออภัย สินค้าต่อไปนี้ไม่จำหน่ายในพื้นที่ ${customerAreaName} จึงถูกนำออกจากตะกร้า:\n` + blockedProducts.map(p => '・' + (p.name_th || p.name_en || p.name_ja || p.id)).join('\n'),
       `申し訳ございません、以下の商品は${customerAreaName}エリアではお取り扱いできないため、カートから外しました。\n` +
       blockedProducts.map(p => '・' + (p.name_ja || p.name_en || p.id)).join('\n') +
       `\n\nSorry, the following item(s) are not available in the ${customerAreaName} area and have been removed from your cart:\n` +
-      blockedProducts.map(p => '・' + (p.name_en || p.name_ja || p.id)).join('\n')
+      blockedProducts.map(p => '・' + (p.name_en || p.name_ja || p.id)).join('\n'))
     );
   }
 
@@ -1326,6 +1334,7 @@ async function loadCartItems() {
     product_id: p.id,
     name: p.name_ja,
     name_en: p.name_en,
+    name_th: p.name_th,
     sale_type: p.sale_type,
     price: effectivePrice(p),
     original_price: p.price,
@@ -1372,17 +1381,17 @@ function renderCart() {
     const img = item.image_url ? `<img src="${item.image_url}" class="cart-item-img" onerror="this.style.visibility='hidden'">` : `<div class="cart-item-img"></div>`;
     const hasDiscount = !isWeight && item.original_price != null && item.price < item.original_price;
     const priceLabel = isWeight
-      ? `฿${item.price} <span style="font-weight:400;color:#999;">(概算・単価 ${item.unit_price ?? '-'} / ${item.unit_label || ''})</span>`
+      ? `฿${item.price} <span style="font-weight:400;color:#999;">(${L('ประมาณการ ・ ราคาต่อหน่วย', '概算・単価')} ${item.unit_price ?? '-'} / ${item.unit_label || ''})</span>`
       : (hasDiscount
           ? `<span style="text-decoration:line-through;color:#999;font-weight:600;margin-right:5px;">฿${item.original_price}</span>฿${item.price}`
           : `฿${item.price}`);
-    const displayName = i18nGetLang() === 'en' && item.name_en ? item.name_en : item.name;
+    const displayName = window.i18nName ? i18nName({ name_ja: item.name, name_en: item.name_en, name_th: item.name_th }) : item.name;
     // 注文確定時に「在庫が足りない」と判定された商品は、行を赤く囲んで残り在庫数を表示する(2026-11-23)
     const isShort = !!item.stockShort && item.quantity > item.stockShort.available;
     const shortNote = isShort
       ? (item.stockShort.available > 0
-          ? `<div style="font-size:12px;color:#c62828;font-weight:700;margin-top:3px;">在庫は残り${item.stockShort.available}個です。数量を減らしてください / Only ${item.stockShort.available} left. Please reduce the quantity.</div>`
-          : `<div style="font-size:12px;color:#c62828;font-weight:700;margin-top:3px;">在庫がなくなりました。✕で削除してください / Out of stock. Please remove it with ✕.</div>`)
+          ? L(`<div style="font-size:12px;color:#c62828;font-weight:700;margin-top:3px;">เหลือสินค้า ${item.stockShort.available} ชิ้น กรุณาลดจำนวน</div>`, `<div style="font-size:12px;color:#c62828;font-weight:700;margin-top:3px;">在庫は残り${item.stockShort.available}個です。数量を減らしてください / Only ${item.stockShort.available} left. Please reduce the quantity.</div>`)
+          : L('<div style="font-size:12px;color:#c62828;font-weight:700;margin-top:3px;">สินค้าหมด กรุณากด ✕ เพื่อลบ</div>', `<div style="font-size:12px;color:#c62828;font-weight:700;margin-top:3px;">在庫がなくなりました。✕で削除してください / Out of stock. Please remove it with ✕.</div>`))
       : '';
     return `
       <div class="cart-item-row"${isShort ? ' style="border:2px solid #c62828;border-radius:8px;padding:6px;background:#fff5f5;"' : ''}>
@@ -1390,7 +1399,7 @@ function renderCart() {
         <div class="cart-item-info">
           <div class="cart-item-name">${displayName}${isWeight ? `<span class="cart-item-weight-tag">${i18nText('cart.weightTag')}</span>` : ''}</div>
           <div class="cart-item-price">${priceLabel}</div>
-          ${item.orderLimit ? `<div style="font-size:11px;color:#b45309;margin-top:2px;">1回のご注文 ${item.orderLimit}個まで / Limit ${item.orderLimit} per order</div>` : ''}
+          ${item.orderLimit ? L(`<div style="font-size:11px;color:#b45309;margin-top:2px;">สั่งได้สูงสุด ${item.orderLimit} ชิ้นต่อครั้ง</div>`, `<div style="font-size:11px;color:#b45309;margin-top:2px;">1回のご注文 ${item.orderLimit}個まで / Limit ${item.orderLimit} per order</div>`) : ''}
           ${shortNote}
         </div>
         <div class="cart-item-controls">
@@ -1411,12 +1420,12 @@ function updateQty(index, delta) {
   if (!item) return;
   const max = item.maxQty && item.maxQty > 0 ? item.maxQty : 999;
   if (delta > 0 && item.orderLimit && item.quantity >= item.orderLimit) {
-    alert('この商品は1回のご注文 ' + item.orderLimit + '個までです / Limit ' + item.orderLimit + ' per order for this item.');
+    alert(L('สินค้านี้สั่งได้สูงสุดครั้งละ ' + item.orderLimit + ' ชิ้น', 'この商品は1回のご注文 ' + item.orderLimit + '個までです / Limit ' + item.orderLimit + ' per order for this item.'));
     return;
   }
   // 在庫不足と判定された商品は、残り在庫数までしか増やせない
   if (delta > 0 && item.stockShort && item.quantity >= item.stockShort.available) {
-    alert('この商品の在庫は残り' + item.stockShort.available + '個です / Only ' + item.stockShort.available + ' left in stock.');
+    alert(L('สินค้านี้เหลือ ' + item.stockShort.available + ' ชิ้น', 'この商品の在庫は残り' + item.stockShort.available + '個です / Only ' + item.stockShort.available + ' left in stock.'));
     return;
   }
   item.quantity = Math.max(1, Math.min(max, item.quantity + delta));
@@ -1455,14 +1464,15 @@ function showOutOfStock(list, msgEl) {
     const nameEn = entry.name_en || (ci && ci.name_en) || nameJa;
     const ja = avail === null ? nameJa : (avail > 0 ? `${nameJa}(残り${avail}個)` : `${nameJa}(在庫なし)`);
     const en = avail === null ? nameEn : (avail > 0 ? `${nameEn} (${avail} left)` : `${nameEn} (out of stock)`);
-    lines.push({ ja, en });
+    const th = avail === null ? nameEn : (avail > 0 ? `${nameEn} (เหลือ ${avail} ชิ้น)` : `${nameEn} (สินค้าหมด)`);
+    lines.push({ ja, en, th });
   });
 
   msgEl.textContent = '';
   msgEl.className = 'error';
   const head = document.createElement('div');
   head.style.fontWeight = '700';
-  head.textContent = '申し訳ございません、ご注文の間に他のお客様のご注文があり、以下の商品の在庫が足りなくなりました。 / Sorry, the following item(s) ran out of stock while you were ordering.';
+  head.textContent = L('ขออภัย มีลูกค้าท่านอื่นสั่งซื้อระหว่างที่คุณทำรายการ สินค้าต่อไปนี้จึงมีไม่พอ', '申し訳ございません、ご注文の間に他のお客様のご注文があり、以下の商品の在庫が足りなくなりました。 / Sorry, the following item(s) ran out of stock while you were ordering.');
   msgEl.appendChild(head);
   const ul = document.createElement('ul');
   ul.style.cssText = 'text-align:left;margin:8px auto;max-width:420px;padding-left:20px;';
@@ -1473,14 +1483,14 @@ function showOutOfStock(list, msgEl) {
   });
   msgEl.appendChild(ul);
   const tail = document.createElement('div');
-  tail.textContent = '数量を減らすか、商品を削除してから、もう一度「注文を確定する」を押してください。 / Please reduce the quantity or remove the item(s), then press "Place order" again.';
+  tail.textContent = L('กรุณาลดจำนวนหรือลบสินค้า แล้วกด "ยืนยันคำสั่งซื้อ" อีกครั้ง', '数量を減らすか、商品を削除してから、もう一度「注文を確定する」を押してください。 / Please reduce the quantity or remove the item(s), then press "Place order" again.');
   msgEl.appendChild(tail);
   if (cart.some(c => c.stockShort)) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'btn-primary';
     b.style.cssText = 'margin-top:10px;';
-    b.textContent = '在庫に合わせて自動で調整する / Adjust to available stock';
+    b.textContent = L('ปรับจำนวนตามสต็อกอัตโนมัติ', '在庫に合わせて自動で調整する / Adjust to available stock');
     b.onclick = adjustCartToStock;
     msgEl.appendChild(b);
   }
@@ -1500,7 +1510,7 @@ function adjustCartToStock() {
   renderCart();
   const msgEl = document.getElementById('submit-msg');
   msgEl.className = 'success';
-  msgEl.textContent = '在庫に合わせて数量を調整しました。内容をご確認のうえ、もう一度「注文を確定する」を押してください。 / Quantities were adjusted to the available stock. Please review and press "Place order" again.';
+  msgEl.textContent = L('ปรับจำนวนตามสต็อกแล้ว กรุณาตรวจสอบ แล้วกด "ยืนยันคำสั่งซื้อ" อีกครั้ง', '在庫に合わせて数量を調整しました。内容をご確認のうえ、もう一度「注文を確定する」を押してください。 / Quantities were adjusted to the available stock. Please review and press "Place order" again.');
 }
 
 function removeItem(index) {
@@ -1542,10 +1552,10 @@ function updateTotals() {
     shippingEl.textContent = `฿${shippingCost}`;
     shippingRow.classList.remove('free');
   } else if (shippingCost < 0) {
-    shippingEl.textContent = `🎉 無料(元注文の送料฿${-shippingCost}分を相殺) / Free (offsets ฿${-shippingCost} already paid)`;
+    shippingEl.textContent = L(`🎉 ฟรี (หักค่าจัดส่งที่ชำระแล้ว ฿${-shippingCost})`, `🎉 無料(元注文の送料฿${-shippingCost}分を相殺) / Free (offsets ฿${-shippingCost} already paid)`);
     shippingRow.classList.add('free');
   } else {
-    shippingEl.textContent = subtotal > 0 ? '🎉 無料 / Free' : '฿0';
+    shippingEl.textContent = subtotal > 0 ? L('🎉 ฟรี', '🎉 無料 / Free') : '฿0';
     shippingRow.classList.add('free');
   }
 
@@ -1576,14 +1586,14 @@ function updateTotals() {
   if (addToOrderId && addToOrderInfo) {
     originalRow.style.display = 'flex';
     document.getElementById('totals-original').textContent = `฿${addToOrderInfo.subtotal || 0}`;
-    subtotalLabelEl.textContent = '追加分小計 / Additional subtotal';
-    totalLabelEl.textContent = '追加分の合計 / Total for this addition';
+    subtotalLabelEl.textContent = L('ยอดรวมที่เพิ่ม', '追加分小計 / Additional subtotal');
+    totalLabelEl.textContent = L('ยอดรวมของรายการที่เพิ่ม', '追加分の合計 / Total for this addition');
     grandRow.style.display = 'flex';
     document.getElementById('totals-grand').textContent = `฿${(addToOrderInfo.total_amount || 0) + total}`;
   } else {
     originalRow.style.display = 'none';
-    subtotalLabelEl.textContent = '小計 / Subtotal';
-    totalLabelEl.textContent = '合計 / Total';
+    subtotalLabelEl.textContent = L('ยอดรวมสินค้า', '小計 / Subtotal');
+    totalLabelEl.textContent = L('ยอดรวม', '合計 / Total');
     grandRow.style.display = 'none';
   }
 }
@@ -1646,35 +1656,35 @@ async function applyCoupon() {
   const code = codeInput.value.trim().toUpperCase();
   const statusEl = document.getElementById('coupon-status');
 
-  if (!code) { statusEl.style.color = 'var(--red)'; statusEl.textContent = 'クーポンコードを入力してください / Please enter a coupon code'; return; }
-  statusEl.style.color = '#999'; statusEl.textContent = '確認中... / Checking...';
+  if (!code) { statusEl.style.color = 'var(--red)'; statusEl.textContent = L('กรุณากรอกรหัสคูปอง', 'クーポンコードを入力してください / Please enter a coupon code'); return; }
+  statusEl.style.color = '#999'; statusEl.textContent = L('กำลังตรวจสอบ...', '確認中... / Checking...');
 
   try {
     const { data: rows, error } = await supabaseClient.from('coupons').select('*').eq('code', code).limit(1);
     if (error) throw error;
     const coupon = rows && rows[0];
 
-    if (!coupon || !coupon.is_active) throw new Error('無効なクーポンコードです / Invalid or inactive coupon code');
+    if (!coupon || !coupon.is_active) throw new Error(L('รหัสคูปองไม่ถูกต้องหรือยกเลิกแล้ว', '無効なクーポンコードです / Invalid or inactive coupon code'));
 
     const todayStr = new Date().toISOString().slice(0, 10);
-    if (coupon.expires_at && coupon.expires_at < todayStr) throw new Error('このクーポンは有効期限切れです / This coupon has expired');
-    if (coupon.max_uses !== null && coupon.used_count >= coupon.max_uses) throw new Error('このクーポンは使用上限に達しています / This coupon has reached its usage limit');
+    if (coupon.expires_at && coupon.expires_at < todayStr) throw new Error(L('คูปองนี้หมดอายุแล้ว', 'このクーポンは有効期限切れです / This coupon has expired'));
+    if (coupon.max_uses !== null && coupon.used_count >= coupon.max_uses) throw new Error(L('คูปองนี้ถูกใช้ครบจำนวนแล้ว', 'このクーポンは使用上限に達しています / This coupon has reached its usage limit'));
 
     if (coupon.per_customer_limit) {
       const { data: priorOrders, error: priorErr } = await supabaseClient
         .from('orders').select('id').eq('coupon_code', coupon.code).eq('customer_id', currentCustomer.id);
       if (priorErr) throw priorErr;
-      if ((priorOrders || []).length >= coupon.per_customer_limit) throw new Error('このクーポンは既にご利用済みです / You have already used this coupon');
+      if ((priorOrders || []).length >= coupon.per_customer_limit) throw new Error(L('คุณใช้คูปองนี้ไปแล้ว', 'このクーポンは既にご利用済みです / You have already used this coupon'));
     }
 
     appliedCoupon = coupon;
     statusEl.style.color = 'var(--brand-dark)';
-    statusEl.textContent = `✓「${coupon.code}」を適用しました。-฿${coupon.discount_amount} / Coupon applied`;
+    statusEl.textContent = L(`✓ ใช้คูปอง "${coupon.code}" แล้ว -฿${coupon.discount_amount}`, `✓「${coupon.code}」を適用しました。-฿${coupon.discount_amount} / Coupon applied`);
     updateTotals();
   } catch (e) {
     appliedCoupon = null;
     statusEl.style.color = 'var(--red)';
-    statusEl.textContent = e.message || 'エラーが発生しました / Something went wrong';
+    statusEl.textContent = e.message || L('เกิดข้อผิดพลาด', 'エラーが発生しました / Something went wrong');
     updateTotals();
   }
 }
@@ -1695,7 +1705,7 @@ async function translateCommentToThai() {
   btn.disabled = true;
   undoLink.style.display = 'none';
   statusEl.style.color = '#999';
-  statusEl.textContent = '翻訳中... / Translating...';
+  statusEl.textContent = L('กำลังแปล...', '翻訳中... / Translating...');
 
   try {
     const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=ja&tl=th&dt=t&q=${encodeURIComponent(text)}`;
@@ -1707,11 +1717,11 @@ async function translateCommentToThai() {
     commentBeforeTranslate = input.value; // 戻せるように翻訳前のテキストを保存
     input.value = translated;
     statusEl.style.color = 'var(--brand-dark)';
-    statusEl.textContent = '✓ タイ語に翻訳しました / Translated to Thai';
+    statusEl.textContent = L('✓ แปลเป็นภาษาไทยแล้ว', '✓ タイ語に翻訳しました / Translated to Thai');
     undoLink.style.display = 'inline';
   } catch (e) {
     statusEl.style.color = 'var(--red)';
-    statusEl.textContent = '翻訳に失敗しました。時間をおいて再度お試しください / Translation failed. Please try again later.';
+    statusEl.textContent = L('แปลไม่สำเร็จ กรุณาลองใหม่ภายหลัง', '翻訳に失敗しました。時間をおいて再度お試しください / Translation failed. Please try again later.');
   } finally {
     btn.disabled = false;
   }
@@ -1825,7 +1835,7 @@ async function onDeliveryDateChange() {
     if (snapped !== val) {
       dateInput.value = snapped;
       val = snapped;
-      snapNote = 'ニチャダタニエリアは毎週水曜日 13:00-15:00 のみのお届けです。直近の水曜日に変更しました / Nichada Thani is delivered on Wednesdays 13:00-15:00 only. The date was changed to the next available Wednesday.';
+      snapNote = L('พื้นที่นิชดาธานีจัดส่งเฉพาะวันพุธ 13:00-15:00 ระบบเปลี่ยนเป็นวันพุธที่ใกล้ที่สุดแล้ว', 'ニチャダタニエリアは毎週水曜日 13:00-15:00 のみのお届けです。直近の水曜日に変更しました / Nichada Thani is delivered on Wednesdays 13:00-15:00 only. The date was changed to the next available Wednesday.');
     }
   }
 
@@ -1833,12 +1843,12 @@ async function onDeliveryDateChange() {
   const dayOfWeek = new Date(y, m - 1, d).getDay();
 
   if (dayOfWeek === 0) {
-    noteEl.textContent = '日曜定休のため、別の日をお選びください / Closed on Sundays. Please choose another date.';
+    noteEl.textContent = L('หยุดวันอาทิตย์ กรุณาเลือกวันอื่น', '日曜定休のため、別の日をお選びください / Closed on Sundays. Please choose another date.');
     populateTimeSlots([]);
     return;
   }
   if (holidaySet.has(val)) {
-    noteEl.textContent = 'この日は配達不可日のため、別の日をお選びください / This date is unavailable for delivery. Please choose another date.';
+    noteEl.textContent = L('วันนี้ไม่มีการจัดส่ง กรุณาเลือกวันอื่น', 'この日は配達不可日のため、別の日をお選びください / This date is unavailable for delivery. Please choose another date.');
     populateTimeSlots([]);
     return;
   }
@@ -1856,7 +1866,7 @@ async function onDeliveryDateChange() {
     if (blockedValues.size > 0) {
       slots = slots.filter(s => !blockedValues.has(s.value));
       if (!slots.some(s => !s.anytime)) slots = []; // 通常の枠が全て停止なら「何時でも可」も出さない
-      if (slots.length === 0) noteEl.textContent = 'この日はご注文が集中しているため、選択可能な時間帯がありません / All time slots are full for this date.';
+      if (slots.length === 0) noteEl.textContent = L('คำสั่งซื้อเต็มทุกช่วงเวลาในวันนี้แล้ว', 'この日はご注文が集中しているため、選択可能な時間帯がありません / All time slots are full for this date.');
     }
   } catch (e) { /* 取得失敗時は通常の時間帯一覧のまま続行 */ }
 
@@ -1864,7 +1874,7 @@ async function onDeliveryDateChange() {
   const beforeCount = slots.length;
   slots = filterPastSlots(slots, val);
   if (slots.length === 0 && beforeCount > 0 && !noteEl.textContent) {
-    noteEl.textContent = '本日の受付は終了しました。翌日以降の日付をお選びください / Same-day ordering has closed. Please choose a later date.';
+    noteEl.textContent = L('ปิดรับคำสั่งซื้อส่งวันนี้แล้ว กรุณาเลือกวันถัดไป', '本日の受付は終了しました。翌日以降の日付をお選びください / Same-day ordering has closed. Please choose a later date.');
   }
 
   populateTimeSlots(slots);
@@ -1874,10 +1884,10 @@ function populateTimeSlots(slots) {
   const select = document.getElementById('delivery-time-slot');
   select.innerHTML = '';
   if (slots.length === 0) {
-    select.innerHTML = '<option value="">-- 選択可能な時間帯がありません / No slots available --</option>';
+    select.innerHTML = L('<option value="">-- ไม่มีช่วงเวลาให้เลือก --</option>', '<option value="">-- 選択可能な時間帯がありません / No slots available --</option>');
     return;
   }
-  select.innerHTML = slots.map(s => `<option value="${s.value}">${s.label}</option>`).join('');
+  select.innerHTML = slots.map(s => `<option value="${s.value}">${s.anytime ? L('เวลาใดก็ได้', s.label) : (s.value.indexOf('AM') >= 0 ? L('ช่วงเช้า', s.label) : s.label)}</option>`).join('');
 }
 
 // ---------------- 支払い方法 ----------------
@@ -1976,7 +1986,7 @@ function copySlipLink() {
     if (!btn) return;
     const orig = btn.getAttribute('data-orig-text') || btn.textContent;
     btn.setAttribute('data-orig-text', orig);
-    btn.textContent = ok ? 'コピーしました / Copied' : '長押しでコピーしてください / Long-press to copy';
+    btn.textContent = ok ? L('คัดลอกแล้ว', 'コピーしました / Copied') : L('กดค้างเพื่อคัดลอก', '長押しでコピーしてください / Long-press to copy');
     setTimeout(() => { btn.textContent = orig; }, 2500);
   };
   inputEl.select();
@@ -2025,18 +2035,18 @@ async function submitOrder() {
   msgEl.textContent = '';
   msgEl.className = '';
 
-  if (cart.length === 0) { msgEl.textContent = '商品をカートに入れてください / Please add at least one product.'; msgEl.className = 'error'; return; }
+  if (cart.length === 0) { msgEl.textContent = L('กรุณาใส่สินค้าในตะกร้า', '商品をカートに入れてください / Please add at least one product.'); msgEl.className = 'error'; return; }
 
   // プロフィール(名前・電話・住所)が未入力のまま注文できてしまう抜け穴の対策(2026-09-28)。
   // サインアップ直後、名前反映のタイミングによっては空のまま、住所・電話に至っては
   // マイページで一度も入力していなくても、このチェックが無いと注文が完了できてしまい、
   // 配送先が分からない注文が発生していた。ここで一括してブロックする。
   const missingProfileFields = [];
-  if (!currentCustomer?.family_name || !currentCustomer?.first_name) missingProfileFields.push('お名前 / Name');
-  if (!currentCustomer?.tel1) missingProfileFields.push('電話番号 / Phone number');
-  if (!storePickupMode && !currentCustomer?.address1) missingProfileFields.push('ご住所 / Address');
+  if (!currentCustomer?.family_name || !currentCustomer?.first_name) missingProfileFields.push(L('ชื่อ', 'お名前 / Name'));
+  if (!currentCustomer?.tel1) missingProfileFields.push(L('เบอร์โทรศัพท์', '電話番号 / Phone number'));
+  if (!storePickupMode && !currentCustomer?.address1) missingProfileFields.push(L('ที่อยู่', 'ご住所 / Address'));
   if (missingProfileFields.length > 0) {
-    msgEl.innerHTML = `ご注文の前に、マイページでプロフィール情報(${missingProfileFields.join('・')})の入力をお願いします。 / Please complete your profile (${missingProfileFields.join(', ')}) on My Page before placing an order.<br><a href="mypage.html" style="color:inherit;text-decoration:underline;font-weight:700;">→ マイページへ / Go to My Page</a>`;
+    msgEl.innerHTML = L(`ก่อนสั่งซื้อ กรุณากรอกข้อมูลในหน้าบัญชีของฉัน (${missingProfileFields.join(', ')})<br><a href="mypage.html" style="color:inherit;text-decoration:underline;font-weight:700;">→ ไปหน้าบัญชีของฉัน</a>`, `ご注文の前に、マイページでプロフィール情報(${missingProfileFields.join('・')})の入力をお願いします。 / Please complete your profile (${missingProfileFields.join(', ')}) on My Page before placing an order.<br><a href="mypage.html" style="color:inherit;text-decoration:underline;font-weight:700;">→ マイページへ / Go to My Page</a>`);
     msgEl.className = 'error';
     return;
   }
@@ -2060,7 +2070,7 @@ async function submitOrder() {
   } else if (customerAreaType === 'bangkok' || storePickupMode) {
     deliveryDate = document.getElementById('delivery-date').value;
     deliveryTimeSlot = document.getElementById('delivery-time-slot').value;
-    if (!deliveryDate || !deliveryTimeSlot) { msgEl.textContent = '配送日時を選択してください(日曜以外) / Please choose a valid delivery date and time.'; msgEl.className = 'error'; return; }
+    if (!deliveryDate || !deliveryTimeSlot) { msgEl.textContent = L('กรุณาเลือกวันและเวลาจัดส่ง (ยกเว้นวันอาทิตย์)', '配送日時を選択してください(日曜以外) / Please choose a valid delivery date and time.'); msgEl.className = 'error'; return; }
   } else if (customerAreaType === 'sriracha') {
     deliveryDate = document.getElementById('sriracha-date-select').value;
     const condoSelect = document.getElementById('sriracha-condo-select');
@@ -2070,8 +2080,8 @@ async function submitOrder() {
       condoName = document.getElementById('sriracha-condo-other').value.trim() || 'Other';
     }
     deliveryTimeSlot = 'Sriracha Delivery (no time specified)';
-    if (!deliveryDate) { msgEl.textContent = '配送日を選択してください / Please choose a delivery date.'; msgEl.className = 'error'; return; }
-    if (!condoName) { msgEl.textContent = 'コンドミニアムを選択してください / Please choose your condominium.'; msgEl.className = 'error'; return; }
+    if (!deliveryDate) { msgEl.textContent = L('กรุณาเลือกวันจัดส่ง', '配送日を選択してください / Please choose a delivery date.'); msgEl.className = 'error'; return; }
+    if (!condoName) { msgEl.textContent = L('กรุณาเลือกคอนโดมิเนียม', 'コンドミニアムを選択してください / Please choose your condominium.'); msgEl.className = 'error'; return; }
     // 選択済みのコンドミニアムが、選択中の配送日の曜日グループ(火曜/木曜)に
     // 実在するか最終確認する(何らかの理由で古い選択が残ったまま送信されるのを防ぐ、2026-09-28)。
     if (condoValueBeforeOther && !condoValueBeforeOther.toLowerCase().includes('other')) {
@@ -2080,7 +2090,7 @@ async function submitOrder() {
       const expectedGroup = dow === 2 ? 'sriracha_tuesday' : (dow === 4 ? 'sriracha_thursday' : null);
       const stillValid = allCondos.some(c => c.name === condoValueBeforeOther && c.area_group === expectedGroup);
       if (!stillValid) {
-        msgEl.textContent = '配送日とコンドミニアムの組み合わせが正しくありません。もう一度選び直してください / The selected date and condominium don\'t match — please reselect both.';
+        msgEl.textContent = L('วันจัดส่งกับคอนโดมิเนียมไม่ตรงกัน กรุณาเลือกใหม่ทั้งสองอย่าง', '配送日とコンドミニアムの組み合わせが正しくありません。もう一度選び直してください / The selected date and condominium don\'t match — please reselect both.');
         msgEl.className = 'error';
         return;
       }
@@ -2093,33 +2103,33 @@ async function submitOrder() {
       condoName = document.getElementById('pattaya-condo-other').value.trim() || 'Other';
     }
     deliveryTimeSlot = 'Pattaya Delivery (no time specified)';
-    if (!deliveryDate) { msgEl.textContent = '配送日を選択してください(設定が無い場合はお問い合わせください) / Please choose a delivery date.'; msgEl.className = 'error'; return; }
-    if (!condoName) { msgEl.textContent = 'コンドミニアムを選択してください / Please choose your condominium.'; msgEl.className = 'error'; return; }
+    if (!deliveryDate) { msgEl.textContent = L('กรุณาเลือกวันจัดส่ง (หากไม่มีวันให้เลือก กรุณาติดต่อเรา)', '配送日を選択してください(設定が無い場合はお問い合わせください) / Please choose a delivery date.'); msgEl.className = 'error'; return; }
+    if (!condoName) { msgEl.textContent = L('กรุณาเลือกคอนโดมิเนียม', 'コンドミニアムを選択してください / Please choose your condominium.'); msgEl.className = 'error'; return; }
   }
 
   // 山口豆腐店など、届け先コンドミニアム・配送日の制限がある商品の確認(サーバー側でも必ず再チェックされる)
   if ((customerAreaType === 'sriracha' || customerAreaType === 'pattaya') && !storePickupMode) { // 店舗受け取りは配送先の制限・前日締切の対象外
     const blockedItems = cartItemsBlockedForCondo(condoName);
     if (blockedItems.length) {
-      msgEl.textContent = `「${blockedItems.map(i => i.name).join('、')}」は${condoName}へはお届けできません。カートから外してください / ${blockedItems.map(i => i.name_en || i.name).join(', ')} cannot be delivered to ${condoName}. Please remove it from your cart.`;
+      msgEl.textContent = L(`ไม่สามารถจัดส่ง "${blockedItems.map(i => i.name_en || i.name).join(', ')}" ไปยัง ${condoName} ได้ กรุณานำออกจากตะกร้า`, `「${blockedItems.map(i => i.name).join('、')}」は${condoName}へはお届けできません。カートから外してください / ${blockedItems.map(i => i.name_en || i.name).join(', ')} cannot be delivered to ${condoName}. Please remove it from your cart.`);
       msgEl.className = 'error';
       return;
     }
     const productHour = cartCutoffHour();
     if (productHour !== null && deliveryDate && isPastProductCutoff(deliveryDate, productHour)) {
-      msgEl.textContent = `カート内の商品は、配送日の前日${productHour}:00までのご注文です。別の配送日をお選びください / Some items in your cart must be ordered by ${productHour}:00 the day before delivery. Please choose another delivery date.`;
+      msgEl.textContent = L(`สินค้าบางรายการต้องสั่งก่อน ${productHour}:00 น. ของวันก่อนจัดส่ง กรุณาเลือกวันจัดส่งอื่น`, `カート内の商品は、配送日の前日${productHour}:00までのご注文です。別の配送日をお選びください / Some items in your cart must be ordered by ${productHour}:00 the day before delivery. Please choose another delivery date.`);
       msgEl.className = 'error';
       return;
     }
   }
 
   const paymentMethod = document.querySelector('input[name=payment]:checked')?.value;
-  if (!paymentMethod) { msgEl.textContent = '支払い方法を選択してください / Please choose a payment method.'; msgEl.className = 'error'; return; }
+  if (!paymentMethod) { msgEl.textContent = L('กรุณาเลือกวิธีชำระเงิน', '支払い方法を選択してください / Please choose a payment method.'); msgEl.className = 'error'; return; }
 
   const noContactSelected = !!document.getElementById('opt-leave-no-contact')?.checked;
   // 置き配(連絡なし)は到着時にお支払いをお受けできないため、代金引換とは両立しない(2026-10-30)
   if (noContactSelected && paymentMethod === 'cash') {
-    msgEl.textContent = '置き配(電話連絡なし)をご希望の場合、代金引換はご利用いただけません。QRコード決済または銀行振込をお選びください / Cash on delivery is not available with "no phone call" leave-at-table delivery. Please choose QR payment or bank transfer.';
+    msgEl.textContent = L('การวางของแบบไม่โทรแจ้ง ไม่สามารถเก็บเงินปลายทางได้ กรุณาเลือก QR หรือโอนเงิน', '置き配(電話連絡なし)をご希望の場合、代金引換はご利用いただけません。QRコード決済または銀行振込をお選びください / Cash on delivery is not available with "no phone call" leave-at-table delivery. Please choose QR payment or bank transfer.');
     msgEl.className = 'error';
     return;
   }
@@ -2152,7 +2162,7 @@ async function submitOrder() {
 
   const btn = document.querySelector('#cart-content .btn-primary');
   btn.disabled = true;
-  btn.textContent = '送信中... / Submitting...';
+  btn.textContent = L('กำลังส่ง...', '送信中... / Submitting...');
 
   try {
     const { data: result, error: rpcErr } = await supabaseClient.rpc('place_order', {
@@ -2192,7 +2202,7 @@ async function submitOrder() {
       const smsWrap = document.getElementById('opt-sms-wrap');
       if (smsWrap && smsWrap.style.display !== 'none') {
         const want = document.getElementById('opt-sms').checked;
-        const lang = want ? (window.i18nGetLang ? window.i18nGetLang() : 'ja') : null;
+        const lang = want ? ((window.i18nGetLang ? window.i18nGetLang() : 'ja') === 'ja' ? 'ja' : 'en') : null; // SMSの文面は日本語/英語のみ(タイ語表示の方は英語)
         if ((currentCustomer.sms_notify || null) !== lang) {
           await supabaseClient.rpc('set_my_sms_notify', { p_lang: lang });
           currentCustomer.sms_notify = lang;
@@ -2232,32 +2242,32 @@ async function submitOrder() {
     if (oosList && oosList.length) {
       showOutOfStock(oosList, msgEl);
       btn.disabled = false;
-      btn.textContent = '注文を確定する / Place order';
+      btn.textContent = L('ยืนยันคำสั่งซื้อ', '注文を確定する / Place order');
       return;
     }
-    let friendly = '注文の送信に失敗しました / Failed to submit order';
-    if (raw.includes('PRODUCT_LIMIT_EXCEEDED')) friendly = '申し訳ございません、1回のご注文の上限数を超えている商品があります(' + (raw.split(':').slice(1).join(':').trim() || '') + ')。カートの数量をご確認ください / Sorry, an item in your cart exceeds the per-order limit. Please review your cart.';
-    else if (raw.includes('OUT_OF_STOCK')) friendly = '申し訳ございません、在庫が不足している商品があります。カートの数量をご確認ください / Some items are out of stock. Please review your cart.';
-    else if (raw.includes('PRODUCT_UNPUBLISHED') || raw.includes('PRODUCT_NOT_FOUND')) friendly = '現在ご購入いただけない商品がカートに含まれています / Your cart contains an item that is no longer available.';
-    else if (raw.includes('COUPON_EXPIRED')) friendly = 'クーポンの有効期限が切れています / This coupon has expired.';
-    else if (raw.includes('COUPON_MAX_USES')) friendly = 'このクーポンは使用上限に達しています / This coupon has reached its usage limit.';
-    else if (raw.includes('COUPON_ALREADY_USED')) friendly = 'このクーポンは既にご利用済みです / You have already used this coupon.';
-    else if (raw.includes('COUPON_INVALID')) friendly = 'クーポンコードが無効です / This coupon code is invalid.';
-    else if (raw.includes('PRODUCT_NOT_FOR_CONDO')) friendly = '申し訳ございません、お届け先のコンドミニアムにはお届けできない商品がカートに含まれています。カートをご確認ください / Sorry, your cart contains an item that cannot be delivered to your condominium. Please review your cart.';
-    else if (raw.includes('PRODUCT_CUTOFF_PASSED')) friendly = '申し訳ございません、カート内の商品(' + (raw.split(':').slice(1).join(':').trim() || '') + ')は、配送日の前日の締め切りを過ぎたためご注文いただけません。ページを再読み込みして、別の配送日をお選びください / Sorry, the order deadline (the day before delivery) has passed for an item in your cart. Please reload the page and choose another delivery date.';
-    else if (raw.includes('NICHADA_RULE')) friendly = 'ニチャダタニエリアのお届けは、毎週水曜日の13:00-15:00のみです。ページを再読み込みして、水曜日をお選びください / Nichada Thani is delivered on Wednesdays 13:00-15:00 only. Please reload the page and choose a Wednesday.';
-    else if (raw.includes('SAME_DAY_CUTOFF_PASSED')) friendly = '申し訳ございません、本日分のご注文受付は終了しました(当日朝8:00まで)。ページを再読み込みして、別の配送日をお選びください / Sorry, orders for today closed at 8:00 AM. Please reload the page and choose another delivery date.';
-    else if (raw.includes('BANGKOK_SAME_DAY_CLOSED')) friendly = '申し訳ございません、本日分のご注文受付は終了しました(当日17:00まで)。ページを再読み込みして、別の配送日をお選びください / Sorry, orders for same-day delivery closed at 5:00 PM. Please reload the page and choose another delivery date.';
-    else if (raw.includes('NOT_LOGGED_IN')) friendly = 'ログインの有効期限が切れました。お手数ですが再度ログインしてください / Your session expired. Please log in again.';
-    else if (raw.includes('EMPTY_CART')) friendly = 'カートが空です / Your cart is empty.';
-    else if (raw.includes('PICKUP_CLOSED_DAY')) friendly = 'ご指定の日は店舗がお休みです。別の日をお選びください / The store is closed on the selected date. Please choose another date.';
-    else if (raw.includes('PICKUP_DATE_PAST') || raw.includes('PICKUP_DATE_REQUIRED')) friendly = '受け取り日時を選び直してください / Please choose a valid pickup date and time.';
+    let friendly = L('ส่งคำสั่งซื้อไม่สำเร็จ', '注文の送信に失敗しました / Failed to submit order');
+    if (raw.includes('PRODUCT_LIMIT_EXCEEDED')) friendly = L('สินค้าบางรายการเกินจำนวนสูงสุดต่อครั้ง กรุณาตรวจสอบตะกร้า', '申し訳ございません、1回のご注文の上限数を超えている商品があります(' + (raw.split(':').slice(1).join(':').trim() || '') + ')。カートの数量をご確認ください / Sorry, an item in your cart exceeds the per-order limit. Please review your cart.');
+    else if (raw.includes('OUT_OF_STOCK')) friendly = L('สินค้าบางรายการมีไม่พอ กรุณาตรวจสอบจำนวนในตะกร้า', '申し訳ございません、在庫が不足している商品があります。カートの数量をご確認ください / Some items are out of stock. Please review your cart.');
+    else if (raw.includes('PRODUCT_UNPUBLISHED') || raw.includes('PRODUCT_NOT_FOUND')) friendly = L('มีสินค้าที่ไม่จำหน่ายแล้วในตะกร้า', '現在ご購入いただけない商品がカートに含まれています / Your cart contains an item that is no longer available.');
+    else if (raw.includes('COUPON_EXPIRED')) friendly = L('คูปองหมดอายุแล้ว', 'クーポンの有効期限が切れています / This coupon has expired.');
+    else if (raw.includes('COUPON_MAX_USES')) friendly = L('คูปองนี้ถูกใช้ครบจำนวนแล้ว', 'このクーポンは使用上限に達しています / This coupon has reached its usage limit.');
+    else if (raw.includes('COUPON_ALREADY_USED')) friendly = L('คุณใช้คูปองนี้ไปแล้ว', 'このクーポンは既にご利用済みです / You have already used this coupon.');
+    else if (raw.includes('COUPON_INVALID')) friendly = L('รหัสคูปองไม่ถูกต้อง', 'クーポンコードが無効です / This coupon code is invalid.');
+    else if (raw.includes('PRODUCT_NOT_FOR_CONDO')) friendly = L('มีสินค้าที่ไม่สามารถจัดส่งไปยังคอนโดของคุณได้ กรุณาตรวจสอบตะกร้า', '申し訳ございません、お届け先のコンドミニアムにはお届けできない商品がカートに含まれています。カートをご確認ください / Sorry, your cart contains an item that cannot be delivered to your condominium. Please review your cart.');
+    else if (raw.includes('PRODUCT_CUTOFF_PASSED')) friendly = L('เลยเวลาปิดรับของสินค้าบางรายการแล้ว กรุณาโหลดหน้าใหม่และเลือกวันจัดส่งอื่น', '申し訳ございません、カート内の商品(' + (raw.split(':').slice(1).join(':').trim() || '') + ')は、配送日の前日の締め切りを過ぎたためご注文いただけません。ページを再読み込みして、別の配送日をお選びください / Sorry, the order deadline (the day before delivery) has passed for an item in your cart. Please reload the page and choose another delivery date.');
+    else if (raw.includes('NICHADA_RULE')) friendly = L('พื้นที่นิชดาธานีจัดส่งเฉพาะวันพุธ 13:00-15:00 กรุณาโหลดหน้าใหม่และเลือกวันพุธ', 'ニチャダタニエリアのお届けは、毎週水曜日の13:00-15:00のみです。ページを再読み込みして、水曜日をお選びください / Nichada Thani is delivered on Wednesdays 13:00-15:00 only. Please reload the page and choose a Wednesday.');
+    else if (raw.includes('SAME_DAY_CUTOFF_PASSED')) friendly = L('ปิดรับคำสั่งซื้อของวันนี้แล้ว (ถึง 8:00 น.) กรุณาเลือกวันอื่น', '申し訳ございません、本日分のご注文受付は終了しました(当日朝8:00まで)。ページを再読み込みして、別の配送日をお選びください / Sorry, orders for today closed at 8:00 AM. Please reload the page and choose another delivery date.');
+    else if (raw.includes('BANGKOK_SAME_DAY_CLOSED')) friendly = L('ปิดรับคำสั่งซื้อส่งวันนี้แล้ว (ถึง 17:00 น.) กรุณาเลือกวันอื่น', '申し訳ございません、本日分のご注文受付は終了しました(当日17:00まで)。ページを再読み込みして、別の配送日をお選びください / Sorry, orders for same-day delivery closed at 5:00 PM. Please reload the page and choose another delivery date.');
+    else if (raw.includes('NOT_LOGGED_IN')) friendly = L('หมดเวลาการเข้าสู่ระบบ กรุณาเข้าสู่ระบบอีกครั้ง', 'ログインの有効期限が切れました。お手数ですが再度ログインしてください / Your session expired. Please log in again.');
+    else if (raw.includes('EMPTY_CART')) friendly = L('ตะกร้าว่าง', 'カートが空です / Your cart is empty.');
+    else if (raw.includes('PICKUP_CLOSED_DAY')) friendly = L('วันที่เลือกร้านปิด กรุณาเลือกวันอื่น', 'ご指定の日は店舗がお休みです。別の日をお選びください / The store is closed on the selected date. Please choose another date.');
+    else if (raw.includes('PICKUP_DATE_PAST') || raw.includes('PICKUP_DATE_REQUIRED')) friendly = L('กรุณาเลือกวันและเวลารับสินค้าใหม่', '受け取り日時を選び直してください / Please choose a valid pickup date and time.');
     else if (raw) friendly += ': ' + raw;
 
     msgEl.textContent = friendly;
     msgEl.className = 'error';
     btn.disabled = false;
-    btn.textContent = '注文を確定する / Place order';
+    btn.textContent = L('ยืนยันคำสั่งซื้อ', '注文を確定する / Place order');
   }
 }
 
@@ -2272,7 +2282,7 @@ async function submitOutOfAreaOrder() {
 
   const btn = document.querySelector('#cart-content .btn-primary');
   btn.disabled = true;
-  btn.textContent = '送信中... / Submitting...';
+  btn.textContent = L('กำลังส่ง...', '送信中... / Submitting...');
 
   try {
     const { data: result, error: rpcErr } = await supabaseClient.rpc('place_out_of_area_order', {
@@ -2299,20 +2309,20 @@ async function submitOutOfAreaOrder() {
     document.querySelectorAll('#cart-content > .card').forEach(el => { if (el.id !== 'success-panel') el.style.display = 'none'; });
   } catch (e) {
     const raw = (e && e.message) ? e.message : '';
-    let friendly = '注文の送信に失敗しました / Failed to submit order';
-    if (raw.includes('PRODUCT_LIMIT_EXCEEDED')) friendly = '申し訳ございません、1回のご注文の上限数を超えている商品があります(' + (raw.split(':').slice(1).join(':').trim() || '') + ')。カートの数量をご確認ください / Sorry, an item in your cart exceeds the per-order limit. Please review your cart.';
-    else if (raw.includes('OUT_OF_STOCK')) friendly = '申し訳ございません、在庫が不足している商品があります。カートの数量をご確認ください / Some items are out of stock. Please review your cart.';
-    else if (raw.includes('PRODUCT_NOT_FOUND')) friendly = '現在ご購入いただけない商品がカートに含まれています / Your cart contains an item that is no longer available.';
-    else if (raw.includes('NOT_LOGGED_IN')) friendly = 'ログインの有効期限が切れました。お手数ですが再度ログインしてください / Your session expired. Please log in again.';
-    else if (raw.includes('EMPTY_CART')) friendly = 'カートが空です / Your cart is empty.';
-    else if (raw.includes('PICKUP_CLOSED_DAY')) friendly = 'ご指定の日は店舗がお休みです。別の日をお選びください / The store is closed on the selected date. Please choose another date.';
-    else if (raw.includes('PICKUP_DATE_PAST') || raw.includes('PICKUP_DATE_REQUIRED')) friendly = '受け取り日時を選び直してください / Please choose a valid pickup date and time.';
+    let friendly = L('ส่งคำสั่งซื้อไม่สำเร็จ', '注文の送信に失敗しました / Failed to submit order');
+    if (raw.includes('PRODUCT_LIMIT_EXCEEDED')) friendly = L('สินค้าบางรายการเกินจำนวนสูงสุดต่อครั้ง กรุณาตรวจสอบตะกร้า', '申し訳ございません、1回のご注文の上限数を超えている商品があります(' + (raw.split(':').slice(1).join(':').trim() || '') + ')。カートの数量をご確認ください / Sorry, an item in your cart exceeds the per-order limit. Please review your cart.');
+    else if (raw.includes('OUT_OF_STOCK')) friendly = L('สินค้าบางรายการมีไม่พอ กรุณาตรวจสอบจำนวนในตะกร้า', '申し訳ございません、在庫が不足している商品があります。カートの数量をご確認ください / Some items are out of stock. Please review your cart.');
+    else if (raw.includes('PRODUCT_NOT_FOUND')) friendly = L('มีสินค้าที่ไม่จำหน่ายแล้วในตะกร้า', '現在ご購入いただけない商品がカートに含まれています / Your cart contains an item that is no longer available.');
+    else if (raw.includes('NOT_LOGGED_IN')) friendly = L('หมดเวลาการเข้าสู่ระบบ กรุณาเข้าสู่ระบบอีกครั้ง', 'ログインの有効期限が切れました。お手数ですが再度ログインしてください / Your session expired. Please log in again.');
+    else if (raw.includes('EMPTY_CART')) friendly = L('ตะกร้าว่าง', 'カートが空です / Your cart is empty.');
+    else if (raw.includes('PICKUP_CLOSED_DAY')) friendly = L('วันที่เลือกร้านปิด กรุณาเลือกวันอื่น', 'ご指定の日は店舗がお休みです。別の日をお選びください / The store is closed on the selected date. Please choose another date.');
+    else if (raw.includes('PICKUP_DATE_PAST') || raw.includes('PICKUP_DATE_REQUIRED')) friendly = L('กรุณาเลือกวันและเวลารับสินค้าใหม่', '受け取り日時を選び直してください / Please choose a valid pickup date and time.');
     else if (raw) friendly += ': ' + raw;
 
     msgEl.textContent = friendly;
     msgEl.className = 'error';
     btn.disabled = false;
-    btn.textContent = '注文を確定する / Place order';
+    btn.textContent = L('ยืนยันคำสั่งซื้อ', '注文を確定する / Place order');
   }
 }
 
@@ -2322,9 +2332,9 @@ function showOutOfAreaSuccess({ orderId }) {
   panel.style.display = 'block';
   window.scrollTo({ top: 0, behavior: 'smooth' });
 
-  noteEl.innerHTML = `ご注文番号: <b>#${orderId.slice(0, 8)}</b><br>` +
+  noteEl.innerHTML = `${L('เลขที่คำสั่งซื้อ', 'ご注文番号')}: <b>#${orderId.slice(0, 8)}</b><br>` + L('รับคำสั่งซื้อแล้ว เจ้าหน้าที่จะตรวจสอบค่าขนส่ง แล้วแจ้งยอดรวม (ค่าสินค้า + ค่าจัดส่ง) ทางโทรศัพท์ LINE หรืออีเมล และจะจัดส่งหลังยืนยันการชำระเงิน',
     `ご注文を受け付けました。配送業者の送料を確認のうえ、商品代金と送料を合わせた合計金額を、スタッフより電話・LINE・メールでご案内いたします。ご確認・お振込み後に発送を手配いたします。<br>` +
-    `<span style="font-size:11.5px;color:#999;">Order received. Our staff will contact you by phone, LINE, or email with the total amount (product cost + shipping) once the courier fee is confirmed. We will arrange shipping after payment is confirmed.</span>`;
+    `<span style="font-size:11.5px;color:#999;">Order received. Our staff will contact you by phone, LINE, or email with the total amount (product cost + shipping) once the courier fee is confirmed. We will arrange shipping after payment is confirmed.</span>`);
 
   const receiptBtn = document.getElementById('receipt-link-btn');
   receiptBtn.style.display = 'block';
@@ -2338,16 +2348,16 @@ function showSuccess({ orderId, amount, hasWeightItems, paymentMethod, pointsUse
   // QRコードや完了メッセージが見えるよう、画面を一番上までスクロールする
   window.scrollTo({ top: 0, behavior: 'smooth' });
 
-  const pointsLine = pointsUsed > 0 ? `<br>ポイント利用: ${pointsUsed} pt (-฿${pointsUsed})` : '';
+  const pointsLine = pointsUsed > 0 ? `<br>${L('ใช้คะแนน', 'ポイント利用')}: ${pointsUsed} pt (-฿${pointsUsed})` : '';
 
   if (hasWeightItems) {
-    noteEl.innerHTML = `ご注文番号: <b>#${orderId.slice(0, 8)}</b><br>量り売り商品が含まれるため、重量確定後に正式な金額とお支払い方法のご案内をいたします。${pointsLine}`;
+    noteEl.innerHTML = L(`เลขที่คำสั่งซื้อ: <b>#${orderId.slice(0, 8)}</b><br>มีสินค้าขายตามน้ำหนัก เราจะแจ้งยอดจริงและวิธีชำระเงินหลังชั่งน้ำหนัก${pointsLine}`, `ご注文番号: <b>#${orderId.slice(0, 8)}</b><br>量り売り商品が含まれるため、重量確定後に正式な金額とお支払い方法のご案内をいたします。${pointsLine}`);
   } else if (paymentMethod === 'cash' && isStorePickup) {
-    noteEl.innerHTML = `ご注文番号: <b>#${orderId.slice(0, 8)}</b><br>お受け取りの際に、店頭でお支払いください。合計 ฿${amount}<br><span style="font-size:11.5px;color:#999;">Please pay at the store when you pick up. Total ฿${amount}</span>`;
+    noteEl.innerHTML = L(`เลขที่คำสั่งซื้อ: <b>#${orderId.slice(0, 8)}</b><br>กรุณาชำระที่ร้านเมื่อมารับสินค้า ยอดรวม ฿${amount}`, `ご注文番号: <b>#${orderId.slice(0, 8)}</b><br>お受け取りの際に、店頭でお支払いください。合計 ฿${amount}<br><span style="font-size:11.5px;color:#999;">Please pay at the store when you pick up. Total ฿${amount}</span>`);
   } else if (paymentMethod === 'cash') {
-    noteEl.innerHTML = `ご注文番号: <b>#${orderId.slice(0, 8)}</b><br>配達時に代金引換にてお支払いください。合計 ฿${amount}${pointsLine}`;
+    noteEl.innerHTML = L(`เลขที่คำสั่งซื้อ: <b>#${orderId.slice(0, 8)}</b><br>กรุณาชำระเงินปลายทางเมื่อได้รับสินค้า ยอดรวม ฿${amount}${pointsLine}`, `ご注文番号: <b>#${orderId.slice(0, 8)}</b><br>配達時に代金引換にてお支払いください。合計 ฿${amount}${pointsLine}`);
   } else {
-    noteEl.innerHTML = `ご注文番号: <b>#${orderId.slice(0, 8)}</b><br>下記QRコードでお支払い後、下の「スリップを送る」ボタンから写真(スクリーンショット)をお送りください。${pointsLine}`;
+    noteEl.innerHTML = L(`เลขที่คำสั่งซื้อ: <b>#${orderId.slice(0, 8)}</b><br>กรุณาชำระด้วย QR ด้านล่าง แล้วส่งรูปสลิปจากปุ่ม "ส่งสลิปการชำระเงิน"${pointsLine}`, `ご注文番号: <b>#${orderId.slice(0, 8)}</b><br>下記QRコードでお支払い後、下の「スリップを送る」ボタンから写真(スクリーンショット)をお送りください。${pointsLine}`);
     renderPromptPayQr(amount);
     const params = new URLSearchParams({ amount: amount, name: customerName || '', ref: orderId, email: (currentCustomer && currentCustomer.email) || '' });
     const slipUrl = SLIP_UPLOAD_BASE_URL + '?' + params.toString();
@@ -2357,7 +2367,7 @@ function showSuccess({ orderId, amount, hasWeightItems, paymentMethod, pointsUse
   }
 
   if (isStorePickup) {
-    noteEl.innerHTML += `<br>🏪 ご指定の日時に店舗へお越しください。 / Please come to our store at your chosen time. <a href="https://www.google.com/maps/search/?api=1&query=13.7225193,100.5741505" target="_blank" rel="noopener" style="color:var(--brand-dark);font-weight:700;text-decoration:underline;">📍 店舗の地図 / Store map</a>`;
+    noteEl.innerHTML += L(`<br>🏪 กรุณามาที่ร้านตามวันเวลาที่เลือก <a href="https://www.google.com/maps/search/?api=1&query=13.7225193,100.5741505" target="_blank" rel="noopener" style="color:var(--brand-dark);font-weight:700;text-decoration:underline;">📍 แผนที่ร้าน</a>`, `<br>🏪 ご指定の日時に店舗へお越しください。 / Please come to our store at your chosen time. <a href="https://www.google.com/maps/search/?api=1&query=13.7225193,100.5741505" target="_blank" rel="noopener" style="color:var(--brand-dark);font-weight:700;text-decoration:underline;">📍 店舗の地図 / Store map</a>`);
   }
 
   if ((customerAreaType === 'sriracha' || customerAreaType === 'pattaya') && !isStorePickup) {
@@ -2423,54 +2433,54 @@ function initFooterMap() {
 
 <div id="pickup-confirm-overlay" role="dialog" aria-modal="true" aria-labelledby="pickup-confirm-title">
   <div class="pc-box">
-    <h3 id="pickup-confirm-title">🏪 店舗受け取りでよろしいですか? / Pick up at the store?</h3>
-    <div class="pc-main">「店舗受け取り」は、お届けではなく、ご自身でバンコクの店舗までお越しいただく方法です。</div>
-    <div class="pc-warn">
+    <h3 id="pickup-confirm-title" data-th="🏪 ต้องการรับที่ร้านใช่ไหม?">🏪 店舗受け取りでよろしいですか? / Pick up at the store?</h3>
+    <div class="pc-main" data-th="&quot;รับที่ร้าน&quot; หมายถึงคุณมารับสินค้าเองที่ร้านในกรุงเทพฯ ไม่มีการจัดส่ง">「店舗受け取り」は、お届けではなく、ご自身でバンコクの店舗までお越しいただく方法です。</div>
+    <div class="pc-warn" data-th="⚠️ หากต้องการให้จัดส่งถึงบ้านหรือคอนโด กรุณากด &quot;กลับ (ให้จัดส่ง)&quot;">
       ⚠️ ご自宅・コンドミニアムへのお届けをご希望の方は、「戻る(配送にする)」を押してください。
     </div>
-    <div class="pc-sub">
+    <div class="pc-sub" data-th="">
       "Store pickup" means you come to our store in Bangkok yourself. Your order will NOT be delivered to your home or condominium. If you would like delivery, please press "Back (use delivery)".
     </div>
     <div class="pc-actions">
-      <button type="button" id="pickup-confirm-back">戻る(配送にする) / Back (use delivery)</button>
-      <button type="button" id="pickup-confirm-ok">店舗に取りに行きます / Yes, I will pick up at the store</button>
+      <button type="button" id="pickup-confirm-back" data-th="กลับ (ให้จัดส่ง)">戻る(配送にする) / Back (use delivery)</button>
+      <button type="button" id="pickup-confirm-ok" data-th="ใช่ จะมารับที่ร้าน">店舗に取りに行きます / Yes, I will pick up at the store</button>
     </div>
   </div>
 </div>
 
 <div id="noc-consent-overlay" role="dialog" aria-modal="true" aria-labelledby="noc-consent-title">
   <div class="noc-box">
-    <h3 id="noc-consent-title">📦 置き配(電話連絡なし)のお客様へ / Notice for "no phone call" delivery</h3>
-    <div class="noc-main">お届けの際にお客様とお会いすることができないため、必ずお届け前にお代金のお振込み(QR・銀行振込)をお済ませのうえ、スリップのアップロードをお願いいたします。</div>
-    <div class="noc-warn">
+    <h3 id="noc-consent-title" data-th="📦 สำหรับการวางของแบบไม่โทรแจ้ง">📦 置き配(電話連絡なし)のお客様へ / Notice for "no phone call" delivery</h3>
+    <div class="noc-main" data-th="เนื่องจากเราจะไม่ได้พบคุณขณะจัดส่ง กรุณาชำระเงิน (QR / โอนเงิน) และอัปโหลดสลิปก่อนการจัดส่ง">お届けの際にお客様とお会いすることができないため、必ずお届け前にお代金のお振込み(QR・銀行振込)をお済ませのうえ、スリップのアップロードをお願いいたします。</div>
+    <div class="noc-warn" data-th="⚠️ หากตรวจสอบสลิปไม่ได้ เราอาจต้องนำสินค้ากลับ">
       ⚠️ スリップのアップロードが確認できない場合は、恐れ入りますが、お荷物をお持ち帰りすることがあります。
     </div>
-    <div class="noc-sub">ご注文確定後に表示される画面から、そのままお支払いとスリップのアップロードができます。お忘れのないよう、ご注文当日中にお願いいたします。</div>
-    <div class="noc-sub" id="noc-consent-weight" style="display:none;">量り売り商品が含まれる場合は、重量確定後にメールで金額をご案内します。メールをご確認のうえ、お届け前にお振込みとスリップのアップロードをお願いします。</div>
-    <div class="noc-sub" style="font-size:12px;">
+    <div class="noc-sub" data-th="ชำระเงินและอัปโหลดสลิปได้จากหน้าที่แสดงหลังยืนยันคำสั่งซื้อ กรุณาดำเนินการภายในวันที่สั่ง">ご注文確定後に表示される画面から、そのままお支払いとスリップのアップロードができます。お忘れのないよう、ご注文当日中にお願いいたします。</div>
+    <div class="noc-sub" id="noc-consent-weight" style="display:none;" data-th="หากมีสินค้าขายตามน้ำหนัก เราจะแจ้งยอดทางอีเมลหลังชั่ง กรุณาโอนและอัปโหลดสลิปก่อนการจัดส่ง">量り売り商品が含まれる場合は、重量確定後にメールで金額をご案内します。メールをご確認のうえ、お届け前にお振込みとスリップのアップロードをお願いします。</div>
+    <div class="noc-sub" style="font-size:12px;" data-th="">
       Because we will not be able to meet you at the time of delivery, please be sure to pay in advance (QR / bank transfer) before delivery and upload your payment slip. If we cannot confirm your slip upload, we may take the items back. Please do this on the day you place your order.
     </div>
     <div class="noc-actions">
-      <button type="button" id="noc-consent-ok">承知しました。事前に振込み・スリップを送ります / I understand, I will pay and upload the slip in advance</button>
-      <button type="button" id="noc-consent-back">戻る / Back</button>
+      <button type="button" id="noc-consent-ok" data-th="รับทราบ จะชำระเงินและส่งสลิปล่วงหน้า">承知しました。事前に振込み・スリップを送ります / I understand, I will pay and upload the slip in advance</button>
+      <button type="button" id="noc-consent-back" data-th="กลับ">戻る / Back</button>
     </div>
   </div>
 </div>
 
 <div id="qr-remind-overlay" role="dialog" aria-modal="true" aria-labelledby="qr-remind-title">
   <div class="qr-remind-box">
-    <h3 id="qr-remind-title">⚠️ お支払いについて / Payment reminder</h3>
-    <div class="qr-remind-main">ご注文当日中に、お支払い(QR・銀行振込)をお願いいたします。</div>
-    <div class="qr-remind-sub">ご注文確定後に表示される画面から、そのままお支払いいただけます。</div>
-    <div class="qr-remind-sub">ご確認が取れない場合は、念のためご登録のメールアドレスにお知らせをお送りすることがあります。</div>
-    <div class="qr-remind-door" id="qr-remind-door">
+    <h3 id="qr-remind-title" data-th="⚠️ เกี่ยวกับการชำระเงิน">⚠️ お支払いについて / Payment reminder</h3>
+    <div class="qr-remind-main" data-th="กรุณาชำระเงิน (QR / โอนเงิน) ภายในวันที่สั่งซื้อ">ご注文当日中に、お支払い(QR・銀行振込)をお願いいたします。</div>
+    <div class="qr-remind-sub" data-th="ชำระได้จากหน้าที่แสดงหลังยืนยันคำสั่งซื้อ">ご注文確定後に表示される画面から、そのままお支払いいただけます。</div>
+    <div class="qr-remind-sub" data-th="หากตรวจสอบการชำระไม่ได้ เราอาจส่งอีเมลแจ้งไปยังอีเมลที่ลงทะเบียน">ご確認が取れない場合は、念のためご登録のメールアドレスにお知らせをお送りすることがあります。</div>
+    <div class="qr-remind-door" id="qr-remind-door" data-th="🚪 การวางของไว้ เราไม่สามารถรับเงินตอนจัดส่งได้ กรุณาชำระก่อนการจัดส่ง">
       🚪 置き配をご希望の場合は、お届け時にお支払いをお受けできません。できるだけお届け前にお支払いをお済ませください。<br>
       <span style="font-weight:400;font-size:12px;">For leave-at-table delivery we cannot take payment on arrival. Please pay before delivery.</span>
     </div>
-    <div class="qr-remind-sub" style="font-size:12px;">We would appreciate it if you could complete your payment (QR / bank transfer) on the same day you place your order. You can pay right away from the screen shown after you confirm. If we cannot confirm your payment, we may send a notice to your registered email address.</div>
+    <div class="qr-remind-sub" style="font-size:12px;" data-th="">We would appreciate it if you could complete your payment (QR / bank transfer) on the same day you place your order. You can pay right away from the screen shown after you confirm. If we cannot confirm your payment, we may send a notice to your registered email address.</div>
     <div class="qr-remind-actions">
-      <button type="button" id="qr-remind-ok">了解して注文する / I understand, place order</button>
-      <button type="button" id="qr-remind-back">戻る / Back</button>
+      <button type="button" id="qr-remind-ok" data-th="รับทราบ ยืนยันคำสั่งซื้อ">了解して注文する / I understand, place order</button>
+      <button type="button" id="qr-remind-back" data-th="กลับ">戻る / Back</button>
     </div>
   </div>
 </div>

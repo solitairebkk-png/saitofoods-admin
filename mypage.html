@@ -229,7 +229,7 @@
   .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
   .footer-copyright { text-align: center; color: var(--muted); font-size: 11px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
 </style>
-<script src="i18n.js?v=20261204"></script>
+<script src="i18n.js?v=20261226c"></script>
 <script src="point-days.js?v=1"></script>
 </head>
 <body>
@@ -237,7 +237,7 @@
 <header class="site-header">
   <div class="site-header-inner">
     <div class="site-brand">
-      <div class="site-anniversary"><div class="site-anniversary-text"><span class="site-anniversary-main"><span id="anniversary-years"></span>周年！</span><span class="site-anniversary-since" data-i18n="anniversary.since">since 1997</span></div></div>
+      <div class="site-anniversary"><div class="site-anniversary-text"><span class="site-anniversary-main"><span data-i18n="anniversary.pre"></span><span id="anniversary-years"></span><span data-i18n="anniversary.post">周年！</span></span><span class="site-anniversary-since" data-i18n="anniversary.since">since 1997</span></div></div>
       <a href="index.html" class="site-logo-mark">
         <img src="https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/logo4.png" alt="サイトウフーズ SAITO FOODS CO.,LTD.">
       </a>
@@ -507,14 +507,14 @@
             <div class="form-hint" id="profile-sms-hint"></div>
           </div>
           <div class="form-group" id="profile-receive-group" style="background:#fff8e1;border:2px solid #f0b400;border-radius:12px;padding:12px 14px;">
-            <label>🤝 基本のお受け取り方法 / Default way to receive your order</label>
+            <label data-th="🤝 วิธีรับสินค้าปกติ">🤝 基本のお受け取り方法 / Default way to receive your order</label>
             <select class="form-input" id="profile-receive" onchange="saveReceiveMethod()">
-              <option value="">毎回選ぶ / Choose each time</option>
-              <option value="hand">🤝 お荷物を手渡し / Hand it to me</option>
-              <option value="leave_call">📞 置き配で電話連絡 / Leave at the table, call me</option>
-              <option value="leave_nocall">🔕 置き配で電話連絡不要 / Leave at the table, no call</option>
+              <option value="" data-th="เลือกทุกครั้ง">毎回選ぶ / Choose each time</option>
+              <option value="hand" data-th="🤝 รับของจากพนักงาน">🤝 お荷物を手渡し / Hand it to me</option>
+              <option value="leave_call" data-th="📞 วางของไว้และโทรแจ้ง">📞 置き配で電話連絡 / Leave at the table, call me</option>
+              <option value="leave_nocall" data-th="🔕 วางของไว้ ไม่ต้องโทร">🔕 置き配で電話連絡不要 / Leave at the table, no call</option>
             </select>
-            <div class="form-hint" id="profile-receive-hint">選ぶとすぐに保存され、ご注文画面で最初から選ばれた状態になります(ご注文ごとに変更することもできます)。 / Saved as soon as you choose. It will be pre-selected on the order screen (you can still change it for each order).</div>
+            <div class="form-hint" id="profile-receive-hint" data-th="บันทึกทันทีเมื่อเลือก และจะถูกเลือกไว้ในหน้าสั่งซื้อ (เปลี่ยนได้ทุกครั้งที่สั่ง)">選ぶとすぐに保存され、ご注文画面で最初から選ばれた状態になります(ご注文ごとに変更することもできます)。 / Saved as soon as you choose. It will be pre-selected on the order screen (you can still change it for each order).</div>
           </div>
           <div class="form-group">
             <label data-i18n="my.address1Label">住所1</label>
@@ -714,10 +714,10 @@ let originalAreaId = null;
 let customerIsNichada = false; // 登録エリアがNichada Thaniのお客様(配送日時の変更は水曜13:00-15:00のみ)
 async function loadSidebarCategories() {
   const listEl = document.getElementById('sidebar-category-list');
-  const { data, error } = await supabaseClient.from('categories').select('id,name_ja,name_en,sort_order').order('sort_order');
+  const { data, error } = await supabaseClient.from('categories').select('id,name_ja,name_en,name_th,sort_order').order('sort_order');
   if (error || !data || !data.length) { listEl.innerHTML = ''; return; }
   listEl.innerHTML = data.map(c =>
-    `<a class="sidebar-category-item" href="product_list.html?category_id=${c.id}">${i18nGetLang() === 'en' && c.name_en ? c.name_en : c.name_ja}</a>`
+    `<a class="sidebar-category-item" href="product_list.html?category_id=${c.id}">${i18nName(c)}</a>`
   ).join('');
 }
 function updateHeaderCartCount() {
@@ -770,12 +770,12 @@ async function login() {
   const email = document.getElementById('login-email').value.trim();
   const password = document.getElementById('login-password').value;
   hideAuthMsg();
-  if (!email || !password) { showAuthMsg('メールアドレスとパスワードを入力してください。', true); return; }
+  if (!email || !password) { showAuthMsg(L('กรุณากรอกอีเมลและรหัสผ่าน', 'メールアドレスとパスワードを入力してください。'), true); return; }
   const btn = document.getElementById('login-btn');
   btn.disabled = true;
   const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
   btn.disabled = false;
-  if (error) { showAuthMsg('ログインに失敗しました: ' + error.message, true); return; }
+  if (error) { showAuthMsg(L('เข้าสู่ระบบไม่สำเร็จ: ', 'ログインに失敗しました: ') + error.message, true); return; }
   await loadMyPage(data.user);
 }
 // 漢字・ひらがな・カタカナ(半角カナ含む)が含まれるか。旧データの名前はローマ字のため、これらは照合できない。
@@ -802,13 +802,13 @@ async function signup() {
   const password = document.getElementById('signup-password').value;
   const confirm = document.getElementById('signup-password-confirm').value;
   hideAuthMsg();
-  if (!email || !password) { showAuthMsg('メールアドレスとパスワードを入力してください。', true); return; }
-  if (!familyName || !firstName) { showAuthMsg('お名前(姓・名)を入力してください。', true); return; }
+  if (!email || !password) { showAuthMsg(L('กรุณากรอกอีเมลและรหัสผ่าน', 'メールアドレスとパスワードを入力してください。'), true); return; }
+  if (!familyName || !firstName) { showAuthMsg(L('กรุณากรอกชื่อและนามสกุล', 'お名前(姓・名)を入力してください。'), true); return; }
   // iCloud系はメールが届かず、メールなしの手続き(電話番号での照合)が必要になるため電話番号を必須にする。
   if (isIcloudAddress(email) && tel.replace(/\D/g, '').length < 9) { showAuthMsg(i18nText('my.signupTelRequired'), true); return; }
   if (!isEnglishName(familyName) || !isEnglishName(firstName)) { showAuthMsg(i18nText('my.nameRomajiError'), true); return; }
   if (password.length < 6) { showAuthMsg(i18nText('my.pwTooShort'), true); return; }
-  if (password !== confirm) { showAuthMsg('パスワードが一致しません。', true); return; }
+  if (password !== confirm) { showAuthMsg(L('รหัสผ่านไม่ตรงกัน', 'パスワードが一致しません。'), true); return; }
   const btn = document.getElementById('signup-btn');
   btn.disabled = true;
   // メール確認が必要な設定の場合、確認リンククリック後は別タイミングでページが再読み込みされ
@@ -823,7 +823,7 @@ async function signup() {
     options: { emailRedirectTo: location.href.split('#')[0].split('?')[0] },
   });
   btn.disabled = false;
-  if (error) { showAuthMsg(authErrorText(error, '登録に失敗しました: '), true); return; }
+  if (error) { showAuthMsg(authErrorText(error, L('สมัครไม่สำเร็จ: ', '登録に失敗しました: ')), true); return; }
   // 登録済み(確認済み)のメールアドレスで再度signUpすると、エラーにならず確認メールも送られず、
   // data.user.identities が空で返る。その場合は「確認メールを送った」と案内せず、ログイン/再設定へ誘導する。
   if (!data.session && data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
@@ -843,7 +843,7 @@ async function signup() {
       showAuthMsg(i18nText('my.signupIcloudNext'));
       return;
     }
-    showAuthMsg('確認メールをお送りしました。メール内のリンクをクリックした後、改めて「ログイン」タブからログインしてください。');
+    showAuthMsg(L('ส่งอีเมลยืนยันแล้ว กรุณากดลิงก์ในอีเมล แล้วเข้าสู่ระบบจากแท็บ "เข้าสู่ระบบ"', '確認メールをお送りしました。メール内のリンクをクリックした後、改めて「ログイン」タブからログインしてください。'));
     return;
   }
   await claimCustomerRecord(email, data.user.id);
@@ -863,7 +863,7 @@ async function recoverAccount() {
   if (!isIcloudAddress(email)) { showAuthMsg(i18nText('my.recoverNotApple'), true); return; }
   if (hasJapaneseChars(familyName) || hasJapaneseChars(firstName)) { showAuthMsg(i18nText('my.nameRomajiError'), true); return; }
   if (password && password.length < 6) { showAuthMsg(i18nText('my.pwTooShort'), true); return; }
-  if (password !== confirm) { showAuthMsg('パスワードが一致しません。', true); return; }
+  if (password !== confirm) { showAuthMsg(L('รหัสผ่านไม่ตรงกัน', 'パスワードが一致しません。'), true); return; }
   const btn = document.getElementById('recover-btn');
   btn.disabled = true;
   let result = null;
@@ -905,11 +905,11 @@ async function claimCustomerRecord(email, userId) {
     claimed = !!data;
   }
   if (lastError) {
-    showAuthMsg('アカウントは作成されましたが、既存のご注文履歴との連携に失敗しました。お手数ですが店舗までご連絡ください。', true);
+    showAuthMsg(L('สร้างบัญชีแล้ว แต่เชื่อมประวัติการสั่งซื้อเดิมไม่สำเร็จ กรุณาติดต่อร้าน', 'アカウントは作成されましたが、既存のご注文履歴との連携に失敗しました。お手数ですが店舗までご連絡ください。'), true);
     return;
   }
   if (!claimed) {
-    showAuthMsg('このメールアドレスでの過去のご注文履歴は見つかりませんでした。アカウントは作成されましたので、これから先のご注文からポイントが貯まります。');
+    showAuthMsg(L('ไม่พบประวัติการสั่งซื้อของอีเมลนี้ บัญชีสร้างเรียบร้อยแล้ว และจะสะสมคะแนนตั้งแต่คำสั่งซื้อต่อไป', 'このメールアドレスでの過去のご注文履歴は見つかりませんでした。アカウントは作成されましたので、これから先のご注文からポイントが貯まります。'));
   }
   const { data: { session } } = await supabaseClient.auth.getSession();
   if (session) await loadMyPage(session.user);
@@ -917,7 +917,7 @@ async function claimCustomerRecord(email, userId) {
 async function requestPasswordReset() {
   const email = document.getElementById('forgot-email').value.trim();
   hideAuthMsg();
-  if (!email) { showAuthMsg('メールアドレスを入力してください。', true); return; }
+  if (!email) { showAuthMsg(L('กรุณากรอกอีเมล', 'メールアドレスを入力してください。'), true); return; }
   // iCloud系(icloud.com / me.com / mac.com)は再設定メールが届かず、送るとResend側でバウンスして
   // 送信ドメインの評価も下げてしまうため、メールは送らずメールなしの手続き(recover)に切り替える(2026-11-02)。
   if (isIcloudAddress(email)) {
@@ -932,20 +932,20 @@ async function requestPasswordReset() {
     redirectTo: location.href.split('#')[0].split('?')[0],
   });
   btn.disabled = false;
-  if (error) { showAuthMsg('送信に失敗しました: ' + error.message, true); return; }
-  showAuthMsg('パスワード再設定用のメールをお送りしました。メール内のリンクを開いてください。');
+  if (error) { showAuthMsg(L('ส่งไม่สำเร็จ: ', '送信に失敗しました: ') + error.message, true); return; }
+  showAuthMsg(L('ส่งอีเมลตั้งรหัสผ่านใหม่แล้ว กรุณาเปิดลิงก์ในอีเมล', 'パスワード再設定用のメールをお送りしました。メール内のリンクを開いてください。'));
 }
 async function submitNewPassword() {
   const password = document.getElementById('reset-password').value;
   const confirm = document.getElementById('reset-password-confirm').value;
   hideAuthMsg();
   if (password.length < 6) { showAuthMsg(i18nText('my.pwTooShort'), true); return; }
-  if (password !== confirm) { showAuthMsg('パスワードが一致しません。', true); return; }
+  if (password !== confirm) { showAuthMsg(L('รหัสผ่านไม่ตรงกัน', 'パスワードが一致しません。'), true); return; }
   const btn = document.getElementById('reset-btn');
   btn.disabled = true;
   const { error } = await supabaseClient.auth.updateUser({ password });
   btn.disabled = false;
-  if (error) { showAuthMsg(authErrorText(error, '更新に失敗しました: '), true); return; }
+  if (error) { showAuthMsg(authErrorText(error, L('แก้ไขไม่สำเร็จ: ', '更新に失敗しました: ')), true); return; }
   const { data: { session } } = await supabaseClient.auth.getSession();
   if (session) await loadMyPage(session.user);
 }
@@ -1000,6 +1000,8 @@ function formatPointExpiry(d) {
   const lang = (typeof i18nGetLang === 'function') ? i18nGetLang() : 'ja';
   return lang === 'en'
     ? d.toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: 'numeric' })
+    : lang === 'th'
+    ? d.toLocaleDateString('th-TH-u-ca-gregory', { year: 'numeric', month: 'short', day: 'numeric' })
     : `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
 }
 function paintPointExpiry() {
@@ -1067,11 +1069,11 @@ async function loadMyPage(user) {
       claimed = !!claimResult.data;
     }
     if (lastClaimError) {
-      showAuthMsg('紐付け処理でエラー: ' + lastClaimError.message, true);
+      showAuthMsg(L('เกิดข้อผิดพลาดในการเชื่อมข้อมูล: ', '紐付け処理でエラー: ') + lastClaimError.message, true);
       return;
     }
     if (!claimed) {
-      showAuthMsg('紐付け対象の顧客レコードが見つかりませんでした(email: ' + user.email + ')。お手数ですが店舗までご連絡ください。', true);
+      showAuthMsg(L('ไม่พบข้อมูลลูกค้าที่จะเชื่อม กรุณาติดต่อร้าน', '紐付け対象の顧客レコードが見つかりませんでした(email: ') + user.email + ')。お手数ですが店舗までご連絡ください。', true);
       return;
     }
     // 直後の再取得が失敗しても、念のため少し間を空けて数回リトライしてから
@@ -1089,7 +1091,7 @@ async function loadMyPage(user) {
     }
   }
   if (error || !customerRow) {
-    showAuthMsg('このアカウントはまだお客様情報と連携していません。お手数ですが店舗までご連絡ください。', true);
+    showAuthMsg(L('บัญชีนี้ยังไม่ได้เชื่อมกับข้อมูลลูกค้า กรุณาติดต่อร้าน', 'このアカウントはまだお客様情報と連携していません。お手数ですが店舗までご連絡ください。'), true);
     return;
   }
   // 新規登録フォームで入力した名前が、旧データとの紐付けが見つからず
@@ -1156,7 +1158,7 @@ const ORDER_SELECT_FIELDS = `
       area_name, condo_name, is_store_pickup,
       departed_at, assigned_staff_id, staff:assigned_staff_id ( name ),
       delivered_at, delivery_photo_paths, delivery_handed_over, delivery_photo_skipped,
-      order_items ( product_id, product_name_snapshot, quantity, sale_type, total_price, products ( name_en ) )
+      order_items ( product_id, product_name_snapshot, quantity, sale_type, total_price, products ( name_en, name_th ) )
     `;
 async function loadOrderHistory(customerId) {
   const listEl = document.getElementById('order-list');
@@ -1168,9 +1170,9 @@ async function loadOrderHistory(customerId) {
     .eq('customer_id', customerId)
     .order('delivery_date', { ascending: false })
     .range(0, ORDER_PAGE_SIZE - 1);
-  if (error) { listEl.innerHTML = '<div class="empty-state">読み込みに失敗しました: ' + error.message + '</div>'; return; }
+  if (error) { listEl.innerHTML = L('<div class="empty-state">โหลดไม่สำเร็จ: ', '<div class="empty-state">読み込みに失敗しました: ') + error.message + '</div>'; return; }
   if (!data || data.length === 0) {
-    listEl.innerHTML = '<div class="empty-state">まだご注文履歴がありません。</div>';
+    listEl.innerHTML = L('<div class="empty-state">ยังไม่มีประวัติการสั่งซื้อ</div>', '<div class="empty-state">まだご注文履歴がありません。</div>');
     return;
   }
   allOrders = data;
@@ -1186,7 +1188,7 @@ async function loadOrderHistory(customerId) {
 }
 async function loadMoreOrders() {
   const btn = document.getElementById('load-more-orders-btn');
-  if (btn) { btn.textContent = '読み込み中... / Loading...'; btn.disabled = true; }
+  if (btn) { btn.textContent = L('กำลังโหลด...', '読み込み中... / Loading...'); btn.disabled = true; }
   const { data, error } = await supabaseClient
     .from('orders')
     .select(ORDER_SELECT_FIELDS)
@@ -1194,7 +1196,7 @@ async function loadMoreOrders() {
     .order('delivery_date', { ascending: false })
     .range(orderHistoryOffset, orderHistoryOffset + ORDER_PAGE_SIZE - 1);
   if (error || !data) {
-    if (btn) { btn.textContent = 'エラーが発生しました / Error'; }
+    if (btn) { btn.textContent = L('เกิดข้อผิดพลาด', 'エラーが発生しました / Error'); }
     return;
   }
   const listEl = document.getElementById('order-list');
@@ -1353,15 +1355,15 @@ function renderOrderCard(order, index, childOrderIdSet) {
   }
   const itemsHtml = (order.order_items || []).map(item => {
     const isEn = i18nGetLang() === 'en';
-    const itemName = isEn && item.products?.name_en ? item.products.name_en : item.product_name_snapshot;
-    const qty = item.sale_type === 'weight' ? `${item.quantity}` : (isEn ? `x${item.quantity}` : `${item.quantity}点`);
+    const itemName = i18nName({ name_ja: item.product_name_snapshot, name_en: item.products?.name_en, name_th: item.products?.name_th });
+    const qty = item.sale_type === 'weight' ? `${item.quantity}` : (isEn ? `x${item.quantity}` : L(`x${item.quantity}`, `${item.quantity}点`));
     return `${itemName} × ${qty} — ${item.total_price} THB`;
   }).join('<br>');
   div.innerHTML = `
     <div class="order-card-header">
       <div>
         <div class="order-date">${order.delivery_date || '-'}</div>
-        <div class="order-time">${order.is_store_pickup ? '🏪 店舗受け取り / Store pickup ' : ''}${order.delivery_time_slot || ''}</div>
+        <div class="order-time">${order.is_store_pickup ? L('🏪 รับที่ร้าน ', '🏪 店舗受け取り / Store pickup ') : ''}${order.delivery_time_slot || ''}</div>
       </div>
       ${statusHtml}${paidBadgeHtml}
     </div>
@@ -1371,21 +1373,21 @@ function renderOrderCard(order, index, childOrderIdSet) {
     <div class="order-footer">
       <span style="font-size:12px;color:var(--muted);">${order.payment_method ? (order.payment_method === 'qr' ? i18nText('my.paymentQr') : i18nText('my.paymentCash')) : ''}</span>
       ${(!order.delivery_date && order.order_type === 'delivery' && !order.is_cancelled)
-        ? `<span class="order-total" style="font-size:12px;font-weight:700;color:var(--muted);text-align:right;">配送エリア外のご注文です。送料含む合計金額は追ってご連絡します / Shipping area outside our zone — final total (incl. shipping) to be confirmed separately</span>`
+        ? `<span class="order-total" style="font-size:12px;font-weight:700;color:var(--muted);text-align:right;">${L('คำสั่งซื้อนอกพื้นที่จัดส่ง เราจะแจ้งยอดรวมค่าขนส่งภายหลัง', '配送エリア外のご注文です。送料含む合計金額は追ってご連絡します / Shipping area outside our zone — final total (incl. shipping) to be confirmed separately')}</span>`
         : `<span class="order-total">${order.total_amount || 0} THB</span>`}
     </div>
     <div class="order-actions">
-      <button class="receipt-btn" onclick="window.open('receipt.html?order_id=${order.id}', '_blank')">🧾 伝票を見る / View receipt</button>
-      <button class="reorder-btn" onclick="reorderOrder(${index})">🔁 もう一度注文する / Order again</button>
+      <button class="receipt-btn" onclick="window.open('receipt.html?order_id=${order.id}', '_blank')">${L('🧾 ดูใบส่งของ', '🧾 伝票を見る / View receipt')}</button>
+      <button class="reorder-btn" onclick="reorderOrder(${index})">${L('🔁 สั่งอีกครั้ง', '🔁 もう一度注文する / Order again')}</button>
     </div>
     ${canPay
-      ? `<button class="change-time-btn" style="border-color:var(--yellow-dark);background:var(--yellow-light);font-weight:800;" onclick="openPaymentModal('${order.id}', ${Math.max(0, Number(order.total_amount) - (Number(order.paid_amount) || 0))})">💰 ${(Number(order.paid_amount) || 0) > 0 ? '残りを支払う / Pay the remaining balance' : '支払う / Pay now'}</button>`
+      ? `<button class="change-time-btn" style="border-color:var(--yellow-dark);background:var(--yellow-light);font-weight:800;" onclick="openPaymentModal('${order.id}', ${Math.max(0, Number(order.total_amount) - (Number(order.paid_amount) || 0))})">💰 ${(Number(order.paid_amount) || 0) > 0 ? L('ชำระยอดที่เหลือ', '残りを支払う / Pay the remaining balance') : L('ชำระเงิน', '支払う / Pay now')}</button>`
       : ''}
     ${canChangeSchedule
       ? `<button class="change-time-btn" onclick="openScheduleModal('${order.id}', '${order.delivery_date || ''}', '${(order.delivery_time_slot || '').replace(/'/g, "\\'")}')">${i18nText('my.changeScheduleBtn')}</button>`
       : ''}
     ${(isSrirachaOrPattaya && canModify && !order.related_order_id && !(childOrderIdSet && childOrderIdSet.has(order.id)))
-      ? `<div style="width:100%;margin-top:8px;padding:8px;border-radius:8px;background:var(--yellow-light);color:var(--muted);font-size:11.5px;text-align:center;">配送日の変更は店舗までご連絡ください / Please contact us to change this delivery date</div>`
+      ? `<div style="width:100%;margin-top:8px;padding:8px;border-radius:8px;background:var(--yellow-light);color:var(--muted);font-size:11.5px;text-align:center;">${L('หากต้องการเปลี่ยนวันจัดส่ง กรุณาติดต่อร้าน', '配送日の変更は店舗までご連絡ください / Please contact us to change this delivery date')}</div>`
       : ''}
     ${canCancel
       ? `<button class="cancel-btn" onclick="cancelOrder('${order.id}', this)">${i18nText('my.cancelBtn')}</button>`
@@ -1400,6 +1402,8 @@ function renderOrderCard(order, index, childOrderIdSet) {
 
 // ---------------- 配送日時の変更 ----------------
 // cart.htmlの日付・時間帯生成ロジックと同一のルールを使う(日曜定休/休業日/時間帯ブロック/締切時刻)。
+// タイ語のときだけタイ語の文言を使う(日本語・英語の表示は従来どおり)
+function L(thai, other) { return window.i18nGetLang && i18nGetLang() === 'th' ? thai : other; }
 const MORNING_SLOTS = [{ value: 'เช้า / Morning (AM)', label: '午前 / Morning' }];
 const AFTERNOON_SLOTS = [
   { value: '13:00-15:00', label: '13:00-15:00' },
@@ -1510,7 +1514,7 @@ function copyPaymentSlipLink() {
     if (!btn) return;
     const orig = btn.getAttribute('data-orig-text') || btn.textContent;
     btn.setAttribute('data-orig-text', orig);
-    btn.textContent = ok ? 'コピーしました / Copied' : '長押しでコピー / Long-press to copy';
+    btn.textContent = ok ? L('คัดลอกแล้ว', 'コピーしました / Copied') : L('กดค้างเพื่อคัดลอก', '長押しでコピー / Long-press to copy');
     setTimeout(() => { btn.textContent = orig; }, 2500);
   };
   inputEl.select();
@@ -1534,13 +1538,13 @@ async function onScheduleDateChange(preselectTimeSlot) {
   const dayOfWeek = new Date(y, m - 1, d).getDay();
 
   if (dayOfWeek === 0) {
-    noteEl.textContent = '日曜定休のため、別の日をお選びください / Closed on Sundays. Please choose another date.';
+    noteEl.textContent = L('หยุดวันอาทิตย์ กรุณาเลือกวันอื่น', '日曜定休のため、別の日をお選びください / Closed on Sundays. Please choose another date.');
     populateScheduleTimeSlots([]);
     confirmBtn.disabled = true;
     return;
   }
   if (scheduleHolidaySet.has(val)) {
-    noteEl.textContent = 'この日は配達不可日のため、別の日をお選びください / This date is unavailable for delivery. Please choose another date.';
+    noteEl.textContent = L('วันนี้ไม่มีการจัดส่ง กรุณาเลือกวันอื่น', 'この日は配達不可日のため、別の日をお選びください / This date is unavailable for delivery. Please choose another date.');
     populateScheduleTimeSlots([]);
     confirmBtn.disabled = true;
     return;
@@ -1553,13 +1557,13 @@ async function onScheduleDateChange(preselectTimeSlot) {
   if (customerIsNichada) {
     // ニチャダタニ: 毎週水曜日の13:00-15:00のみ。当日分は朝8:00まで。
     if (dayOfWeek !== 3) {
-      noteEl.textContent = 'ニチャダタニエリアのお届けは毎週水曜日(13:00-15:00)のみです。水曜日をお選びください / Nichada Thani is delivered on Wednesdays 13:00-15:00 only. Please choose a Wednesday.';
+      noteEl.textContent = L('พื้นที่นิชดาธานีจัดส่งเฉพาะวันพุธ 13:00-15:00 กรุณาเลือกวันพุธ', 'ニチャダタニエリアのお届けは毎週水曜日(13:00-15:00)のみです。水曜日をお選びください / Nichada Thani is delivered on Wednesdays 13:00-15:00 only. Please choose a Wednesday.');
       populateScheduleTimeSlots([]);
       confirmBtn.disabled = true;
       return;
     }
     if (val === formatDateLocal(bangkokNow()) && bangkokNow().getHours() >= 8) {
-      noteEl.textContent = '本日分のご注文受付は終了しました(当日朝8:00まで)。別の水曜日をお選びください / Today\'s orders closed at 8:00 AM. Please choose another Wednesday.';
+      noteEl.textContent = L('ปิดรับของวันนี้แล้ว (ถึง 8:00 น.) กรุณาเลือกวันพุธอื่น', '本日分のご注文受付は終了しました(当日朝8:00まで)。別の水曜日をお選びください / Today\'s orders closed at 8:00 AM. Please choose another Wednesday.');
       populateScheduleTimeSlots([]);
       confirmBtn.disabled = true;
       return;
@@ -1581,8 +1585,8 @@ async function onScheduleDateChange(preselectTimeSlot) {
   if (!customerIsNichada) slots = filterPastSlots(slots, val);
   if (slots.length === 0) {
     noteEl.textContent = beforeCount > 0
-      ? '本日の受付は終了しました。翌日以降の日付をお選びください / Same-day ordering has closed. Please choose a later date.'
-      : 'この日はご予約が集中しているため、選択可能な時間帯がありません / All time slots are full for this date.';
+      ? L('ปิดรับคำสั่งซื้อส่งวันนี้แล้ว กรุณาเลือกวันถัดไป', '本日の受付は終了しました。翌日以降の日付をお選びください / Same-day ordering has closed. Please choose a later date.')
+      : L('ทุกช่วงเวลาในวันนี้เต็มแล้ว', 'この日はご予約が集中しているため、選択可能な時間帯がありません / All time slots are full for this date.');
     confirmBtn.disabled = true;
   } else {
     confirmBtn.disabled = false;
@@ -1592,21 +1596,21 @@ async function onScheduleDateChange(preselectTimeSlot) {
 function populateScheduleTimeSlots(slots, preselect) {
   const select = document.getElementById('schedule-time-select');
   if (slots.length === 0) {
-    select.innerHTML = '<option value="">-- 選択可能な時間帯がありません / No slots available --</option>';
+    select.innerHTML = L('<option value="">-- ไม่มีช่วงเวลาให้เลือก --</option>', '<option value="">-- 選択可能な時間帯がありません / No slots available --</option>');
     return;
   }
-  select.innerHTML = slots.map(s => `<option value="${s.value}">${s.label}</option>`).join('');
+  select.innerHTML = slots.map(s => `<option value="${s.value}">${s.anytime ? L('เวลาใดก็ได้', s.label) : (s.value.indexOf('AM') >= 0 ? L('ช่วงเช้า', s.label) : s.label)}</option>`).join('');
   if (preselect && slots.some(s => s.value === preselect)) select.value = preselect;
 }
 async function confirmScheduleChange() {
   const dateVal = document.getElementById('schedule-date-input').value;
   const timeVal = document.getElementById('schedule-time-select').value;
   const noteEl = document.getElementById('schedule-modal-note');
-  if (!dateVal || !timeVal) { noteEl.textContent = '日付と時間帯を選択してください / Please select a date and time.'; return; }
+  if (!dateVal || !timeVal) { noteEl.textContent = L('กรุณาเลือกวันและช่วงเวลา', '日付と時間帯を選択してください / Please select a date and time.'); return; }
 
   const confirmBtn = document.getElementById('schedule-modal-confirm-btn');
   confirmBtn.disabled = true;
-  confirmBtn.textContent = '変更中... / Updating...';
+  confirmBtn.textContent = L('กำลังเปลี่ยน...', '変更中... / Updating...');
   try {
     const { error } = await supabaseClient.rpc('update_own_order_schedule', {
       p_order_id: scheduleOrderId,
@@ -1616,21 +1620,21 @@ async function confirmScheduleChange() {
     if (error) {
       const rawErr = error.message || '';
       if (rawErr.includes('BANGKOK_SAME_DAY_CLOSED')) {
-        noteEl.textContent = '申し訳ございません、本日分の受付は終了しました(当日17:00まで)。別の日をお選びください / Sorry, same-day delivery closed at 5:00 PM. Please choose another date.';
+        noteEl.textContent = L('ปิดรับของวันนี้แล้ว (ถึง 17:00 น.) กรุณาเลือกวันอื่น', '申し訳ございません、本日分の受付は終了しました(当日17:00まで)。別の日をお選びください / Sorry, same-day delivery closed at 5:00 PM. Please choose another date.');
       } else if (rawErr.includes('SAME_DAY_CUTOFF_PASSED')) {
-        noteEl.textContent = '申し訳ございません、本日分の受付は終了しました(当日朝8:00まで)。別の日をお選びください / Sorry, orders for today closed at 8:00 AM. Please choose another date.';
+        noteEl.textContent = L('ปิดรับของวันนี้แล้ว (ถึง 8:00 น.) กรุณาเลือกวันอื่น', '申し訳ございません、本日分の受付は終了しました(当日朝8:00まで)。別の日をお選びください / Sorry, orders for today closed at 8:00 AM. Please choose another date.');
       } else {
-        noteEl.textContent = '変更できませんでした / Could not update: ' + rawErr;
+        noteEl.textContent = L('เปลี่ยนไม่สำเร็จ: ', '変更できませんでした / Could not update: ') + rawErr;
       }
       confirmBtn.disabled = false;
       confirmBtn.textContent = i18nText('my.scheduleModalConfirm');
       return;
     }
     closeScheduleModal();
-    showProfileMsg('配送日時を変更しました / Delivery date & time updated.', false);
+    showProfileMsg(L('เปลี่ยนวันและเวลาจัดส่งแล้ว', '配送日時を変更しました / Delivery date & time updated.'), false);
     await loadOrderHistory(currentCustomer.id);
   } catch (e) {
-    noteEl.textContent = '変更できませんでした / Could not update.';
+    noteEl.textContent = L('เปลี่ยนไม่สำเร็จ', '変更できませんでした / Could not update.');
     confirmBtn.disabled = false;
     confirmBtn.textContent = i18nText('my.scheduleModalConfirm');
   }
@@ -1693,7 +1697,7 @@ function reorderOrder(index) {
     addedCount++;
   });
   if (addedCount === 0) {
-    showProfileMsg('この注文の商品情報が見つからなかったため、カートに追加できませんでした。', true);
+    showProfileMsg(L('ไม่พบข้อมูลสินค้าของคำสั่งซื้อนี้ จึงเพิ่มลงตะกร้าไม่ได้', 'この注文の商品情報が見つからなかったため、カートに追加できませんでした。'), true);
     return;
   }
   localStorage.setItem('saitofoods_cart', JSON.stringify(map));
@@ -1804,7 +1808,7 @@ async function loadAreaOptions(currentAreaId) {
   const select = document.getElementById('profile-area');
   const { data, error } = await supabaseClient.from('areas').select('*').order('id');
   if (error || !data) {
-    select.innerHTML = '<option value="">読み込みに失敗しました</option>';
+    select.innerHTML = L('<option value="">โหลดข้อมูลไม่สำเร็จ</option>', '<option value="">読み込みに失敗しました</option>');
     return;
   }
   select.innerHTML = data.map(area => {
@@ -1832,7 +1836,7 @@ function onProfileAreaChange() {
 // シラチャのコンドミニアム一覧(火曜・木曜グループ共通)を読み込み、登録済みの値を選択状態にする
 async function loadCondoOptions(currentCondo) {
   const select = document.getElementById('profile-condo');
-  const notSelected = '<option value="">選択しない / Not selected</option>';
+  const notSelected = L('<option value="">ไม่เลือก</option>', '<option value="">選択しない / Not selected</option>');
   try {
     const { data, error } = await supabaseClient.from('condominiums').select('name')
       .in('area_group', ['sriracha_tuesday', 'sriracha_thursday']).eq('is_active', true);
@@ -1875,9 +1879,9 @@ async function saveSmsNotify() {
 }
 // 基本のお受け取り方法(手渡し/置き配)。スタッフが固定したお客様は変更できず、案内文を出す
 const RECEIVE_METHOD_LABELS = {
-  hand: '🤝 お荷物を手渡し / Hand it to me',
-  leave_call: '📞 置き配で電話連絡 / Leave at the table, call me',
-  leave_nocall: '🔕 置き配で電話連絡不要 / Leave at the table, no call',
+  get hand() { return L('🤝 รับของจากพนักงาน', '🤝 お荷物を手渡し / Hand it to me'); },
+  get leave_call() { return L('📞 วางของไว้และโทรแจ้ง', '📞 置き配で電話連絡 / Leave at the table, call me'); },
+  get leave_nocall() { return L('🔕 วางของไว้ ไม่ต้องโทร', '🔕 置き配で電話連絡不要 / Leave at the table, no call'); },
 };
 const RECEIVE_HINT_DEFAULT = '選ぶとすぐに保存され、ご注文画面で最初から選ばれた状態になります(ご注文ごとに変更することもできます)。 / Saved as soon as you choose. It will be pre-selected on the order screen (you can still change it for each order).';
 function fillReceiveMethod(c) {
@@ -1887,10 +1891,10 @@ function fillReceiveMethod(c) {
   sel.value = c.preferred_receive_method || '';
   if (c.receive_method_locked) {
     sel.disabled = true;
-    hint.textContent = 'お受け取り方法は店舗側で「' + (RECEIVE_METHOD_LABELS[c.preferred_receive_method] || '') + '」に設定されています。変更をご希望の場合は店舗までご連絡ください。 / Your receiving method is set by our store. Please contact us if you would like to change it.';
+    hint.textContent = L('ร้านตั้งวิธีรับสินค้าของคุณไว้เป็น "' + (RECEIVE_METHOD_LABELS[c.preferred_receive_method] || '') + '" หากต้องการเปลี่ยนกรุณาติดต่อร้าน', 'お受け取り方法は店舗側で「' + (RECEIVE_METHOD_LABELS[c.preferred_receive_method] || '') + '」に設定されています。変更をご希望の場合は店舗までご連絡ください。 / Your receiving method is set by our store. Please contact us if you would like to change it.');
   } else {
     sel.disabled = false;
-    hint.textContent = RECEIVE_HINT_DEFAULT;
+    hint.textContent = L('บันทึกทันทีเมื่อเลือก และจะถูกเลือกไว้ในหน้าสั่งซื้อ (เปลี่ยนได้ทุกครั้งที่สั่ง)', RECEIVE_HINT_DEFAULT);
   }
 }
 // 選んだ瞬間に保存する(専用RPC経由。スタッフ固定中はサーバー側でも変更を拒否する)
@@ -1903,15 +1907,15 @@ async function saveReceiveMethod() {
       const { data } = await supabaseClient.from('customers')
         .select('preferred_receive_method, receive_method_locked').eq('id', currentCustomer.id).single();
       if (data) { Object.assign(currentCustomer, data); fillReceiveMethod(currentCustomer); }
-      showProfileMsg('お受け取り方法は店舗側で設定されているため、変更できません / This setting is managed by our store and cannot be changed.', true);
+      showProfileMsg(L('ร้านเป็นผู้ตั้งค่านี้ จึงเปลี่ยนไม่ได้', 'お受け取り方法は店舗側で設定されているため、変更できません / This setting is managed by our store and cannot be changed.'), true);
     } else {
-      showProfileMsg('保存に失敗しました / Could not save: ' + error.message, true);
+      showProfileMsg(L('บันทึกไม่สำเร็จ: ', '保存に失敗しました / Could not save: ') + error.message, true);
       fillReceiveMethod(currentCustomer);
     }
     return;
   }
   if (currentCustomer) currentCustomer.preferred_receive_method = method;
-  showProfileMsg('基本のお受け取り方法を保存しました / Saved');
+  showProfileMsg(L('บันทึกวิธีรับสินค้าแล้ว', '基本のお受け取り方法を保存しました / Saved'));
 }
 async function saveProfile() {
   const familyName = document.getElementById('profile-family-name').value.trim();
@@ -1928,8 +1932,8 @@ async function saveProfile() {
   if (areaChanged) {
     const areaLabel = areaSelect.options[areaSelect.selectedIndex]?.textContent || '';
     const confirmed = confirm(
-      `お届けエリアを「${areaLabel}」に変更します。よろしいですか?\n` +
-      `配送可能な曜日・時間帯やコンドミニアムの選択肢が変わります。`
+      L(`ต้องการเปลี่ยนพื้นที่จัดส่งเป็น "${areaLabel}" ใช่ไหม?\nวัน เวลา และคอนโดที่เลือกได้จะเปลี่ยนไป`, `お届けエリアを「${areaLabel}」に変更します。よろしいですか?\n` +
+      `配送可能な曜日・時間帯やコンドミニアムの選択肢が変わります。`)
     );
     if (!confirmed) return;
   }
@@ -1941,12 +1945,12 @@ async function saveProfile() {
     new_family_name: familyName || null,
     new_first_name: firstName || null,
   });
-  if (error) { showProfileMsg('保存に失敗しました: ' + error.message, true); return; }
+  if (error) { showProfileMsg(L('บันทึกไม่สำเร็จ: ', '保存に失敗しました: ') + error.message, true); return; }
   // お住まいのコンドミニアム(シラチャ以外のエリアに変えた場合は空にする)
   const savedAreaLabel = areaSelect.options[areaSelect.selectedIndex]?.textContent || '';
   const condoValue = /sriracha/i.test(savedAreaLabel) ? (document.getElementById('profile-condo').value || null) : null;
   const { error: condoError } = await supabaseClient.rpc('update_own_condo', { new_condo_name: condoValue });
-  if (condoError) { showProfileMsg('コンドミニアムの保存に失敗しました: ' + condoError.message, true); return; }
+  if (condoError) { showProfileMsg(L('บันทึกคอนโดไม่สำเร็จ: ', 'コンドミニアムの保存に失敗しました: ') + condoError.message, true); return; }
   if (currentCustomer) currentCustomer.condo_name = condoValue;
   originalAreaId = areaId;
   customerIsNichada = /nichada/i.test(savedAreaLabel);
@@ -1956,7 +1960,7 @@ async function saveProfile() {
     const name = `${currentCustomer.family_name || ''} ${currentCustomer.first_name || ''}`.trim();
     document.getElementById('welcome-name').innerHTML = `${name} ${i18nText('my.welcomeSuffix')}`;
   }
-  showProfileMsg('保存しました。');
+  showProfileMsg(L('บันทึกแล้ว', '保存しました。'));
 }
 function toggleEmailChangeForm() {
   const form = document.getElementById('email-change-form');
@@ -1964,7 +1968,7 @@ function toggleEmailChangeForm() {
 }
 async function submitEmailChange() {
   const newEmail = document.getElementById('new-email-input').value.trim();
-  if (!newEmail) { showProfileMsg('新しいメールアドレスを入力してください。', true); return; }
+  if (!newEmail) { showProfileMsg(L('กรุณากรอกอีเมลใหม่', '新しいメールアドレスを入力してください。'), true); return; }
   const btn = document.getElementById('email-change-btn');
   btn.disabled = true;
   const { error } = await supabaseClient.auth.updateUser(
@@ -1972,8 +1976,8 @@ async function submitEmailChange() {
     { emailRedirectTo: location.href.split('#')[0].split('?')[0] }
   );
   btn.disabled = false;
-  if (error) { showProfileMsg('変更に失敗しました: ' + error.message, true); return; }
-  showProfileMsg('確認メールを2通お送りしました。① 新しいメールアドレス宛て ② 現在ご利用中のメールアドレス宛て — 両方のメール内のリンクをクリックしていただくと変更が完了します。片方だけでは変更されませんのでご注意ください。');
+  if (error) { showProfileMsg(L('เปลี่ยนไม่สำเร็จ: ', '変更に失敗しました: ') + error.message, true); return; }
+  showProfileMsg(L('ส่งอีเมลยืนยัน 2 ฉบับ ไปยังอีเมลใหม่และอีเมลปัจจุบันแล้ว กรุณากดลิงก์ทั้งสองฉบับ การเปลี่ยนจึงจะสำเร็จ', '確認メールを2通お送りしました。① 新しいメールアドレス宛て ② 現在ご利用中のメールアドレス宛て — 両方のメール内のリンクをクリックしていただくと変更が完了します。片方だけでは変更されませんのでご注意ください。'));
   document.getElementById('email-change-form').style.display = 'none';
 }
 function togglePasswordChangeForm() {
@@ -1984,13 +1988,13 @@ async function submitPasswordChange() {
   const newPassword = document.getElementById('new-password-input').value;
   const confirmPassword = document.getElementById('new-password-confirm-input').value;
   if (newPassword.length < 6) { showProfileMsg(i18nText('my.pwTooShort'), true); return; }
-  if (newPassword !== confirmPassword) { showProfileMsg('パスワードが一致しません。', true); return; }
+  if (newPassword !== confirmPassword) { showProfileMsg(L('รหัสผ่านไม่ตรงกัน', 'パスワードが一致しません。'), true); return; }
   const btn = document.getElementById('password-change-btn');
   btn.disabled = true;
   const { error } = await supabaseClient.auth.updateUser({ password: newPassword });
   btn.disabled = false;
-  if (error) { showProfileMsg(authErrorText(error, '変更に失敗しました: '), true); return; }
-  showProfileMsg('パスワードを変更しました。');
+  if (error) { showProfileMsg(authErrorText(error, L('เปลี่ยนไม่สำเร็จ: ', '変更に失敗しました: ')), true); return; }
+  showProfileMsg(L('เปลี่ยนรหัสผ่านแล้ว', 'パスワードを変更しました。'));
   document.getElementById('new-password-input').value = '';
   document.getElementById('new-password-confirm-input').value = '';
   document.getElementById('password-change-form').style.display = 'none';
@@ -2008,12 +2012,12 @@ async function loadFavorites(customerId) {
   listEl.innerHTML = favSkeleton.repeat(2);
   const { data, error } = await supabaseClient
     .from('customer_favorites')
-    .select('id, products ( id, name_ja, name_th, price, unit_price, unit_label, sale_type )')
+    .select('id, products ( id, name_ja, name_en, name_th, price, unit_price, unit_label, sale_type )')
     .eq('customer_id', customerId)
     .order('created_at', { ascending: false });
-  if (error) { listEl.innerHTML = '<div class="empty-state">読み込みに失敗しました: ' + error.message + '</div>'; return; }
+  if (error) { listEl.innerHTML = L('<div class="empty-state">โหลดไม่สำเร็จ: ', '<div class="empty-state">読み込みに失敗しました: ') + error.message + '</div>'; return; }
   if (!data || data.length === 0) {
-    listEl.innerHTML = '<div class="empty-state">まだお気に入り商品がありません。上の検索欄から追加できます。</div>';
+    listEl.innerHTML = L('<div class="empty-state">ยังไม่มีสินค้าโปรด เพิ่มได้จากช่องค้นหาด้านบน</div>', '<div class="empty-state">まだお気に入り商品がありません。上の検索欄から追加できます。</div>');
     return;
   }
   listEl.innerHTML = '';
@@ -2025,7 +2029,7 @@ async function loadFavorites(customerId) {
     const priceLabel = p.sale_type === 'weight' ? `${p.unit_price} THB / ${p.unit_label}` : `${p.price} THB`;
     div.innerHTML = `
       <div class="fav-item-main">
-        <div class="fav-item-name">${p.name_ja}</div>
+        <div class="fav-item-name">${i18nName(p)}</div>
         <div class="fav-item-sub">${p.name_th || ''} ${priceLabel ? '— ' + priceLabel : ''}</div>
       </div>
       <span class="fav-item-go" aria-hidden="true">›</span>
@@ -2044,7 +2048,7 @@ async function searchProductsForFavorite() {
   if (!q) { resultEl.style.display = 'none'; return; }
   const { data, error } = await supabaseClient
     .from('products')
-    .select('id, name_ja, name_th, price, unit_price, unit_label, sale_type')
+    .select('id, name_ja, name_en, name_th, price, unit_price, unit_label, sale_type')
     .or(`name_ja.ilike.%${q}%,name_th.ilike.%${q}%`)
     .limit(15);
   if (error || !data || data.length === 0) { resultEl.style.display = 'none'; return; }
@@ -2052,7 +2056,7 @@ async function searchProductsForFavorite() {
   data.forEach(p => {
     const div = document.createElement('div');
     const priceLabel = p.sale_type === 'weight' ? `${p.unit_price} THB / ${p.unit_label}` : `${p.price} THB`;
-    div.innerHTML = `${p.name_ja} <span style="color:var(--muted);font-size:11px;">(${priceLabel})</span>`;
+    div.innerHTML = `${i18nName(p)} <span style="color:var(--muted);font-size:11px;">(${priceLabel})</span>`;
     div.onclick = () => addFavorite(p.id);
     resultEl.appendChild(div);
   });
@@ -2066,14 +2070,14 @@ async function addFavorite(productId) {
   document.getElementById('fav-search-input').value = '';
   document.getElementById('fav-search-result').style.display = 'none';
   if (error && !error.message.includes('duplicate')) {
-    showProfileMsg('追加に失敗しました: ' + error.message, true);
+    showProfileMsg(L('เพิ่มไม่สำเร็จ: ', '追加に失敗しました: ') + error.message, true);
     return;
   }
   await loadFavorites(currentCustomer.id);
 }
 async function removeFavorite(favoriteId) {
   const { error } = await supabaseClient.from('customer_favorites').delete().eq('id', favoriteId);
-  if (error) { showProfileMsg('削除に失敗しました: ' + error.message, true); return; }
+  if (error) { showProfileMsg(L('ลบไม่สำเร็จ: ', '削除に失敗しました: ') + error.message, true); return; }
   if (currentCustomer) await loadFavorites(currentCustomer.id);
 }
 function initFooterMap() {

@@ -460,14 +460,14 @@
   .mg-modal-checkbox { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12.5px; color: var(--ink); cursor: pointer; }
   .mg-modal-checkbox input { width: 15px; height: 15px; cursor: pointer; }
 </style>
-<script src="i18n.js?v=20261225"></script>
+<script src="i18n.js?v=20261226c"></script>
 </head>
 <body>
 <div id="migration-guide-modal" class="mg-modal-overlay">
   <div class="mg-modal-box">
     <button class="mg-modal-close" onclick="closeMigrationGuideModal()" aria-label="close">&times;</button>
-    <h2>サイトがリニューアルしました！</h2>
-    <p style="text-align:left;">リニューアルに伴い、お客様情報・これまでのポイント・ご注文履歴が自動的に反映されますよう、お客様情報の引継ぎを<strong>【かならず】</strong>行ってくださいませ(約2分で完了!)<br><br>
+    <h2 data-i18n="modal.title">サイトがリニューアルしました！</h2>
+    <p style="text-align:left;" data-i18n-html="modal.body">リニューアルに伴い、お客様情報・これまでのポイント・ご注文履歴が自動的に反映されますよう、お客様情報の引継ぎを<strong>【かならず】</strong>行ってくださいませ(約2分で完了!)<br><br>
     ❶マイページの「新規登録」を開く<br>
     ❷今までと同じメールアドレスを入力する<br>
     ❸新しいパスワードを設定する<br>
@@ -475,9 +475,9 @@
     引継ぎを行わない場合、ポイント等は失効となります。<br><br>
     ご詳しい手順は下のボタンからご確認いただけます。<br><br>
     【新規でご利用の方も、同じく「新規登録」からお進みください。】</p>
-    <a href="migration_guide.html" class="mg-modal-btn" onclick="saveMigrationGuidePref()">移行ガイドを見る</a>
+    <a href="migration_guide.html" class="mg-modal-btn" onclick="saveMigrationGuidePref()" data-i18n="modal.btn">移行ガイドを見る</a>
     <label class="mg-modal-checkbox">
-      <input type="checkbox" id="mg-modal-dont-show"> <strong>今後表示しない / Don't show again</strong>
+      <input type="checkbox" id="mg-modal-dont-show"> <strong data-i18n="modal.dont">今後表示しない / Don't show again</strong>
     </label>
   </div>
 </div>
@@ -507,7 +507,7 @@ function closeMigrationGuideModal() {
 <header class="site-header">
   <div class="site-header-inner">
     <div class="site-brand">
-      <div class="site-anniversary"><div class="site-anniversary-text"><span class="site-anniversary-since" data-i18n="anniversary.since">since 1997</span><span class="site-anniversary-thailand">タイで</span><span class="site-anniversary-main">創業<span id="anniversary-years"></span>年！</span></div></div>
+      <div class="site-anniversary"><div class="site-anniversary-text"><span class="site-anniversary-since" data-i18n="anniversary.since">since 1997</span><span class="site-anniversary-thailand" data-i18n="anniversary.in">タイで</span><span class="site-anniversary-main"><span data-i18n="anniversary.pre">創業</span><span id="anniversary-years"></span><span data-i18n="anniversary.post">年！</span></span></div></div>
       <a href="index.html" class="site-logo-mark">
         <img src="https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/logo4.png" alt="サイトウフーズ SAITO FOODS CO.,LTD.">
       </a>
@@ -796,9 +796,9 @@ async function loadCategoryNav() {
   // カテゴリ絞り込みなしの全商品ビューへのリンク)。カテゴリの追加・削除に関わらず常に表示する。
   const allLink = `<a class="sidebar-category-item" href="product_list.html">すべて / All</a>`;
   try {
-    const categories = await supabase('GET', 'categories?select=id,name_ja,name_en,sort_order&order=sort_order.asc');
+    const categories = await supabase('GET', 'categories?select=id,name_ja,name_en,name_th,sort_order&order=sort_order.asc');
     listEl.innerHTML = allLink + (categories.length ? categories.map(c =>
-      `<a class="sidebar-category-item" href="product_list.html?category_id=${c.id}">${i18nGetLang() === 'en' && c.name_en ? c.name_en : c.name_ja}</a>`
+      `<a class="sidebar-category-item" href="product_list.html?category_id=${c.id}">${i18nName(c)}</a>`
     ).join('') : '');
   } catch (e) {
     listEl.innerHTML = allLink;
@@ -814,7 +814,7 @@ async function loadTop3() {
 
     const ids = popData.map(p => p.product_id);
     const idsParam = ids.map(id => `"${id}"`).join(',');
-    const products = await supabase('GET', `products?id=in.(${idsParam})&is_published=eq.true&select=id,name_ja,name_en,price,image_url`);
+    const products = await supabase('GET', `products?id=in.(${idsParam})&is_published=eq.true&select=id,name_ja,name_en,name_th,price,image_url`);
 
     // 販売個数(お買い得商品ランキングと同じ集計)で順位を決める。取得できなければ注文回数順
     const orderMap = {};
@@ -843,9 +843,9 @@ async function loadTop3() {
           <div class="top3-rank ${rankClass[i] || ''}">${rankIcons[i] || (i + 1)}</div>
           ${img}
           <div class="top3-info">
-            <div class="top3-name">${i18nGetLang() === 'en' && p.name_en ? p.name_en : p.name_ja}</div>
+            <div class="top3-name">${i18nName(p)}</div>
             <div class="top3-price">฿${p.price}</div>
-            <div class="top3-count">⭐ ${hasSold ? (i18nGetLang() === 'en' ? 'Sold: ' + (soldMap[p.id] || 0).toLocaleString() + ' pcs so far' : '累計 ' + (soldMap[p.id] || 0).toLocaleString() + '個 販売') : (orderMap[p.id] || 0) + '回注文されています'}</div>
+            <div class="top3-count">⭐ ${hasSold ? (i18nGetLang() !== 'ja' ? i18nPick('', 'Sold: ' + (soldMap[p.id] || 0).toLocaleString() + ' pcs so far', 'ขายแล้ว ' + (soldMap[p.id] || 0).toLocaleString() + ' ชิ้น') : '累計 ' + (soldMap[p.id] || 0).toLocaleString() + '個 販売') : (orderMap[p.id] || 0) + '回注文されています'}</div>
           </div>
         </a>
       `;
@@ -861,7 +861,7 @@ async function loadPromotions() {
   try {
     // セールカテゴリとは独立した「今月のプロモーション品」フラグ(is_monthly_promotion)を使用
     // 商品管理画面(product_control.html)またはsettings.htmlで最大2件までON/OFFできる
-    const products = await supabase('GET', `products?is_monthly_promotion=eq.true&is_published=eq.true&select=id,name_ja,name_en,price,promotion_price,promotion_comment,image_url&order=promotion_sort_order.asc.nullslast,name_ja.asc&limit=3`);
+    const products = await supabase('GET', `products?is_monthly_promotion=eq.true&is_published=eq.true&select=id,name_ja,name_en,name_th,price,promotion_price,promotion_comment,image_url&order=promotion_sort_order.asc.nullslast,name_ja.asc&limit=3`);
 
     if (!products.length) { scrollEl.innerHTML = '<div class="empty-note">現在プロモーション中の商品はありません / No promotions right now</div>'; return; }
 
@@ -875,7 +875,7 @@ async function loadPromotions() {
       });
       if (res.ok) (await res.json()).forEach(r => { sold[r.product_id] = Number(r.total_qty) || 0; });
     } catch (e) { /* 個数なし */ }
-    const enLang = i18nGetLang() === 'en';
+    const enLang = i18nGetLang() !== 'ja';
 
     scrollEl.innerHTML = products.map(p => {
       const img = p.image_url ? `<img src="${p.image_url}" onerror="this.parentElement.innerHTML='🍱'">` : '🍱';
@@ -885,12 +885,12 @@ async function loadPromotions() {
         : `<div class="promo-price">฿${p.price}</div>`;
       const commentHtml = p.promotion_comment ? `<div class="promo-comment">${p.promotion_comment}</div>` : '';
       const soldN = sold[p.id] || 0;
-      const soldHtml = soldN > 0 ? `<div class="promo-sold">${enLang ? 'Sold: ' + soldN.toLocaleString() + ' pcs so far' : '累計 ' + soldN.toLocaleString() + '個 販売'}</div>` : '';
+      const soldHtml = soldN > 0 ? `<div class="promo-sold">${enLang ? i18nPick('', 'Sold: ' + soldN.toLocaleString() + ' pcs so far', 'ขายแล้ว ' + soldN.toLocaleString() + ' ชิ้น') : '累計 ' + soldN.toLocaleString() + '個 販売'}</div>` : '';
       return `
         <a class="promo-card" href="product_list.html?view=${p.id}">
           <div class="promo-img-wrap">${img}</div>
           <div class="promo-body">
-            <div class="promo-name">${i18nGetLang() === 'en' && p.name_en ? p.name_en : p.name_ja}</div>
+            <div class="promo-name">${i18nName(p)}</div>
             ${priceHtml}
             ${soldHtml}
             ${commentHtml}
@@ -917,22 +917,22 @@ async function loadNewYearProducts() {
     if (!ids.length) { blockEl.style.display = 'none'; return; }
 
     const idsParam = ids.map(id => `"${id}"`).join(',');
-    const products = await supabase('GET', `products?id=in.(${idsParam})&is_published=eq.true&select=id,name_ja,name_en,price,image_url,sort_order&order=sort_order.asc&limit=30`);
+    const products = await supabase('GET', `products?id=in.(${idsParam})&is_published=eq.true&select=id,name_ja,name_en,name_th,price,image_url,sort_order&order=sort_order.asc&limit=30`);
     if (!products.length) { blockEl.style.display = 'none'; return; }
 
     document.getElementById('newyear-more').href = `product_list.html?category_id=${categoryId}`;
-    const en = i18nGetLang() === 'en';
+    const en = i18nGetLang() !== 'ja';
     // あいさつの年は「次に迎えるお正月」(12月なら来年、1月以降はその年)
     const now = new Date();
     const nyYear = now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear();
-    document.getElementById('ny-greet').textContent = (en ? 'Happy New Year ' : '謹賀新年 ') + nyYear;
+    document.getElementById('ny-greet').textContent = i18nPick('謹賀新年 ', 'Happy New Year ', 'สวัสดีปีใหม่ ') + nyYear;
     scrollEl.innerHTML = products.map(p => {
       const img = p.image_url ? `<img src="${p.image_url}" onerror="this.parentElement.innerHTML='🎍'">` : '🎍';
       return `
         <a class="promo-card" href="product_list.html?view=${p.id}">
           <div class="promo-img-wrap">${img}</div>
           <div class="promo-body">
-            <div class="promo-name">${en && p.name_en ? p.name_en : p.name_ja}</div>
+            <div class="promo-name">${i18nName(p)}</div>
             <div class="promo-price">฿${p.price}</div>
           </div>
         </a>
@@ -958,7 +958,7 @@ async function loadBargainProducts() {
     if (!ids.length) { scrollEl.innerHTML = '<div class="empty-note">現在お買い得商品はありません / No sale items right now</div>'; return; }
 
     const idsParam = ids.map(id => `"${id}"`).join(',');
-    let products = await supabase('GET', `products?id=in.(${idsParam})&is_published=eq.true&select=id,name_ja,name_en,price,image_url&limit=50`);
+    let products = await supabase('GET', `products?id=in.(${idsParam})&is_published=eq.true&select=id,name_ja,name_en,name_th,price,image_url&limit=50`);
 
     if (!products.length) { scrollEl.innerHTML = '<div class="empty-note">現在お買い得商品はありません / No sale items right now</div>'; return; }
 
@@ -975,19 +975,19 @@ async function loadBargainProducts() {
     products.forEach(p => { p._sold = sold[p.id] || 0; });
     products.sort((a, b) => b._sold - a._sold);
     products = products.slice(0, 12);
-    const en = i18nGetLang() === 'en';
+    const en = i18nGetLang() !== 'ja';
 
     scrollEl.innerHTML = products.map((p, i) => {
       const img = p.image_url ? `<img src="${p.image_url}" onerror="this.parentElement.innerHTML='🍱'">` : '🍱';
       const rank = p._sold > 0 ? `<div class="rank-badge ${i < 3 ? 'r' + (i + 1) : ''}">${i + 1}${en ? '' : '位'}</div>` : '';
       const soldHtml = p._sold > 0
-        ? `<div class="promo-sold">${en ? 'Sold: ' + p._sold.toLocaleString() + ' pcs so far' : '累計 ' + p._sold.toLocaleString() + '個 販売'}</div>`
+        ? `<div class="promo-sold">${en ? i18nPick('', 'Sold: ' + p._sold.toLocaleString() + ' pcs so far', 'ขายแล้ว ' + p._sold.toLocaleString() + ' ชิ้น') : '累計 ' + p._sold.toLocaleString() + '個 販売'}</div>`
         : '';
       return `
         <a class="promo-card" href="product_list.html?view=${p.id}">
           <div class="promo-img-wrap">${rank}${img}</div>
           <div class="promo-body">
-            <div class="promo-name">${en && p.name_en ? p.name_en : p.name_ja}</div>
+            <div class="promo-name">${i18nName(p)}</div>
             <div class="promo-price">฿${p.price}</div>
             ${soldHtml}
           </div>
@@ -1075,7 +1075,7 @@ async function loadAnnouncements() {
     if (!rows.length) { listEl.innerHTML = '<div class="empty-note">現在お知らせはありません / No announcements right now</div>'; return; }
 
     // English表示のときは英語の内容を出す。英語が未入力の項目は日本語のまま(お知らせごとに、項目ごとに切り替わる)。
-    const isEn = typeof window.i18nGetLang === 'function' && window.i18nGetLang() === 'en';
+    const isEn = typeof window.i18nGetLang === 'function' && window.i18nGetLang() !== 'ja';
     window.__annImgs = rows.map(r => Array.isArray(r.image_urls) ? r.image_urls : []);
     listEl.innerHTML = rows.map((a, ai) => {
       const hasLink = !!a.link_url;
@@ -1085,7 +1085,7 @@ async function loadAnnouncements() {
       ).join('')}</div>` : '';
       const title = (isEn && a.title_en) ? a.title_en : a.title;
       const body = (isEn && a.body_en) ? a.body_en : a.body;
-      const linkLabel = isEn ? (a.link_text_en || 'See details') : (a.link_text || '詳しく見る');
+      const linkLabel = isEn ? (a.link_text_en && window.i18nGetLang() === 'en' ? a.link_text_en : i18nPick('', 'See details', 'ดูรายละเอียด')) : (a.link_text || '詳しく見る');
       const isExternal = hasLink && /^https?:\/\//i.test(a.link_url);
       const linkAttrs = isExternal ? 'target="_blank" rel="noopener noreferrer"' : '';
       return `
@@ -1152,7 +1152,10 @@ function renderCalendar() {
   // 月の見出し: 日本語は「2026年 11月」、英語は「November 2026」(言語切り替えに合わせる)
   const EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const isEn = typeof window.i18nGetLang === 'function' && window.i18nGetLang() === 'en';
-  labelEl.textContent = isEn
+  const isTh = typeof window.i18nGetLang === 'function' && window.i18nGetLang() === 'th';
+  labelEl.textContent = isTh
+    ? new Date(calendarYear, calendarMonth, 1).toLocaleDateString('th-TH-u-ca-gregory', { month: 'long', year: 'numeric' })
+    : isEn
     ? `${EN_MONTHS[calendarMonth]} ${calendarYear}`
     : `${calendarYear}年 ${calendarMonth + 1}月`;
 

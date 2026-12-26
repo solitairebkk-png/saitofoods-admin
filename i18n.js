@@ -8,6 +8,13 @@
   var LANG_KEY = 'saitofoods_lang';
 
   var DICT = {
+    "modal.title": { ja: "サイトがリニューアルしました！", en: "We have renewed our website!" },
+    "modal.body": { ja: "リニューアルに伴い、お客様情報・これまでのポイント・ご注文履歴が自動的に反映されますよう、お客様情報の引継ぎを<strong>【かならず】</strong>行ってくださいませ(約2分で完了!)<br><br>❶マイページの「新規登録」を開く<br>❷今までと同じメールアドレスを入力する<br>❸新しいパスワードを設定する<br>❹(確認メールが届いた場合)メール内のリンクを開いてログインする<br><br>引継ぎを行わない場合、ポイント等は失効となります。<br><br>ご詳しい手順は下のボタンからご確認いただけます。<br><br>【新規でご利用の方も、同じく「新規登録」からお進みください。】", en: "To carry over your account, points and order history, please <strong>be sure</strong> to transfer your account (about 2 minutes).<br><br>❶ Open \"Sign up\" on My Page<br>❷ Enter the same email address as before<br>❸ Set a new password<br>❹ If you receive a confirmation email, open the link in it<br><br>Points are lost if the account is not transferred.<br><br>New customers: please also start from \"Sign up\"." },
+    "modal.btn": { ja: "移行ガイドを見る", en: "See the transfer guide" },
+    "modal.dont": { ja: "今後表示しない", en: "Don't show again" },
+    "anniversary.in": { ja: "タイで", en: "in Thailand" },
+    "anniversary.pre": { ja: "創業", en: "" },
+    "anniversary.post": { ja: "年！", en: " years!" },
     // ---- header / nav ----
     'nav.home': { ja: 'トップ / Home', en: 'Home' },
     'nav.products': { ja: '商品一覧 / Products', en: 'Products' },
@@ -386,20 +393,399 @@
     'plist.addtoModeCartLink': { ja: 'カートを見る → / View cart →', en: 'View cart →' },
   };
 
-  function getLang() {
-    return localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'ja';
+  // タイ語の文章(キーは上のDICTと同じ)。無いキーは英語を表示する。
+  var TH = {
+    "my.tabLogin": "เข้าสู่ระบบ",
+    "my.tabSignup": "สมัครสมาชิก",
+    "my.emailLabel": "อีเมล",
+    "my.passwordLabel": "รหัสผ่าน",
+    "my.loginBtn": "เข้าสู่ระบบ",
+    "my.forgotLink": "ลืมรหัสผ่าน?",
+    "my.forgotHint": "กรุณากรอกอีเมลที่ลงทะเบียน เราจะส่งลิงก์ตั้งรหัสผ่านใหม่ให้",
+    "my.loginFirstTimeTitle": "สำหรับผู้ที่ใช้เว็บไซต์ใหม่เป็นครั้งแรก",
+    "my.loginFirstTimeNote": "รหัสผ่านของเว็บไซต์เดิมใช้ไม่ได้ (รวมถึงรหัสที่เบราว์เซอร์กรอกอัตโนมัติ) <b>แม้ต้องการโอนประวัติการสั่งซื้อและคะแนน ก็กรุณาเริ่มจาก \"สมัครสมาชิก\" ด้านล่าง</b> โดยใช้อีเมลเดิมและตั้งรหัสผ่านใหม่ แล้วกดลิงก์ในอีเมลที่ได้รับเพื่อเข้าสู่ระบบ<br>หากโอนข้อมูลมีปัญหา กรุณาติดต่อ <a href=\"mailto:orders@saitofoods.com\">orders@saitofoods.com</a>",
+    "my.loginFirstTimeLink": "ไปที่ \"สมัครสมาชิก\" →",
+    "my.forgotFirstTimeTitle": "สำหรับผู้ที่ยังไม่เคยเข้าสู่ระบบเว็บไซต์ใหม่",
+    "my.forgotFirstTimeNote": "ไม่สามารถเข้าสู่ระบบจากหน้านี้ได้ <b>แม้ต้องการโอนประวัติและคะแนน ก็กรุณาเริ่มจาก \"สมัครสมาชิก\"</b> โดยใช้อีเมลเดิมและตั้งรหัสผ่านใหม่<br>หากโอนข้อมูลมีปัญหา กรุณาติดต่อ <a href=\"mailto:orders@saitofoods.com\">orders@saitofoods.com</a>",
+    "my.forgotBtn": "ส่งอีเมลตั้งรหัสผ่านใหม่",
+    "my.backToLogin": "กลับไปหน้าเข้าสู่ระบบ",
+    "my.resetHint": "กรุณาตั้งรหัสผ่านใหม่",
+    "my.newPasswordLabel": "รหัสผ่านใหม่",
+    "my.passwordConfirmLabel": "ยืนยันรหัสผ่าน",
+    "my.resetBtn": "เปลี่ยนรหัสผ่าน",
+    "my.signupHint": "ลูกค้าใหม่กรุณากรอกอีเมลที่จะใช้ ลูกค้าเว็บไซต์เดิมหากสมัครด้วยอีเมลเดิม ประวัติการสั่งซื้อและคะแนนสะสมจะถูกโอนมาด้วย",
+    "my.pwPlaceholder": "10 ตัวขึ้นไป มีตัวอักษรและตัวเลข",
+    "my.pwTooShort": "รหัสผ่านต้องมีอย่างน้อย 6 ตัว (แนะนำ 10 ตัวขึ้นไป มีทั้งตัวอักษรและตัวเลข)",
+    "my.pwWeak": "รหัสผ่านนี้คาดเดาง่ายเกินไป กรุณาใช้ 10 ตัวขึ้นไป มีตัวพิมพ์ใหญ่ พิมพ์เล็ก และตัวเลข หลีกเลี่ยงชื่อ เบอร์โทร หรือวันเกิด",
+    "my.alreadyRegistered": "อีเมลนี้ลงทะเบียนแล้ว กรุณาเข้าสู่ระบบ หากลืมรหัสผ่าน ตั้งใหม่ได้ที่ \"ลืมรหัสผ่าน?\"",
+    "my.tooManyRequests": "มีการทำรายการถี่เกินไป กรุณารอสักครู่แล้วลองใหม่",
+    "my.icloudNotice": "⚠️ อีเมล iCloud (@icloud.com / @me.com / @mac.com) อาจไม่ได้รับอีเมลยืนยัน หลังสมัครสามารถใช้ชื่อและ<b>เบอร์โทรศัพท์</b>ดำเนินการโดยไม่ต้องใช้อีเมลได้",
+    "my.nameRomajiHint": "กรุณากรอกชื่อเป็น<b>ตัวอักษรภาษาอังกฤษเท่านั้น</b> (เช่น Somchai / Jaidee) ใช้อักษรไทย ญี่ปุ่น หรือจีนไม่ได้",
+    "my.nameRomajiError": "กรุณากรอกชื่อเป็นตัวอักษรภาษาอังกฤษเท่านั้น (เช่น Somchai / Jaidee) ใช้อักษรไทย ญี่ปุ่น หรือจีนไม่ได้",
+    "my.recoverLink": "ใช้อีเมล iCloud และไม่ได้รับอีเมลยืนยันหรือตั้งรหัสผ่าน คลิกที่นี่",
+    "my.recoverHint": "อีเมล iCloud (@icloud.com / @me.com / @mac.com) อาจไม่ได้รับอีเมลยืนยันหรือตั้งรหัสผ่าน หากอีเมล ชื่อ และเบอร์โทรตรงกับข้อมูลของเรา จะดำเนินการได้โดยไม่ต้องใช้อีเมล",
+    "my.recoverPasswordHint": "หากลืมรหัสผ่าน กรุณากรอกรหัสใหม่ด้านล่าง (หากต้องการยืนยันอีเมลเท่านั้น เว้นว่างได้)",
+    "my.recoverBtn": "ดำเนินการด้วยข้อมูลนี้",
+    "my.recoverNeedAll": "กรุณากรอกอีเมล ชื่อ นามสกุล และเบอร์โทรให้ครบ",
+    "my.forgotIcloudRedirect": "อีเมล iCloud จะไม่ได้รับอีเมลตั้งรหัสผ่าน จึงเปลี่ยนเป็นขั้นตอนแบบไม่ใช้อีเมล กรุณากรอกข้อมูลด้านล่าง",
+    "my.recoverNotApple": "ขั้นตอนนี้ใช้ได้เฉพาะอีเมล iCloud (@icloud.com / @me.com / @mac.com)",
+    "my.recoverDone": "ดำเนินการเรียบร้อย กรุณาเข้าสู่ระบบด้วยรหัสผ่านที่ตั้งตอนสมัคร",
+    "my.recoverDonePassword": "ดำเนินการและเปลี่ยนรหัสผ่านเรียบร้อย กรุณาเข้าสู่ระบบด้วยรหัสผ่านใหม่",
+    "my.recoverLocked": "กรอกข้อมูลผิดหลายครั้ง กรุณารอประมาณ 1 ชั่วโมงแล้วลองใหม่",
+    "my.recoverManual": "ข้อมูลไม่ตรงกับที่เรามี เราจะตรวจสอบและติดต่อกลับ กรุณาแจ้งที่ orders@saitofoods.com หรือรอสักครู่",
+    "my.recoverError": "ดำเนินการไม่สำเร็จ กรุณาลองใหม่ภายหลัง",
+    "my.signupTelLabel": "เบอร์โทรศัพท์ (จำเป็นสำหรับอีเมล iCloud)",
+    "my.signupTelRequired": "ผู้ใช้อีเมล iCloud กรุณากรอกเบอร์โทร (ใช้ยืนยันตัวตนเมื่อดำเนินการแบบไม่ใช้อีเมล)",
+    "my.signupIcloudNext": "อีเมล iCloud อาจไม่ได้รับอีเมลยืนยัน เรานำข้อมูลที่กรอกมาให้แล้ว กรุณากด \"ดำเนินการด้วยข้อมูลนี้\" ด้านล่าง",
+    "my.signupEmailLabel": "อีเมล",
+    "my.signupFamilyNameLabel": "นามสกุล / Family Name",
+    "my.signupFirstNameLabel": "ชื่อ / First Name",
+    "my.signupBtn": "ตั้งรหัสผ่านและสมัคร",
+    "my.pointExpiry": "⏳ คะแนนหมดอายุ: <b>{date}</b><br>หากไม่มีการซื้อภายใน <span class=\"js-point-days\">60</span> วันนับจากครั้งล่าสุด คะแนนทั้งหมดจะหมดอายุ เมื่อซื้อภายในกำหนด จะต่ออายุอีก <span class=\"js-point-days\">60</span> วันนับจากวันนั้น",
+    "my.pointsLabel": "คะแนนสะสม",
+    "my.orderHistoryTitle": "ประวัติการสั่งซื้อ",
+    "my.loading": "กำลังโหลด...",
+    "my.accountInfoTitle": "ข้อมูลบัญชี",
+    "my.changeBtn": "เปลี่ยน",
+    "my.newEmailLabel": "อีเมลใหม่",
+    "my.emailChangeBtn": "เปลี่ยนอีเมล",
+    "my.emailChangeHintPre": "ระบบจะส่งอีเมลยืนยันไปยัง",
+    "my.emailChangeHintBold": "ทั้งอีเมลใหม่และอีเมลปัจจุบัน",
+    "my.emailChangeHintMid": " ",
+    "my.emailChangeHintBold2": "ต้องกดลิงก์ทั้งสองฉบับ",
+    "my.emailChangeHintPost": " (กดเพียงฉบับเดียว การเปลี่ยนจะไม่สำเร็จ)",
+    "my.passwordLabelPlain": "รหัสผ่าน",
+    "my.newPasswordLabelEn": "รหัสผ่านใหม่",
+    "my.passwordConfirmLabelEn": "ยืนยันรหัสผ่านใหม่",
+    "my.passwordChangeBtn": "เปลี่ยนรหัสผ่าน",
+    "my.profileFamilyNameLabel": "นามสกุล / Family Name",
+    "my.profileFirstNameLabel": "ชื่อ / First Name",
+    "my.telLabel": "เบอร์โทรศัพท์",
+    "my.smsLabel": "📱 SMS แจ้งจัดส่งสำเร็จ",
+    "my.smsNone": "ไม่รับ SMS",
+    "my.smsJa": "รับ SMS ภาษาญี่ปุ่น",
+    "my.smsEn": "รับ SMS ภาษาอังกฤษ",
+    "my.smsHintOk": "เมื่อจัดส่งสำเร็จ จะแจ้งทาง SMS พร้อมอีเมลแนบรูป ไปยังเบอร์: ",
+    "my.smsHintNoNumber": "SMS ส่งได้เฉพาะเบอร์มือถือไทย (10 หลัก ขึ้นต้นด้วย 06, 08 หรือ 09) กรุณากรอกในช่องเบอร์โทรด้านบน แล้วกด \"บันทึก\" ด้านล่าง",
+    "my.smsSaved": "บันทึกการตั้งค่า SMS แล้ว",
+    "my.smsSaveFailed": "บันทึกการตั้งค่า SMS ไม่สำเร็จ: ",
+    "my.address1Label": "ที่อยู่ 1",
+    "my.address2Label": "ที่อยู่ 2",
+    "my.areaLabel": "พื้นที่",
+    "my.condoLabel": "คอนโดมิเนียมของคุณ",
+    "my.condoHint": "หากเลือกไว้ ระบบจะเลือกคอนโดและวันจัดส่งให้อัตโนมัติเมื่อสั่งซื้อ หากไม่มีในรายการ ให้คงเป็น \"ไม่เลือก\" แล้วเลือก \"อื่นๆ\" ตอนสั่งซื้อ",
+    "my.areaHint": "หากย้ายที่อยู่ กรุณาเปลี่ยนตรงนี้ด้วย เพราะใช้กำหนดวันและวิธีจัดส่ง",
+    "my.otherProvinceWarning": "ลูกค้าในพื้นที่ Other Provinces จะมีค่าขนส่งตามจริงของบริษัทขนส่งเพิ่มเติม",
+    "my.taxTitle": "ใบเสร็จ / ใบกำกับภาษี",
+    "my.taxNeeded": "ลงทะเบียนข้อมูลบริษัท (หากต้องการใบกำกับภาษี)",
+    "my.taxHint": "เมื่อลงทะเบียน ฝ่ายบัญชีจะออกใบกำกับภาษีให้ทุกคำสั่งซื้อ หากคำสั่งซื้อใดไม่ต้องการ ให้ติ๊ก \"ไม่ต้องการใบกำกับภาษี\" ตอนสั่งซื้อ",
+    "my.taxCompanyLabel": "ชื่อบริษัท",
+    "my.taxAddressLabel": "ที่อยู่บริษัท",
+    "my.taxIdLabel": "เลขประจำตัวผู้เสียภาษี (13 หลัก)",
+    "my.taxBranchLabel": "สำนักงานใหญ่ / สาขา",
+    "my.taxHead": "สำนักงานใหญ่",
+    "my.taxBranch": "สาขา",
+    "my.taxBranchNoLabel": "เลขที่สาขา (5 หลัก)",
+    "my.taxSaveBtn": "บันทึกข้อมูลใบกำกับภาษี",
+    "my.taxSaved": "บันทึกแล้ว",
+    "my.taxAllRequired": "※ ต้องกรอกทุกช่อง (หากกรอกไม่ครบจะบันทึกไม่ได้)",
+    "my.taxTelNoticeTitle": "[ขอความร่วมมือ] กรุณาลงทะเบียนเบอร์โทรบริษัท",
+    "my.taxTelNotice": "ข้อมูลใบกำกับภาษีต้องมีเบอร์โทรบริษัทแล้ว กรุณากรอกในช่อง \"ใบเสร็จ / ใบกำกับภาษี\" ด้านล่างแล้วบันทึก",
+    "my.taxTelNoticeBtn": "กรอกเบอร์โทร",
+    "my.taxTelLabel": "เบอร์โทรบริษัท",
+    "my.taxErrIncomplete": "มีช่องที่ยังไม่ได้กรอก (กรอบสีแดง) กรุณากรอกชื่อบริษัท ที่อยู่ เบอร์โทร เลขผู้เสียภาษี และสำนักงานใหญ่/สาขาให้ครบ",
+    "my.taxErrTel": "เบอร์โทรต้องเป็นตัวเลข 8–15 หลัก (ใส่ขีดได้)",
+    "my.taxErrTaxId": "เลขผู้เสียภาษีต้องเป็นตัวเลข 13 หลัก",
+    "my.taxErrBranchNo": "กรุณากรอกเลขที่สาขาเป็นตัวเลขไม่เกิน 5 หลัก (เช่น 00001)",
+    "my.taxErrGeneric": "บันทึกไม่สำเร็จ",
+    "my.saveProfileBtn": "บันทึกชื่อ ที่อยู่ และเบอร์โทร",
+    "my.favoritesTitle": "สินค้าโปรด",
+    "my.favShopBtn": "🛒 ดูสินค้าโปรดและสั่งซื้อ",
+    "my.favSearchPlaceholder": "ค้นหาชื่อสินค้าเพื่อเพิ่ม",
+    "my.orderAgainBtn": "🔁 สั่งอีกครั้ง",
+    "my.viewReceiptBtn": "🧾 ดูใบส่งของ",
+    "my.statusCompleted": "จัดส่งเรียบร้อย",
+    "my.statusCancelled": "ยกเลิกแล้ว",
+    "my.statusDeparted": "🚴 ออกจัดส่งแล้ว",
+    "my.statusPending": "กำลังเตรียม",
+    "my.statusPastDate": "กำลังดำเนินการ",
+    "my.statusPaid": "💰 ชำระแล้ว",
+    "my.paidCancelNote": "ตรวจสอบการชำระเงินแล้ว จึงยกเลิกจากหน้านี้ไม่ได้ หากต้องการยกเลิกกรุณาโทรหาเรา",
+    "my.paymentQr": "โอนผ่าน QR",
+    "my.paymentCash": "เงินสด",
+    "my.loadMoreBtn": "ดูเพิ่มเติม",
+    "my.noProductInfo": "(ไม่มีข้อมูลสินค้า)",
+    "my.addMoreBtn": "🎉 ยังทัน! สั่งเพิ่ม",
+    "my.departedNote": "ออกจัดส่งแล้ว จึงแก้ไขจากหน้านี้ไม่ได้ หากเร่งด่วนกรุณาโทรหาเรา",
+    "my.preparingNote": "เริ่มจัดเตรียมแล้ว จึงแก้ไขจากหน้านี้ไม่ได้ หากยังไม่ออกจัดส่ง อาจแก้ไขได้ทางโทรศัพท์",
+    "my.cancelBtn": "❌ ยกเลิกคำสั่งซื้อนี้",
+    "my.changeScheduleBtn": "📅 เปลี่ยนวันและเวลาจัดส่ง",
+    "my.scheduleModalTitle": "เปลี่ยนวันและเวลาจัดส่ง",
+    "my.scheduleModalCancel": "ปิด",
+    "my.scheduleModalConfirm": "ยืนยันการเปลี่ยน",
+    "my.cancelConfirmMsg": "ต้องการยกเลิกคำสั่งซื้อนี้ใช่ไหม?\nคะแนนที่ใช้จะคืนเข้ายอดคงเหลือ",
+    "my.cancelSuccess": "ยกเลิกคำสั่งซื้อแล้ว",
+    "my.cancelFailed": "ยกเลิกไม่สำเร็จ",
+    "my.withdrawTitle": "ลบบัญชี",
+    "my.withdrawIntro": "คุณสามารถลบการเป็นสมาชิกได้ หลังลบแล้วจะเข้าสู่ระบบด้วยอีเมลเดิมไม่ได้",
+    "my.withdrawPoints": "คะแนนที่มีทั้งหมดจะหมดอายุ",
+    "my.withdrawData": "ข้อมูลส่วนบุคคล เช่น ชื่อ ที่อยู่ เบอร์โทร อีเมล และสินค้าโปรด จะถูกลบ",
+    "my.withdrawOrders": "ประวัติคำสั่งซื้อจะเก็บไว้เพื่อการบัญชีในรูปแบบที่ระบุตัวบุคคลไม่ได้",
+    "my.withdrawBlocked": "ลบบัญชีไม่ได้หากมีคำสั่งซื้อที่ยังไม่จัดส่งหรือยังไม่ชำระเงิน",
+    "my.withdrawUndo": "การลบบัญชียกเลิกไม่ได้ หากต้องการใช้อีกครั้งต้องสมัครใหม่",
+    "my.withdrawCheck": "ฉันเข้าใจข้อความข้างต้นและต้องการลบบัญชี",
+    "my.withdrawBtn": "ลบบัญชีของฉัน",
+    "my.withdrawConfirm": "ต้องการลบบัญชีจริงหรือไม่?\nคะแนนจะหมดอายุ และยกเลิกการลบไม่ได้",
+    "my.withdrawDone": "ลบบัญชีเรียบร้อย ขอบคุณที่ใช้บริการ",
+    "my.withdrawDoneTitle": "ลบบัญชีเรียบร้อยแล้ว",
+    "my.withdrawDoneBtn": "กลับหน้าแรก",
+    "my.withdrawFailed": "ลบบัญชีไม่สำเร็จ กรุณาติดต่อร้าน",
+    "my.withdrawOpenOrder": "ลบไม่ได้เนื่องจากมีคำสั่งซื้อที่ยังไม่จัดส่ง กรุณาลองใหม่หลังจัดส่งหรือยกเลิกแล้ว",
+    "my.withdrawUnpaid": "ลบไม่ได้เนื่องจากมีคำสั่งซื้อที่ยังไม่ชำระเงิน กรุณาติดต่อร้าน",
+    "my.withdrawStaff": "บัญชีนี้ลบจากหน้านี้ไม่ได้",
+    "my.welcomeSuffix": "ขอบคุณที่ใช้บริการ",
+    "my.staffLabel": "พนักงานส่ง",
+    "my.staffFallback": "พนักงาน",
+    "my.departedAtLabel": "เวลาออก",
+    "my.statusDelivered": "✅ จัดส่งเรียบร้อย",
+    "my.deliveredAtLabel": "เวลาส่งถึง",
+    "my.viewPhotoBtn": "ดูรูปการจัดส่ง",
+    "my.photoGone": "ไม่พบรูป (อาจเกินระยะเก็บ 3 เดือน)",
+    "my.photoClose": "แตะที่ใดก็ได้เพื่อปิด",
+    "my.paymentModalSlipOpenBtn": "📤 ส่งสลิปการชำระเงิน",
+    "my.paymentModalSlipNote": "หลังชำระเงิน กรุณากดปุ่มด้านล่างเพื่อส่งรูปสลิป",
+    "cart.smsBoxTitle": "📱 ต้องการรับแจ้งเตือนการจัดส่งสำเร็จทาง SMS ด้วยหรือไม่?",
+    "cart.smsNoThaiNumber": "SMS จะส่งไปยังเบอร์มือถือไทย (10 หลัก ขึ้นต้นด้วย 06, 08 หรือ 09) หากต้องการรับ กรุณาลงทะเบียนเบอร์ของคุณในหน้าบัญชีของฉัน",
+    "cart.navCart": "ตะกร้า",
+    "cart.pageTitle": "ตะกร้าสินค้า",
+    "cart.weightTag": "ขายตามน้ำหนัก",
+    "cart.empty": "ไม่มีสินค้าในตะกร้า",
+    "cart.loginTitle": "🔒 กรุณาเข้าสู่ระบบ",
+    "cart.loginHint": "ต้องเข้าสู่ระบบก่อนสั่งซื้อ สินค้าในตะกร้าจะยังคงอยู่",
+    "cart.emailPlaceholder": "อีเมล",
+    "cart.passwordPlaceholder": "รหัสผ่าน",
+    "cart.loginBtn": "เข้าสู่ระบบ",
+    "cart.signupHintPre": "หากยังไม่มีบัญชี สมัครใหม่ได้ที่",
+    "cart.signupHintLink": "บัญชีของฉัน",
+    "cart.signupHintPost": "",
+    "cart.itemsTitle": "🛒 สินค้า",
+    "cart.deliveryTitle": "🚚 วันและเวลาจัดส่ง",
+    "cart.deliveryDateLabel": "วันจัดส่ง",
+    "cart.timeSlotLabel": "ช่วงเวลา",
+    "cart.closedNote": "※ หยุดวันอาทิตย์ ・ วันเสาร์ส่งเฉพาะช่วงเช้า",
+    "cart.srirachaDateLabel": "วันจัดส่ง (วันอังคารหรือวันพฤหัสบดี)",
+    "cart.condoLabel": "คอนโดมิเนียม",
+    "cart.condoOtherPlaceholder": "กรุณากรอกชื่อคอนโดมิเนียม",
+    "cart.srirachaNote": "※ พื้นที่ศรีราชาไม่สามารถระบุเวลาได้ จัดส่งตามลำดับเส้นทาง (หลังยืนยันคำสั่งซื้อ เราจะแจ้งวิธีดูตำแหน่งรถ)",
+    "cart.pattayaNote": "※ พัทยาสั่งได้เฉพาะวันจัดส่งที่กำหนดเดือนละครั้ง (หลังยืนยันคำสั่งซื้อ เราจะแจ้งวิธีดูตำแหน่งรถ)",
+    "cart.shippingTitle": "💰 ค่าจัดส่ง",
+    "cart.couponLabel": "รหัสคูปอง",
+    "cart.applyBtn": "ใช้คูปอง",
+    "cart.usePointsLabel": "ใช้คะแนน",
+    "cart.usePointsCheckbox": "ใช้คะแนนกับคำสั่งซื้อนี้",
+    "cart.pointsAmountLabel": "จำนวนคะแนนที่ใช้",
+    "cart.pointsHint": "เมื่อติ๊ก ระบบจะกรอกคะแนนคงเหลือให้อัตโนมัติ สามารถลดจำนวนเพื่อใช้บางส่วนได้",
+    "cart.originalSubtotal": "ยอดรวมคำสั่งซื้อเดิม",
+    "cart.subtotal": "ยอดรวมสินค้า",
+    "cart.shippingRow": "ค่าจัดส่ง",
+    "cart.discountRow": "ส่วนลด",
+    "cart.pointsUsedRow": "คะแนนที่ใช้",
+    "cart.total": "ยอดรวม",
+    "cart.grandTotal": "ยอดรวมทั้งหมด (คำสั่งซื้อเดิม + ที่เพิ่ม)",
+    "cart.weightNote": "※ สินค้าขายตามน้ำหนักคิดเป็นราคาประมาณการในยอดรวม ยอดจริงจะยืนยันหลังชั่งน้ำหนัก (ค่าจัดส่งคิดตามตอนสั่งซื้อ ไม่เก็บเพิ่มภายหลัง)",
+    "cart.paymentTitle": "💳 วิธีชำระเงิน",
+    "cart.payQrLabel": "📱 ชำระด้วย QR และโอนเงินผ่านธนาคาร",
+    "cart.payQrSub": "หลังยืนยันคำสั่งซื้อ จะแสดง QR พร้อมเพย์ และหน้าโอนเงิน (พร้อมเลขบัญชีธนาคาร)",
+    "cart.payTransferLabel": "🏦 โอนเงินผ่านธนาคาร",
+    "cart.payTransferSub": "โอนเข้าบัญชี SCB",
+    "cart.payCodLabel": "💵 เก็บเงินปลายทาง",
+    "cart.payCodSub": "ชำระกับพนักงานส่งของ",
+    "cart.bankNote": "※ หลังยืนยันคำสั่งซื้อ จะแสดงลิงก์สำหรับอัปโหลดสลิป",
+    "cart.codNote": "กรุณาชำระกับพนักงานเมื่อได้รับสินค้า เราจะเตรียมเงินทอนไปด้วย",
+    "cart.deliveryOptsLabel": "ความต้องการเกี่ยวกับการจัดส่ง",
+    "cart.optLeaveAtTable": "วางไว้ที่โต๊ะรับของ",
+    "cart.optNoContact": "ไม่ต้องโทรแจ้งเมื่อมาถึง",
+    "cart.leaveTitle": "ต้องการรับสินค้าแบบไหน?",
+    "cart.pickupBadge": "🏪 รับที่ร้าน",
+    "cart.pickupText": "มารับที่ร้านตามวันเวลาที่เลือก ไม่มีค่าจัดส่งและไม่มียอดสั่งซื้อขั้นต่ำ (ใช้และสะสมคะแนนไม่ได้)",
+    "cart.pickupFree": "🎉 รับที่ร้านไม่มีค่าจัดส่ง (ไม่มียอดสั่งซื้อขั้นต่ำ)",
+    "cart.pickupNoPoints": "⚠️ คำสั่งซื้อแบบรับที่ร้านไม่ได้รับคะแนน (และใช้คะแนนไม่ได้)",
+    "cart.pickupOtherText": "หากต้องการมารับที่ร้าน ให้เลือกช่องนี้ มารับตามวันเวลาที่เลือก ไม่มีค่าจัดส่งและไม่มียอดสั่งซื้อขั้นต่ำ",
+    "cart.pickupNote": "กรุณาเลือกวันและเวลาที่จะมารับด้านล่าง ชำระเงินที่ร้านหรือชำระล่วงหน้าด้วย QR / โอนเงินก็ได้",
+    "cart.pickupMapLink": "📍 เปิดแผนที่ร้าน",
+    "cart.pickupTitle": "🏪 วันและเวลารับสินค้า",
+    "cart.pickupDateLabel": "วันรับสินค้า",
+    "cart.pickupTimeLabel": "ช่วงเวลารับสินค้า",
+    "cart.payStoreLabel": "🏪 ชำระที่ร้าน",
+    "cart.payStoreSub": "ชำระเมื่อมารับสินค้า",
+    "cart.storeNote": "กรุณาชำระเงินที่ร้านเมื่อมารับสินค้า",
+    "cart.leaveNoneBadge": "🤝 รับของจากพนักงาน",
+    "cart.leaveNone": "ไม่วางทิ้งไว้ (ส่งให้ถึงมือ)",
+    "cart.leaveCallBadge": "📞 วางของไว้และโทรแจ้ง",
+    "cart.leaveCallText": "วางของไว้ได้ เราจะโทรแจ้งเมื่อมาถึง หลังจัดส่งแล้วจะส่งอีเมลพร้อมรูปถ่ายให้ (หากต้องการ จะแจ้งทาง SMS ด้วย)",
+    "cart.leaveNoCallBadge": "🔕 วางของไว้ ไม่ต้องโทร",
+    "cart.leaveNoCallText": "วางของไว้ได้ เราจะไม่โทรแจ้งเมื่อมาถึง ดังนั้นกรุณาชำระเงินก่อนการจัดส่ง (QR / โอนเงิน) และอัปโหลดสลิป หากเราตรวจสอบสลิปไม่ได้ อาจนำสินค้ากลับ หลังจัดส่งจะแจ้งทางอีเมลพร้อมรูปถ่ายสินค้า (หากต้องการ จะแจ้งทาง SMS ด้วย)",
+    "cart.optLeaveAtFront": "ฝากไว้ที่นิติบุคคล / เคาน์เตอร์ด้านหน้า",
+    "cart.optPaymentAtFront": "ฝากเงินค่าสินค้าไว้ที่เคาน์เตอร์ด้านหน้าแล้ว",
+    "cart.taxSkip": "คำสั่งซื้อนี้ไม่ต้องการใบกำกับภาษี",
+    "cart.taxAutoNote": "🧾 เราจะออกใบกำกับภาษีตามข้อมูลบริษัทที่ลงทะเบียนไว้ ติ๊กเฉพาะกรณีที่ไม่ต้องการ",
+    "cart.taxSaveFailed": "⚠️ ไม่สามารถบันทึก \"ไม่ต้องการใบกำกับภาษี\" ได้ กรุณาติดต่อร้าน",
+    "cart.optSms": "รับแจ้งทาง SMS เมื่อจัดส่งสำเร็จด้วย (พร้อมกับอีเมลแนบรูป)",
+    "cart.optNoChange": "จะจ่ายพอดี (ไม่ต้องเตรียมเงินทอน)",
+    "cart.commentLabel": "หมายเหตุ",
+    "cart.commentPlaceholder": "เช่น กรุณาวางไว้หน้าประตู",
+    "cart.translateHint": "พิมพ์เป็นภาษาไทยได้เลย",
+    "cart.translateBtn": "🇹🇭 แปลเป็นภาษาไทย",
+    "cart.translateUndoBtn": "กลับไปเป็นข้อความเดิม",
+    "cart.placeOrderBtn": "ยืนยันคำสั่งซื้อ",
+    "cart.successTitle": "ขอบคุณสำหรับคำสั่งซื้อ!",
+    "cart.qrCaption": "QR พร้อมเพย์ —",
+    "cart.copyBtn": "คัดลอก",
+    "cart.slipOpenBtn": "📤 ส่งสลิปการชำระเงิน",
+    "cart.slipOpenNote": "หลังชำระเงินแล้ว กรุณาส่งรูปสลิปจากปุ่มนี้ ลิงก์เดียวกันอยู่ในอีเมลยืนยันคำสั่งซื้อด้วย",
+    "cart.gpsTitle": "🚚 ตำแหน่งรถจัดส่ง",
+    "cart.gpsNote1": "ในเช้าวันจัดส่ง สามารถดูตำแหน่งรถได้จากลิงก์ด้านล่าง",
+    "cart.gpsUsernameLabel": "ชื่อผู้ใช้",
+    "cart.gpsPasswordLabel": "รหัสผ่าน",
+    "cart.gpsAppNote": "※ เข้าสู่ระบบด้วยข้อมูลเดียวกันในแอป \"sinotrack pro\" ได้",
+    "cart.viewReceiptBtn": "🧾 ดู / พิมพ์ใบส่งของ",
+    "cart.backToProductsBtn": "กลับไปหน้าสินค้า",
+    "cart.addtoTitle": "➕ สั่งเพิ่ม",
+    "cart.addtoBrowseBtn": "🛒 เลือกสินค้าเพิ่ม",
+    "cart.addtoExitLink": "ออกจากโหมดสั่งเพิ่ม กลับไปสั่งแบบปกติ",
+    "cart.addtoOriginalTitle": "📦 คำสั่งซื้อเดิม (ยืนยันแล้ว แก้ไขไม่ได้)",
+  "modal.title": "เว็บไซต์ของเราปรับโฉมใหม่แล้ว!",
+  "modal.body": "เพื่อย้ายข้อมูลลูกค้า แต้มสะสม และประวัติการสั่งซื้อ <strong>กรุณาโอนย้ายบัญชี</strong> (ใช้เวลาประมาณ 2 นาที)<br><br>❶ เปิด \"สมัครสมาชิก\" ที่หน้าบัญชีของฉัน<br>❷ ใส่อีเมลเดิมที่เคยใช้<br>❸ ตั้งรหัสผ่านใหม่<br>❹ หากได้รับอีเมลยืนยัน ให้กดลิงก์ในอีเมล<br><br>หากไม่โอนย้าย แต้มสะสมจะหมดอายุ<br><br>ลูกค้าใหม่ก็เริ่มจาก \"สมัครสมาชิก\" เช่นกัน",
+  "modal.btn": "ดูวิธีโอนย้ายบัญชี",
+  "modal.dont": "ไม่ต้องแสดงอีก",
+  "anniversary.in": "ในประเทศไทย",
+  "anniversary.pre": "ครบ ",
+  "anniversary.post": " ปี!",
+  "nav.home": "หน้าแรก",
+  "nav.products": "สินค้า",
+  "nav.mypage": "บัญชีของฉัน",
+  "nav.logout": "ออกจากระบบ",
+  "sidebar.guideTitle": "วิธีสั่งซื้อ",
+  "sidebar.guideSub": "USER GUIDE",
+  "sidebar.productsTitle": "สินค้าทั้งหมด",
+  "sidebar.productsSub": "PRODUCTS",
+  "sidebar.categoriesTitle": "หมวดหมู่สินค้า",
+  "sidebar.favoritesTitle": "รายการโปรด",
+  "sidebar.favoritesSub": "FAVORITES",
+  "sidebar.all": "ทั้งหมด",
+  "anniversary.since": "since 1997",
+  "hero.h1": "ความตั้งใจของ Saito Foods คือชีวิตที่อร่อยในประเทศไทย!",
+  "hero.p": "ความสุขที่ทุกคนยิ้มได้เมื่อพูดว่า \"อร่อย\" เป็นสิ่งที่เหมือนกันทั่วโลก<br>เราอยากมีส่วนช่วยให้คุณได้มีช่วงเวลาอบอุ่นกับอาหารอร่อย ๆ<br>วันนี้เราก็พร้อมส่งความอร่อยและรอยยิ้มถึงโต๊ะอาหารของคุณ",
+  "hero.shipBubble": "<span class=\"bubble-main\">สั่งไม่ถึง ฿{FREE}<br>ก็จัดส่งได้แล้ว!</span><span class=\"bubble-sub\">(ค่าจัดส่ง ฿{FEE})</span>",
+  "hero.shipNote": "<span class=\"note-main\">สั่งครบ ฿{FREE} ขึ้นไป<br>ส่งฟรีในกรุงเทพฯ!</span><span class=\"note-sub\">(อยู่นอก<a href=\"#delivery-area\">พื้นที่จัดส่ง</a>? สอบถามเราได้)</span>",
+  "hero.searchPlaceholder": "🔍 ค้นหาสินค้า",
+  "hero.searchBtn": "ค้นหา",
+  "hero.cta": "ดูสินค้าและสั่งซื้อ →",
+  "hours.title": "เวลาทำการ",
+  "hours.deliveryTitle": "เวลาจัดส่ง",
+  "hours.deliveryLine1": "จ.–ศ.　9:00-12:00　13:00-18:00",
+  "hours.deliveryLine2": "เสาร์　9:00-12:00 (เดือนละ 2 ครั้ง)",
+  "hours.closedNote": "หยุดวันอาทิตย์และวันหยุดราชการบางวัน (กรุณาดูปฏิทิน)",
+  "hours.calendarLink": "ดูปฏิทิน →",
+  "hours.storeTitle": "เวลาเปิดหน้าร้าน",
+  "hours.storeLine1": "จ.–ศ.　8:20-17:00",
+  "hours.storeLine2": "เสาร์　9:00-11:45 (เดือนละ 2 ครั้ง)",
+  "hours.contactTitle": "ติดต่อเรา",
+  "hours.contactLine1": "จ.–ศ.　8:20-12:00　13:00-17:45",
+  "hours.contactLine2": "เสาร์　9:00-12:00 (เดือนละ 2 ครั้ง)",
+  "hours.contactPhoneNote": "",
+  "calendar.title": "ปฏิทินจัดส่ง",
+  "calendar.legendOpen": "เปิดทำการ",
+  "calendar.legendSat": "เสาร์ เฉพาะช่วงเช้า",
+  "calendar.legendClosed": "วันหยุด",
+  "calendar.legendSriracha": "วันจัดส่งศรีราชา",
+  "calendar.legendPattaya": "วันจัดส่งพัทยา",
+  "calendar.legendNichada": "วันจัดส่งนิชดาธานี (13:00-15:00)",
+  "section.announcements": "ประกาศ",
+  "section.promotion": "โปรโมชั่นตอนนี้",
+  "section.top3": "สินค้าขายดี 3 อันดับ",
+  "section.bargain": "สินค้าลดราคา",
+  "section.newyear": "เมนูปีใหม่ญี่ปุ่น",
+  "newyear.more": "ดูทั้งหมด →",
+  "footer.companyTitle": "ข้อมูลบริษัทและหน้าร้าน",
+  "footer.companyTitleShort": "ข้อมูลบริษัท",
+  "footer.addressNote": "※ หน้าร้านอยู่ที่เดียวกัน สามารถมาซื้อสินค้าที่ร้านได้",
+  "footer.mapLink": "📍 ดูแผนที่",
+  "footer.deliveryAreaTitle": "พื้นที่จัดส่ง",
+  "footer.deliveryAreaText": "เราจัดส่งเองในกรุงเทพฯ ศรีราชา และพัทยา พื้นที่อื่นจัดส่งได้ทั่วประเทศด้วยบริการขนส่งควบคุมอุณหภูมิ กรุณาสอบถามรายละเอียด",
+  "footer.bangkokAreaListTitle": "พื้นที่จัดส่งหลักในกรุงเทพฯ:",
+  "footer.bangkokAreaList": "สุขุมวิท สาทร บางซื่อ บางนา พระราม 3 รามคำแหง ศรีนครินทร์ ลาดพร้าว",
+  "footer.otherAreaListTitle": "พื้นที่จัดส่งอื่น ๆ:",
+  "footer.otherAreaList": "ศรีราชา พัทยา",
+  "footer.areaContactNote": "พื้นที่อื่นสอบถามได้",
+  "footer.bangkokArea": "เขตกรุงเทพฯ",
+  "footer.srirachaArea": "เขตศรีราชา",
+  "footer.terms": "ข้อกำหนดการใช้บริการ",
+  "plist.searchPlaceholder": "🔍 ค้นหาสินค้า",
+  "plist.cartView": "ดูตะกร้า →",
+  "plist.addToCart": "ใส่ตะกร้า",
+  "plist.outOfStock": "สินค้าหมด",
+  "plist.outOfStockShort": "สินค้าหมด",
+  "plist.maxPerOrder": "สั่งได้ไม่เกิน {n} ชิ้นต่อครั้ง",
+  "plist.limitReached": "ครบจำนวนที่สั่งได้แล้ว ({n} ชิ้นต่อครั้ง)",
+  "plist.addShort": "+ เพิ่ม",
+  "plist.addBtn": "ใส่ตะกร้า",
+  "plist.localSpecial": "🏠 สินค้าท้องถิ่น",
+  "plist.localTagModal": "🏠 สินค้าท้องถิ่น",
+  "plist.weightSale": "⚖️ ขายตามน้ำหนัก",
+  "plist.categoryLinkSuffix": "",
+  "plist.frequentlyBought": "สินค้าที่มักซื้อด้วยกัน",
+  "plist.favLoginConfirm": "ต้องเข้าสู่ระบบก่อนจึงจะบันทึกรายการโปรดได้ ไปที่บัญชีของฉันหรือไม่?",
+  "plist.addedToCart": "ใส่ตะกร้าแล้ว ✓",
+  "plist.shareBtn": "🔗 แชร์สินค้านี้",
+  "plist.shareCopied": "คัดลอกลิงก์แล้ว ✓",
+  "plist.shareIgCopied": "คัดลอกลิงก์แล้ว นำไปวางใน Instagram Story หรือ DM ได้เลย",
+  "plist.shareCopyManual": "กรุณาคัดลอกลิงก์นี้",
+  "plist.backBtn": "← กลับ",
+  "plist.favAddLabel": "← เพิ่มในรายการโปรด",
+  "plist.addtoModeText": "อยู่ในโหมดสั่งเพิ่ม สินค้าที่เลือกจะถูกเพิ่มในคำสั่งซื้อเดิม",
+  "plist.addtoModeCartLink": "ดูตะกร้า →"
+};
+  var LANGS = ['ja', 'en', 'th'];
+
+  // タイ語は確認中(2026-12-26): アドレスに ?lang=th を付けて開いた端末だけに出す。?lang=off で解除。
+  // 公開するときは thEnabled() を true にして、getLang() のブラウザ言語判定を戻す。
+  var PREVIEW_KEY = 'saitofoods_th_preview';
+  try {
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q === 'th') { localStorage.setItem(PREVIEW_KEY, '1'); localStorage.setItem(LANG_KEY, 'th'); }
+    if (q === 'off') { localStorage.removeItem(PREVIEW_KEY); localStorage.setItem(LANG_KEY, 'ja'); }
+  } catch (e) {}
+  function thEnabled() {
+    try { return localStorage.getItem(PREVIEW_KEY) === '1'; } catch (e) { return false; }
   }
 
+  function getLang() {
+    var v = null;
+    try { v = localStorage.getItem(LANG_KEY); } catch (e) {}
+    if (v === 'th' && !thEnabled()) return 'ja';
+    return LANGS.indexOf(v) >= 0 ? v : 'ja';
+  }
+
+  // 3言語の出し分け(タイ語が無ければ英語、それも無ければ日本語)
+  function pick(ja, en, th) {
+    var lang = getLang();
+    if (lang === 'th') return th || en || ja;
+    if (lang === 'en') return en || ja;
+    return ja;
+  }
+  function nameOf(o) { return pick(o.name_ja, o.name_en, o.name_th); }
+
   function setLang(lang) {
-    localStorage.setItem(LANG_KEY, lang === 'en' ? 'en' : 'ja');
+    localStorage.setItem(LANG_KEY, LANGS.indexOf(lang) >= 0 ? lang : 'ja');
   }
 
   function textFor(key) {
     var entry = DICT[key];
     if (!entry) return null;
     var lang = getLang();
-    var txt = entry[lang] || entry.ja || '';
-    return txt.replace(/\{FREE\}/g, shipVal('free', 600)).replace(/\{FEE\}/g, shipVal('fee', 100));
+    var txt = lang === 'th' ? (TH[key] !== undefined ? TH[key] : entry.en) : ((entry[lang] !== undefined ? entry[lang] : entry.ja) || '');
+    return (txt || '').replace(/\{FREE\}/g, shipVal('free', 600)).replace(/\{FEE\}/g, shipVal('fee', 100));
   }
 
   // Settingsの無料配送金額/配送料(index.htmlがSupabaseから読み込んで window.saitoShip に入れる)。
@@ -414,8 +800,13 @@
   }
 
   function apply() {
+    var isTh = getLang() === 'th';
+    document.querySelectorAll('[data-th]').forEach(function (el) {
+      if (el.__orig === undefined) el.__orig = el.innerHTML;
+      el.innerHTML = isTh ? el.getAttribute('data-th') : el.__orig;
+    });
     var lang = getLang();
-    document.documentElement.lang = lang === 'en' ? 'en' : 'ja';
+    document.documentElement.lang = lang;
 
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var key = el.getAttribute('data-i18n');
@@ -436,13 +827,14 @@
     });
 
     var btn = document.getElementById('lang-toggle-btn');
-    if (btn) btn.textContent = lang === 'ja' ? 'EN' : '日本語';
+    if (btn) btn.textContent = lang === 'ja' ? 'EN' : lang === 'en' && thEnabled() ? 'ไทย' : '日本語';
 
     document.dispatchEvent(new CustomEvent('saitofoods-langchange', { detail: { lang: lang } }));
   }
 
   function toggle() {
-    setLang(getLang() === 'ja' ? 'en' : 'ja');
+    var list = thEnabled() ? LANGS : ['ja', 'en'];
+    setLang(list[(list.indexOf(getLang()) + 1) % list.length]);
     apply();
   }
 
@@ -450,6 +842,8 @@
   window.i18nToggle = toggle;
   window.i18nGetLang = getLang;
   window.i18nText = textFor;
+  window.i18nPick = pick;
+  window.i18nName = nameOf;
 
   // {FREE}/{FEE} を使う表記があるページだけ、Settingsの値をSupabaseから読み込んで反映する
   function loadShipSettings() {
