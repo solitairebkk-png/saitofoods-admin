@@ -57,19 +57,6 @@
       <g:product_type>New Year Menu</g:product_type>
     </item>
     <item>
-      <g:id>1031</g:id>
-      <title>Ajikan Frozen Atsuyaki Tamago (Sweet Omelet) 500g</title>
-      <description>A thick, rolled Japanese omelet, imported from Japan. About 6 eggs per 500g pack. 185 kcal per 100g.</description>
-      <link>https://saitofoods.com/en/products/1031.html</link>
-      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785483897497_slot1.jpg</g:image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>128.00 THB</g:price>
-      <g:condition>new</g:condition>
-      <g:brand>Saito Foods</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:product_type>Imported from Japan</g:product_type>
-    </item>
-    <item>
       <g:id>302</g:id>
       <title>Rice Bran 1kg</title>
       <description>Fresh rice bran from our daily rice milling. Use it to make nukazuke, traditional Japanese fermented pickles, at home. 1kg.</description>
@@ -82,6 +69,19 @@
       <g:brand>Saito Foods</g:brand>
       <g:identifier_exists>no</g:identifier_exists>
       <g:product_type>Rice,Agricultual Products</g:product_type>
+    </item>
+    <item>
+      <g:id>1031</g:id>
+      <title>Ajikan Frozen Atsuyaki Tamago (Sweet Omelet) 500g</title>
+      <description>A thick, rolled Japanese omelet, imported from Japan. About 6 eggs per 500g pack. 185 kcal per 100g.</description>
+      <link>https://saitofoods.com/en/products/1031.html</link>
+      <g:image_link>https://sdjgmgyghnlpqydrnllj.supabase.co/storage/v1/object/public/product-images/staff-uploads/1785483897497_slot1.jpg</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>128.00 THB</g:price>
+      <g:condition>new</g:condition>
+      <g:brand>Saito Foods</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:product_type>Imported from Japan</g:product_type>
     </item>
     <item>
       <g:id>744</g:id>
