@@ -15,6 +15,7 @@
   var SEEN_KEY = 'staffchat-last-seen';
   var BUCKET = 'chat-files';
   var PAGE = 100;
+  var READ_SINCE = Date.parse('2026-12-28T03:56:16Z');   // 既読表示はこの日時以降の発言だけ(それ以前は記録が無い)
   var IMG_EDGE = 1600;                        // 写真は長辺をこのpxまで縮小してから送る(速く送れる)
   var MAX_BYTES = 25 * 1024 * 1024;           // DB側(バケット)の上限と同じ。業務データと容量を共有するため大きくしすぎない
   var SIGN_SECS = 1800;                       // ファイルを開くための一時URLの有効期間(30分)
@@ -54,6 +55,8 @@
     '.sc-head{display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:1px}',
     '.sc-name{font-weight:700}',
     '.sc-time{color:#6b7280}',
+    '.sc-read{font-size:11.5px;color:#6b7280;text-align:right;margin-top:2px}',
+    '.sc-read.done{color:#1d4ed8;font-weight:700}',
     '.sc-del{margin-left:auto;border:0;background:none;color:#9ca3af;font-size:13px;padding:0 2px;cursor:pointer}',
     '.sc-del.sure{color:#b71c1c;font-weight:700}',
     '.sc-body{white-space:pre-wrap}',
@@ -167,6 +170,8 @@
     var ready = false;
     var hasOlder = false;
     var delTimers = {};
+    var reads = {};            // staff id -> どの発言番号まで読んだか
+    var sentRead = {};         // サーバーに記録済みの番号(同じ内容を何度も送らない)
 
     root.innerHTML =
       '<div class="sc-root">' +
@@ -221,6 +226,7 @@
       try { localStorage.setItem(STAFF_KEY, id); } catch (_) {}
       whoBox.classList.add('sc-hidden'); bar.classList.remove('sc-hidden');
       showMe(); rerender(); notify();
+      if (isVisible() && nearBottom()) markSeen();
     };
 
     // ---- 既読 ----
@@ -239,6 +245,44 @@
     function markSeen() {
       if (lastId > seenId()) setSeen(lastId);
       notify();
+      pushRead();
+    }
+    // ---- 相手への既読表示 ----
+    // 画面に実際に出ているときだけ「読んだ」と記録する
+    async function pushRead() {
+      var me = getMe(), n = lastId;
+      if (!me || !n || document.hidden || !isVisible() || !whoBox.classList.contains('sc-hidden')) return;
+      if ((sentRead[me] || 0) >= n) return;
+      sentRead[me] = n;
+      try {
+        var r = await client.rpc('chat_mark_read', { p_staff_id: me, p_last_id: n });
+        if (r.error) sentRead[me] = 0;
+      } catch (_) { sentRead[me] = 0; }
+    }
+    function setRead(x) {
+      if (x && x.staff_id && x.last_read_id > (reads[x.staff_id] || 0)) reads[x.staff_id] = x.last_read_id;
+    }
+    function fillRead(el, m) {
+      var names = Object.keys(reads).filter(function (id) { return id !== m.staff_id && reads[id] >= m.id; })
+        .map(nameOf).filter(Boolean).sort();
+      el.textContent = names.length ? '✓✓ อ่านแล้ว / Read: ' + names.join(', ') : '✓ ยังไม่อ่าน / Unread';
+      el.classList.toggle('done', names.length > 0);
+    }
+    function paintReads() {
+      var stick = nearBottom();
+      Array.prototype.forEach.call(list.querySelectorAll('.sc-read'), function (el) {
+        var m = byId[el.parentNode.parentNode.dataset.id];
+        if (m) fillRead(el, m);
+      });
+      if (stick) list.scrollTop = list.scrollHeight;
+    }
+    async function loadReads() {
+      try {
+        var r = await client.from('chat_reads').select('staff_id,last_read_id');
+        if (r.error || !r.data) return;
+        r.data.forEach(setRead);
+        paintReads();
+      } catch (_) { /* 既読が取れなくてもチャットは使える */ }
     }
 
     // ---- 署名つきURL(ファイル・写真) ----
@@ -309,7 +353,10 @@
           (mine ? '<button type="button" class="sc-del" aria-label="delete">✕</button>' : '') + '</div>' +
           fileHtml(m) +
           (m.body ? '<div class="sc-body">' + bodyHtml(m) + '</div>' : '') +
+          (mine && Date.parse(m.created_at) >= READ_SINCE ? '<div class="sc-read"></div>' : '') +
         '</div>';
+      var readEl = row.querySelector('.sc-read');
+      if (readEl) fillRead(readEl, m);
       var del = row.querySelector('.sc-del');
       if (del) del.onclick = function () { onDelete(m, del); };
       return row;
@@ -363,7 +410,8 @@
         if (m.staff_id === me) mineLast = true;
       });
       if (stick || mineLast) toBottom(); else newBtn.classList.remove('sc-hidden');
-      if (isVisible() && !document.hidden) markSeen(); else notify();
+      // 上の方を読み返している間に届いた分は、下まで見るまで既読にしない
+      if ((stick || mineLast) && isVisible() && !document.hidden) markSeen(); else notify();
     }
     function removeLocal(id) {
       if (!byId[id]) return;
@@ -417,6 +465,7 @@
       if (!ready) return;
       var r = await client.from('chat_messages').select('*').gt('id', lastId).order('id', { ascending: true }).limit(200);
       if (!r.error && r.data && r.data.length) await addMessages(r.data);
+      await loadReads();
       await refreshStale();
     }
 
@@ -427,6 +476,7 @@
         channel = client.channel('staff-chat-' + Math.random().toString(36).slice(2))
           .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'chat_messages' }, function (p) { if (p && p.new) addMessages([p.new]); })
           .on('postgres_changes', { event: 'DELETE', schema: 'public', table: 'chat_messages' }, function (p) { if (p && p.old && p.old.id) removeLocal(p.old.id); })
+          .on('postgres_changes', { event: '*', schema: 'public', table: 'chat_reads' }, function (p) { if (p && p.new) { setRead(p.new); paintReads(); } })
           .subscribe(function (status) { if (status === 'SUBSCRIBED') catchUp(); });
       } catch (_) { /* 接続できなくても、下の定期確認で届く */ }
     }
@@ -549,6 +599,7 @@
       staff = r.data || [];
       if (!getMe()) showWho();
       showMe();
+      await loadReads();
       await loadHistory();
       ready = true;
       subscribe();
